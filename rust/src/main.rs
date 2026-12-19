@@ -132,6 +132,8 @@ fn nextline(cur: &mut [St], nex: &mut [St], config: &Config) {
 // 索引 (l<<18)+(c<<9)+r を作り、u16 表を scale=2 で gather した dword の下位
 // 16 ビットを状態として回収する(表は末尾に 2 要素の余白を持つ)。
 #[cfg(target_arch = "x86_64")]
+mod layer;
+
 mod simd {
     use super::{St, BITS};
     use std::arch::x86_64::*;
@@ -2562,6 +2564,11 @@ fn main() {
     let mut strict_mode = false;
     let mut a3_mode = false;
     let mut pure_mode = false;
+    let mut layer_mode = false;
+    let mut lrule_arg: Option<String> = None;
+    let mut lsweep_arg: Option<String> = None;
+    let mut lrandom_arg: Option<String> = None;
+    let mut lemma1_mode = false;
     let mut size_arg: Option<usize> = None;
     let mut rule_arg: Option<String> = None;
     let mut fault_arg: Option<String> = None;
@@ -2623,7 +2630,9 @@ fn main() {
             "--strict" => strict_mode = true,
             "--a3" => a3_mode = true,
             "--pure" => pure_mode = true,
-            "-r" | "--rule" | "-s" | "--size" | "-f" | "--fault" | "--inject" | "--wallset" | "-t" | "--steps" | "--batch" | "--html" | "--json" => {
+            "--layer" => layer_mode = true,
+            "--lemma1" => lemma1_mode = true,
+            "-r" | "--rule" | "-s" | "--size" | "-f" | "--fault" | "--inject" | "--wallset" | "-t" | "--steps" | "--batch" | "--html" | "--json" | "--lrule" | "--layer-sweep" | "--layer-random" => {
                 i += 1;
                 let value = match args.get(i) {
                     Some(v) => v,
@@ -2653,6 +2662,14 @@ fn main() {
                     html_arg = Some(value.clone());
                 } else if opt == "--json" {
                     json_arg = Some(value.clone());
+                } else if opt == "--lrule" {
+                    lrule_arg = Some(value.clone());
+                } else if opt == "--layer-random" {
+                    // pmin,pmax,count,nmax,seed
+                    lrandom_arg = Some(value.clone());
+                } else if opt == "--layer-sweep" {
+                    // p,nmax
+                    lsweep_arg = Some(value.clone());
                 } else if opt == "--wallset" {
                     // --wallset STATE@t: 時刻 t に右壁の提示状態を STATE に変える
                     let parts: Vec<&str> = value.split('@').collect();
@@ -2763,6 +2780,98 @@ fn main() {
         std::process::exit(0);
     }
 
+    // --lemma1: 層方式のセル機能(凍結時に左隣を保存)で Lemma 1 を全行照合する。
+    // 凍結時刻 t1 = 0..n−2、Δt = 1..12 の全組(t1 >= n−1 では凍結波が左端に届く前に
+    // 素の実行が発火するので Lemma 1 の対象外)。
+    if lemma1_mode {
+        let n = cell_size;
+        let (mut ok, mut ng) = (0, 0);
+        for t1 in 0..(n - 1) {
+            for dt in 1..=12 {
+                match layer::lemma1(&config, n, t1, dt) {
+                    Ok(_) => ok += 1,
+                    Err(e) => {
+                        ng += 1;
+                        println!("FAIL n={} t1={} dt={}: {}", n, t1, dt, e);
+                    }
+                }
+            }
+        }
+        println!("lemma1: n={} ok={} fail={}", n, ok, ng);
+        std::process::exit(if ng == 0 { 0 } else { 1 });
+    }
+    // --layer: 層方式。故障セルは基底に対して壁。--lrule で層の規則ファイル(*.lay.txt)。
+    if layer_mode {
+        let mask = match fault_arg.as_ref() {
+            None => vec![false; cell_size + 2],
+            Some(spec) => match parse_fault_spec(spec, cell_size) {
+                Ok(f) => analyze_faults(&f, cell_size).mask,
+                Err(e) => {
+                    eprintln!("--fault: {}", e);
+                    std::process::exit(1);
+                }
+            },
+        };
+        let lr = match lrule_arg.as_ref() {
+            None => layer::LayerRules::empty(),
+            Some(path) => {
+                let text = match read_file(path.clone()) {
+                    Ok(t) => t,
+                    Err(e) => {
+                        eprintln!("--lrule: {}", e);
+                        std::process::exit(1);
+                    }
+                };
+                match layer::LayerRules::parse(&text) {
+                    Ok(lr) => lr,
+                    Err(e) => {
+                        eprintln!("--lrule {}: {}", path, e);
+                        std::process::exit(1);
+                    }
+                }
+            }
+        };
+        if let Some(spec) = lrandom_arg.as_ref() {
+            let v: Vec<usize> = spec.split(',').filter_map(|x| x.trim().parse().ok()).collect();
+            if v.len() != 5 {
+                eprintln!("--layer-random: expect pmin,pmax,count,nmax,seed: {}", spec);
+                std::process::exit(1);
+            }
+            let start = std::time::Instant::now();
+            let (total, fails) = layer::random(&config, &lr, v[0], v[1], v[2], v[3], v[4] as u64);
+            for f in fails.iter().take(20) {
+                println!("FAIL {}", f);
+            }
+            println!(
+                "layer-random: p={}..{} n<={} seed={} layouts={} ok={} fail={} ({:.1}s)",
+                v[0], v[1], v[3], v[4], total, total - fails.len(), fails.len(), start.elapsed().as_secs_f64()
+            );
+            std::process::exit(if fails.is_empty() { 0 } else { 1 });
+        }
+        if let Some(spec) = lsweep_arg.as_ref() {
+            let v: Vec<usize> = spec.split(',').filter_map(|x| x.trim().parse().ok()).collect();
+            if v.len() != 2 {
+                eprintln!("--layer-sweep: expect p,nmax: {}", spec);
+                std::process::exit(1);
+            }
+            let start = std::time::Instant::now();
+            let (total, fails) = layer::sweep(&config, &lr, v[0], v[1]);
+            for f in fails.iter().take(20) {
+                println!("FAIL {}", f);
+            }
+            println!(
+                "layer-sweep: p={} n<={} layouts={} ok={} fail={} ({:.1}s)",
+                v[0], v[1], total, total - fails.len(), fails.len(), start.elapsed().as_secs_f64()
+            );
+            std::process::exit(if fails.is_empty() { 0 } else { 1 });
+        }
+        let cap = steps_arg.unwrap_or(8 * cell_size + 64);
+        match layer::run(&config, &lr, cell_size, &mask, &injections, cap, dump_mode) {
+            Ok(t) => println!("SYNCED (intact cells) at t={}", t),
+            Err(e) => println!("NOT SYNCED: {}", e),
+        }
+        std::process::exit(0);
+    }
     // 故障も制御メッセージ注入も壁信号もなければ通常シミュレーションへ。
     // --wallset 単独(壁から凍結/解凍信号を提示)は Lemma 1 の遅延同期の検証用。
     if fault_arg.is_some() || !injections.is_empty() || !wallsets.is_empty() {
