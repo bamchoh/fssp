@@ -343,7 +343,8 @@ impl LayerCells {
         if !mask[1] && (n == 1 || mask[2]) {
             lc.base[1] = config.firing as St;
         }
-        if !mask[1] {
+        // 発火状態は層を吸収する(F5)ので、即発火したセルには初期の信号を置かない
+        if !mask[1] && lc.base[1] != config.firing as St {
             lc.r[1] = lr.init_r;
             lc.l[1] = lr.init_l;
             lc.m[1] = lr.init_m;
@@ -474,6 +475,8 @@ impl LayerCells {
                 self.frozen[c] = false;
                 // FSSP_LAYER_NAIVE=1: 比較実験用(保存した左隣を使わず、今の左隣で再開)
                 let lft = if std::env::var("FSSP_LAYER_NAIVE").is_ok() { left } else { self.saved_left[c] };
+                // 保存した値は解凍で使い終わるので初期値(ext)に戻す(状態の一部なので、発火時にそろえる)
+                self.saved_left[c] = ext;
                 rule(config, lft, me, right)
             } else if self.frozen[c] {
                 me
@@ -521,6 +524,13 @@ impl LayerCells {
         }
         for c in 1..=n {
             if self.mask[c] {
+                m_nx[c] = 0;
+                t2[c] = 0;
+            } else if nb[c] == config.firing as St {
+                // 発火状態は層を吸収する(F5)。発火はセルの最終状態なので、層の信号も印も持たない。
+                // 全ての正常セルが同じステップで発火するので、発火した全セルの状態がそろう。
+                r2[c] = 0;
+                l2[c] = 0;
                 m_nx[c] = 0;
                 t2[c] = 0;
             }
@@ -626,6 +636,13 @@ pub fn run(
         }
         let (all, any) = lc.fire_state(config);
         if all {
+            // 発火状態はセルの状態全体(基底、凍結、保存した左隣、層)で同一でなければならない
+            let ext = config.external as St;
+            for c in 1..=n {
+                if !mask[c] && (lc.frozen[c] || lc.saved_left[c] != ext || lc.r[c] | lc.l[c] | lc.m[c] != 0 || lc.t[c] != 0) {
+                    return Err(format!("non-uniform firing state at t={} (cell {})", t, c));
+                }
+            }
             return Ok(t);
         }
         if any {
