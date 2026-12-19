@@ -99,6 +99,40 @@ struct LRule {
     text: String,
 }
 
+// 近傍半径 1 の検査。規則はセル c で (c−1, c, c+1) を読むが、動く信号の出力は隣のセルの
+// 次の状態になる。右へ動く出力(R+X、R-X、R=X、T-)は c+1 の次の状態なので c−1 を読んではならず、
+// 左へ動く出力(L+X、L-X、L=X)は c−1 の次の状態なので c+1 を読んではならない。
+// R+X と R=X を同じ規則で組にした出力は c にとどまるので、c−1 を読んでよい(L も同様)。
+// 自分の構造(lf、rf など)はセル自身の状態の一部として扱う。
+fn locality(conds: &[Cond], acts: &[Act]) -> Result<(), String> {
+    fn who(c: &Cond) -> Option<Who> {
+        match c {
+            Cond::Has(w, ..) | Cond::Slow(w, ..) | Cond::Nb(w, _) => Some(*w),
+            _ => None,
+        }
+    }
+    let reads_l = conds.iter().any(|c| matches!(who(c), Some(Who::Lft)));
+    let reads_r = conds.iter().any(|c| matches!(who(c), Some(Who::Rgt)));
+    let held = |lane: Lane, b: u32| acts.iter().any(|a| matches!(a, Act::Hold(l, h) if *l == lane && h & b == b));
+    let added = |lane: Lane, b: u32| acts.iter().any(|a| matches!(a, Act::Add(l, h) if *l == lane && h & b == b));
+    for a in acts {
+        let bad = match *a {
+            Act::Add(Lane::R, b) => reads_l && !held(Lane::R, b),
+            Act::Hold(Lane::R, b) => reads_l && !added(Lane::R, b),
+            Act::Del(Lane::R, _) => reads_l,
+            Act::Add(Lane::L, b) => reads_r && !held(Lane::L, b),
+            Act::Hold(Lane::L, b) => reads_r && !added(Lane::L, b),
+            Act::Del(Lane::L, _) => reads_r,
+            Act::SlowDel => reads_l,
+            _ => false,
+        };
+        if bad {
+            return Err(format!("rule reads a neighbour and moves a signal past the neighbourhood (radius 2): {:?}", a));
+        }
+    }
+    Ok(())
+}
+
 pub struct LayerRules {
     names: [Vec<String>; 3], // R, L, M の信号名(ビット順)
     init_r: u32,
@@ -251,6 +285,7 @@ impl LayerRules {
                         };
                         acts.push(a);
                     }
+                    locality(&conds, &acts).map_err(err)?;
                     lr.rules.push(LRule { conds, acts, text: body.to_string() });
                 }
                 w => return Err(err(format!("unknown keyword {}", w))),
@@ -586,17 +621,8 @@ pub fn run(
         }
         if let Some(tr) = trace.as_deref_mut() {
             tr.push(&lc.base, Some(&lc.frozen));
-            // 層の信号を注記に(ビューアの注記欄に時刻ごとに出る)
-            let mut items: Vec<String> = vec![];
-            for c in 1..=n {
-                let txt = lc.layer_text(lr, c);
-                if !txt.is_empty() {
-                    items.push(format!("c{}:{}", c, txt));
-                }
-            }
-            if !items.is_empty() {
-                tr.notes.push((t, items.join(" ")));
-            }
+            // 層の信号(故障セルは写している R/L)をビューアへ
+            tr.layer.push((1..=n).map(|c| lc.layer_text(lr, c)).collect());
         }
         let (all, any) = lc.fire_state(config);
         if all {

@@ -348,11 +348,12 @@ struct Trace {
     frozen: Vec<Vec<bool>>,    // F: 行相当(凍結フラグまたは凍結変状態)
     notes: Vec<(usize, String)>, // (時刻, 注記): sig: 行
     header: Vec<String>,       // a1: 行などの前置き注記
+    layer: Vec<Vec<String>>,   // --layer: 各時刻・各セルの層の信号(S>、<R2、~1、!w など)
 }
 
 impl Trace {
     fn new() -> Trace {
-        Trace { rows: vec![], to_right: vec![], to_left: vec![], frozen: vec![], notes: vec![], header: vec![] }
+        Trace { rows: vec![], to_right: vec![], to_left: vec![], frozen: vec![], notes: vec![], header: vec![], layer: vec![] }
     }
 
     // frozen: 各セル(1..=n)の凍結フラグ。notes: この時刻の注記(層の信号など)
@@ -442,6 +443,19 @@ fn trace_json(trace: &Trace, config: &Config, mask: &[bool], meta: &[(&str, Stri
     out.push_str(&format!(",\"rows\":{}", json_rows(&trace.rows, |v: St| v.to_string())));
     out.push_str(&format!(",\"toRight\":{}", json_rows(&trace.to_right, |v: St| v.to_string())));
     out.push_str(&format!(",\"toLeft\":{}", json_rows(&trace.to_left, |v: St| v.to_string())));
+    if !trace.layer.is_empty() {
+        out.push_str(",\"layer\":[");
+        for (i, row) in trace.layer.iter().enumerate() {
+            if i > 0 {
+                out.push(',');
+            }
+            let xs: Vec<String> = row.iter().map(|s| json_str(s)).collect();
+            out.push('[');
+            out.push_str(&xs.join(","));
+            out.push(']');
+        }
+        out.push(']');
+    }
     out.push_str(&format!(",\"frozen\":{}", json_rows(&trace.frozen, |v: bool| if v { "1".into() } else { "0".into() })));
     out.push_str(",\"notes\":[");
     for (i, (t, text)) in trace.notes.iter().enumerate() {

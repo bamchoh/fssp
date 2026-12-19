@@ -104,6 +104,7 @@
     <select id="linemode"><option value="both">右行き/左行き</option><option value="r">右行き線のみ</option><option value="l">左行き線のみ</option></select>
   </div>
   <div class="group"><button id="frozenmark" class="on" title="凍結セルに * を出す">凍結 *</button></div>
+  <div class="group"><button id="sigmark" class="on" title="層の信号(S> は右行き、<R2 は左行き、~k は 1/3 信号の位相、!w は印)を出す">層の信号</button></div>
   <div class="group"><button id="gridtoggle" class="on">境界線</button></div>
   <div class="group"><label>画像</label>
     <select id="pngscale" title="px / セル"><option value="1">1 px</option><option value="2">2 px</option><option value="3" selected>3 px</option><option value="4">4 px</option><option value="8">8 px</option><option value="zoom">現在のズーム</option></select>
@@ -149,7 +150,7 @@ let cw = 44, rh = 26;         // セル幅・行高
 let tcur = 0, reveal = true, playing = false, timer = null;
 let hl = new Set();           // 強調する状態番号
 let filterText = '';
-let lineMode = 'both', showFrozen = true, showGrid = true;
+let lineMode = 'both', showFrozen = true, showGrid = true, showSig = true;
 let hover = null, sel = null; // {t, c}(c は 1 始まり)
 let used = new Map();         // 状態番号 → 出現数
 
@@ -173,7 +174,7 @@ function load(data) {
   const addChip = (txt, cls) => { const s = document.createElement('span'); s.className = 'chip' + (cls ? ' ' + cls : ''); s.textContent = txt; meta.appendChild(s); };
   addChip('n = ' + n);
   if (m.faults) addChip('故障 ' + m.faults);
-  addChip(m.pure ? 'A3 / 純粋シフト線' : (m.a3 ? 'A3' : (m.faults ? 'A1/A2' : '通常')));
+  addChip(m.layer ? 'A3 / 層方式' : (m.faults ? '故障あり' : '通常'));
   addChip(m.synced ? ('SYNCED t=' + m.t) : ('NOT SYNCED t=' + m.t), m.synced ? 'ok' : 'ng');
   if (m.rule) addChip(m.rule.replace(/^.*[\\/]/, ''));
   $('cmd').textContent = m.cmd ? 'fssp ' + m.cmd : '';
@@ -183,7 +184,7 @@ function load(data) {
   used = new Map();
   const bump = i => used.set(i, (used.get(i) || 0) + 1);
   for (let t = 0; t <= T; t++) for (let c = 0; c < n; c++) {
-    if (D.mask[c]) { bump(D.toRight[t][c]); bump(D.toLeft[t][c]); } else bump(D.rows[t][c]);
+    if (D.mask[c]) { if (!D.layer) { bump(D.toRight[t][c]); bump(D.toLeft[t][c]); } } else bump(D.rows[t][c]);
   }
   const lg = $('legend'); lg.innerHTML = '';
   [...used.entries()].sort((a, b) => b[1] - a[1]).forEach(([i, k]) => {
@@ -253,7 +254,15 @@ function renderCells(g, cwv, rhv, ox, oy, t0, t1, c0, c1, col) {
     const y = oy + t * rhv;
     for (let c = c0; c <= c1; c++) {
       const x = ox + c * cwv;
-      if (D.mask[c]) {
+      if (D.mask[c] && D.layer) {
+        // 層方式: 故障セルは基底に対して壁。写している層の信号だけを出す
+        g.fillStyle = col.hatch; g.fillRect(x, y, cwv, rhv);
+        const sg = D.layer[t][c];
+        if (sg) {
+          if (cwv >= 22 && rhv >= 12) cellText(sg, x, y, cwv, rhv, col.acc, Math.min(font, 11));
+          else { g.fillStyle = col.acc; g.fillRect(x + cwv / 2 - 1.5, y + rhv / 2 - 1.5, 3, 3); }
+        }
+      } else if (D.mask[c]) {
         g.fillStyle = col.hatch; g.fillRect(x, y, cwv, rhv);
         const r = D.toRight[t][c], l = D.toLeft[t][c];
         const pad = cwv >= 8 ? 2 : 0, pv = cwv >= 8 ? 1 : 0;
@@ -275,7 +284,15 @@ function renderCells(g, cwv, rhv, ox, oy, t0, t1, c0, c1, col) {
       } else {
         const v = D.rows[t][c];
         g.fillStyle = stBg(v); g.fillRect(x, y, cwv, rhv);
-        if (cwv >= 22) cellText(stName(v), x, y, cwv, rhv, stFg(v), font);
+        const sg = showSig && D.layer ? D.layer[t][c] : '';
+        if (sg && cwv >= 30 && rhv >= 24) {
+          cellText(stName(v), x, y, cwv, rhv / 2, stFg(v), Math.min(font, Math.floor(rhv / 2.2)));
+          cellText(sg, x, y + rhv / 2, cwv, rhv / 2, stFg(v), Math.min(font, Math.floor(rhv / 2.4)));
+        } else if (cwv >= 22) cellText(stName(v), x, y, cwv, rhv, stFg(v), font);
+        if (sg && !(cwv >= 30 && rhv >= 24)) {
+          g.fillStyle = col.acc; const k = Math.max(2, Math.min(5, cwv / 5));
+          g.fillRect(x + 1, y + rhv - k - 1, k, k);
+        }
         if (filt && !matches(v)) { g.fillStyle = col.dim; g.fillRect(x, y, cwv, rhv); }
         if (showFrozen && cwv >= 14 && D.frozen[t][c]) {
           g.font = 'bold ' + Math.min(12, font + 2) + 'px sans-serif'; g.fillStyle = stFg(v);
@@ -499,8 +516,9 @@ function cellAt(ev) {
 function inputsOf(t, c) {
   const n = D.rows[0].length, tp = t - 1;
   const ext = D.states.findIndex(s => s.k === 'external');
-  const left = c - 1 >= 1 ? (D.mask[c - 2] ? { v: D.toRight[tp][c - 2], line: 'R' } : { v: D.rows[tp][c - 2] }) : { v: ext, wall: true };
-  const right = c + 1 <= n ? (D.mask[c] ? { v: D.toLeft[tp][c], line: 'L' } : { v: D.rows[tp][c] }) : { v: ext, wall: true };
+  const lf = c - 1 >= 1 && D.mask[c - 2], rf = c + 1 <= n && D.mask[c];
+  const left = c - 1 >= 1 && !lf ? { v: D.rows[tp][c - 2] } : (lf && !D.layer ? { v: D.toRight[tp][c - 2], line: 'R' } : { v: ext, wall: true, fault: lf });
+  const right = c + 1 <= n && !rf ? { v: D.rows[tp][c] } : (rf && !D.layer ? { v: D.toLeft[tp][c], line: 'L' } : { v: ext, wall: true, fault: rf });
   const cur = D.mask[c - 1] ? null : D.rows[tp][c - 1];
   return { left, right, cur };
 }
@@ -514,14 +532,16 @@ function renderSel() {
   const row = (k, v) => { const a = document.createElement('div'); a.textContent = k; const b = document.createElement('div'); if (typeof v === 'string') b.textContent = v; else b.appendChild(v); kv.appendChild(a); kv.appendChild(b); };
   row('時刻', 't = ' + t);
   row('セル', c + (fault ? '(故障)' : ''));
-  if (fault) {
+  if (fault && !D.layer) {
     row('右行き線', chip(D.toRight[t][c - 1]));
     row('左行き線', chip(D.toLeft[t][c - 1]));
-  } else {
+  } else if (!fault) {
     row('状態', chip(D.rows[t][c - 1]));
     if (D.frozen[t][c - 1]) row('凍結', '*');
   }
+  if (D.layer) row('層の信号', D.layer[t][c - 1] || '(なし)');
   box.appendChild(kv);
+  if (fault && D.layer) { const p = document.createElement('div'); p.className = 'note'; p.textContent = '故障セルは基底に対して壁(www)。層の右行きと左行きの信号を 1/1 で写すだけで、判断しない。'; box.appendChild(p); return; }
   if (t === 0) { const p = document.createElement('div'); p.className = 'note'; p.textContent = '初期配置'; box.appendChild(p); return; }
   const h = document.createElement('div'); h.className = 'note'; h.textContent = '1 歩前(t = ' + (t - 1) + ')からの遷移'; box.appendChild(h);
   if (fault) {
@@ -542,9 +562,9 @@ function renderSel() {
   const inp = inputsOf(t, c);
   const tr = document.createElement('div'); tr.className = 'trans';
   const lbl = s => { const e = document.createElement('span'); e.className = 'lbl'; e.textContent = s; return e; };
-  tr.appendChild(lbl(inp.left.wall ? '壁' : (inp.left.line ? '右行き線' : '左 ' + (c - 1)))); tr.appendChild(chip(inp.left.v));
+  tr.appendChild(lbl(inp.left.fault ? '故障' : inp.left.wall ? '壁' : (inp.left.line ? '右行き線' : '左 ' + (c - 1)))); tr.appendChild(chip(inp.left.v));
   tr.appendChild(lbl('自')); tr.appendChild(chip(inp.cur));
-  tr.appendChild(lbl(inp.right.wall ? '壁' : (inp.right.line ? '左行き線' : '右 ' + (c + 1)))); tr.appendChild(chip(inp.right.v));
+  tr.appendChild(lbl(inp.right.fault ? '故障' : inp.right.wall ? '壁' : (inp.right.line ? '左行き線' : '右 ' + (c + 1)))); tr.appendChild(chip(inp.right.v));
   const a = document.createElement('span'); a.className = 'arrow'; a.textContent = '⇒'; tr.appendChild(a);
   tr.appendChild(chip(D.rows[t][c - 1]));
   box.appendChild(tr);
@@ -564,6 +584,11 @@ function renderSel() {
   key.style.cursor = 'pointer';
   key.onclick = () => { try { navigator.clipboard.writeText(key.textContent); } catch (e) {} };
   box.appendChild(key);
+  if (D.layer && t > 0 && (D.frozen[t][c - 1] || D.frozen[t - 1][c - 1])) {
+    const p = document.createElement('div'); p.className = 'note';
+    p.textContent = D.frozen[t - 1][c - 1] && !D.frozen[t][c - 1] ? '解凍のステップ: 今の左隣ではなく、凍結したときに保存した左隣の値で規則を引いている。' : '凍結中: 値を保っている(規則は引いていない)。';
+    box.appendChild(p);
+  }
   if (D.meta.faults && !D.meta.pure && (inp.left.line || inp.right.line)) {
     const p = document.createElement('div'); p.className = 'note'; p.textContent = '従来モードの境界セルは故障セル処理(先読み・射影)を経た入力で遷移するため、ここに出す鍵は表示上の近似です。'; box.appendChild(p);
   }
@@ -602,6 +627,7 @@ $('reveal').onclick = () => { reveal = !reveal; $('reveal').classList.toggle('on
 $('filter').oninput = e => { filterText = e.target.value; hl.clear(); syncLegend(); draw(); };
 $('clearf').onclick = () => { filterText = ''; $('filter').value = ''; hl.clear(); syncLegend(); draw(); };
 $('linemode').onchange = e => { lineMode = e.target.value; draw(); };
+$('sigmark').onclick = () => { showSig = !showSig; $('sigmark').classList.toggle('on', showSig); draw(); };
 $('frozenmark').onclick = () => { showFrozen = !showFrozen; $('frozenmark').classList.toggle('on', showFrozen); draw(); };
 $('gridtoggle').onclick = () => { showGrid = !showGrid; $('gridtoggle').classList.toggle('on', showGrid); draw(); };
 $('png').onclick = () => exportPng($('pngscale').value);
@@ -621,7 +647,10 @@ view.addEventListener('mousemove', ev => {
   if (!p) { tip.style.display = 'none'; draw(); return; }
   tip.innerHTML = '';
   const head = document.createElement('div'); head.textContent = 't = ' + p.t + '  セル ' + p.c + (D.mask[p.c - 1] ? '(故障)' : ''); tip.appendChild(head);
-  if (D.mask[p.c - 1]) {
+  if (D.layer) { const z = document.createElement('div'); z.textContent = '層: ' + (D.layer[p.t][p.c - 1] || '(なし)'); tip.appendChild(z); }
+  if (D.mask[p.c - 1] && D.layer) {
+    // 層方式の故障セルは壁
+  } else if (D.mask[p.c - 1]) {
     const a = document.createElement('div'); a.appendChild(document.createTextNode('右行き線 ')); a.appendChild(chip(D.toRight[p.t][p.c - 1])); tip.appendChild(a);
     const b = document.createElement('div'); b.appendChild(document.createTextNode('左行き線 ')); b.appendChild(chip(D.toLeft[p.t][p.c - 1])); tip.appendChild(b);
   } else {
