@@ -9,11 +9,15 @@
     --bg: #15171c; --panel: #1e2127; --panel2: #262a32; --line: #353a44;
     --fg: #e6e8ec; --muted: #9aa1ad; --accent: #5aa9ff; --warn: #ff8a5a; --ok: #58d68d;
     --grid: #0c0d10; --fault-hatch: #2a2d35; --dim: rgba(10,11,14,0.72);
+    --sig-r: #338ced; --sig-l: #e76624; --sig-t: #00a888; --sig-ink: #ffffff;
+    --frozen-stripe: rgba(255,255,255,0.55); --frozen-edge: #e6e8ec;
   }
   :root[data-theme="light"] {
     --bg: #f3f4f6; --panel: #ffffff; --panel2: #eef0f3; --line: #d4d8df;
     --fg: #1d2129; --muted: #5f6672; --accent: #1f6fd6; --warn: #d05a2a; --ok: #1f9a55;
     --grid: #c9ccd3; --fault-hatch: #d9dce2; --dim: rgba(243,244,246,0.75);
+    --sig-r: #257de0; --sig-l: #f47230; --sig-t: #00b894; --sig-ink: #ffffff;
+    --frozen-stripe: rgba(20,24,32,0.45); --frozen-edge: #1d2129;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg);
@@ -61,6 +65,12 @@
   ul.list { list-style: none; margin: 0; padding: 0; max-height: 200px; overflow: auto; font-size: 12px; }
   ul.list li { padding: 2px 4px; cursor: pointer; border-radius: 4px; }
   ul.list li:hover { background: var(--panel2); }
+  .sigkey div { display: flex; align-items: center; gap: 6px; margin: 3px 0; font-size: 12px; }
+  .sigkey .sw { display: inline-block; width: 22px; height: 8px; border-radius: 2px; flex: none; }
+  .sigkey .sw.dot { width: 8px; height: 8px; border-radius: 50%; margin: 0 7px; }
+  .sigkey .sw.box { width: 14px; height: 10px; background: var(--fg); border-radius: 3px; margin: 0 4px; }
+  .sigkey .sw.frz { height: 14px; border: 2px solid var(--frozen-edge); border-radius: 0;
+    background: repeating-linear-gradient(135deg, rgba(128,128,128,0.6) 0 1px, transparent 1px 6px); }
   #legend { display: flex; flex-wrap: wrap; gap: 4px; max-height: 320px; overflow: auto; }
   #legend .st { cursor: pointer; opacity: .9; }
   #legend .st.sel { outline: 2px solid var(--accent); }
@@ -103,7 +113,7 @@
   <div class="group"><label>故障セル</label>
     <select id="linemode"><option value="both">右行き/左行き</option><option value="r">右行き線のみ</option><option value="l">左行き線のみ</option></select>
   </div>
-  <div class="group"><button id="frozenmark" class="on" title="凍結セルに * を出す">凍結 *</button></div>
+  <div class="group"><button id="frozenmark" class="on" title="凍結しているセルを斜線と縁取りで示す">凍結</button></div>
   <div class="group"><button id="sigmark" class="on" title="層の信号(S> は右行き、<R2 は左行き、~k は 1/3 信号の位相、!w は印)を出す">層の信号</button></div>
   <div class="group"><button id="gridtoggle" class="on">境界線</button></div>
   <div class="group"><label>画像</label>
@@ -126,6 +136,17 @@
       <h2>選択セル</h2>
       <div id="sel" class="hint">セルをクリックすると、その時刻の状態と 1 歩前の入力(遷移規則の鍵)を表示します。
         <br><kbd>←</kbd><kbd>→</kbd> 時刻、<kbd>Space</kbd> 再生、選択中は <kbd>↑</kbd><kbd>↓</kbd><kbd>Shift+←→</kbd> で移動。</div>
+    </section>
+    <section id="sigkey" style="display:none">
+      <h2>層の信号と凍結の見方</h2>
+      <div class="sigkey">
+        <div><span class="sw" style="background:var(--sig-r)"></span><span>上の帯: 右行き(<code>S</code> <code>NG</code> <code>a</code> <code>b</code>)</span></div>
+        <div><span class="sw" style="background:var(--sig-l)"></span><span>下の帯: 左行き(<code>R2</code> <code>frz</code> <code>aR</code> <code>bR</code>)</span></div>
+        <div><span class="sw dot" style="background:var(--sig-t)"></span><span>左端の丸: 1/3 信号(中の数字が位相 0〜2)</span></div>
+        <div><span class="sw box"></span><span>右端の白い札: 印(<code>g</code> <code>bb</code> <code>hb</code> <code>ha</code> <code>kb</code> <code>thw</code>。拡大すると名前が出る)</span></div>
+        <div><span class="sw frz"></span><span>斜線と縁取り: 凍結中</span></div>
+        <div class="hint">拡大すると帯に信号の名前が出ます。セルにマウスを載せると全ての信号が出ます。</div>
+      </div>
     </section>
     <section>
       <h2>注記</h2>
@@ -193,6 +214,7 @@ function load(data) {
     s.onclick = () => { if (hl.has(i)) hl.delete(i); else hl.add(i); filterText = ''; $('filter').value = ''; syncLegend(); draw(); };
     lg.appendChild(s);
   });
+  $('sigkey').style.display = D.layer ? '' : 'none';
   const nl = $('notes'); nl.innerHTML = '';
   (D.header || []).forEach(h => { const li = document.createElement('li'); li.textContent = h; li.style.color = 'var(--muted)'; nl.appendChild(li); });
   (D.notes || []).forEach(nt => {
@@ -210,7 +232,7 @@ function syncLegend() { for (const s of $('legend').children) s.classList.toggle
 function layout() {
   if (!D) return;
   const T = D.rows.length, n = D.rows[0].length;
-  cw = +$('zoom').value; rh = cw >= 14 ? Math.max(18, Math.round(cw * 0.6)) : Math.max(3, Math.round(cw * 0.8));
+  cw = +$('zoom').value; rh = cw >= 14 ? Math.max(18, Math.round(cw * (D && D.layer ? 0.8 : 0.6))) : Math.max(3, Math.round(cw * 0.8));
   spacer.style.width = (LEFT + n * cw + 20) + 'px';
   spacer.style.height = (TOP + T * rh + 20) + 'px';
   resize();
@@ -258,10 +280,7 @@ function renderCells(g, cwv, rhv, ox, oy, t0, t1, c0, c1, col) {
         // 層方式: 故障セルは基底に対して壁。写している層の信号だけを出す
         g.fillStyle = col.hatch; g.fillRect(x, y, cwv, rhv);
         const sg = D.layer[t][c];
-        if (sg) {
-          if (cwv >= 22 && rhv >= 12) cellText(sg, x, y, cwv, rhv, col.acc, Math.min(font, 11));
-          else { g.fillStyle = col.acc; g.fillRect(x + cwv / 2 - 1.5, y + rhv / 2 - 1.5, 3, 3); }
-        }
+        if (sg && showSig) drawSig(g, sg, x, y, cwv, rhv, col, cwv >= 30 && rhv >= 24);
       } else if (D.mask[c]) {
         g.fillStyle = col.hatch; g.fillRect(x, y, cwv, rhv);
         const r = D.toRight[t][c], l = D.toLeft[t][c];
@@ -285,29 +304,98 @@ function renderCells(g, cwv, rhv, ox, oy, t0, t1, c0, c1, col) {
         const v = D.rows[t][c];
         g.fillStyle = stBg(v); g.fillRect(x, y, cwv, rhv);
         const sg = showSig && D.layer ? D.layer[t][c] : '';
-        if (sg && cwv >= 30 && rhv >= 24) {
-          cellText(stName(v), x, y, cwv, rhv / 2, stFg(v), Math.min(font, Math.floor(rhv / 2.2)));
-          cellText(sg, x, y + rhv / 2, cwv, rhv / 2, stFg(v), Math.min(font, Math.floor(rhv / 2.4)));
-        } else if (cwv >= 22) cellText(stName(v), x, y, cwv, rhv, stFg(v), font);
-        if (sg && !(cwv >= 30 && rhv >= 24)) {
-          g.fillStyle = col.acc; const k = Math.max(2, Math.min(5, cwv / 5));
-          g.fillRect(x + 1, y + rhv - k - 1, k, k);
+        const fz = showFrozen && D.frozen[t][c];
+        if (fz) drawFrozen(g, x, y, cwv, rhv, col);
+        if (cwv >= 22) {
+          const fs = sg ? Math.min(font, Math.floor(rhv * 0.4)) : font;
+          if (fz) {
+            // 斜線の上でも文字が潰れないよう、地の色で縁取ってから書く
+            g.font = 'bold ' + fs + 'px ui-monospace, Consolas, monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+            g.lineWidth = 3; g.strokeStyle = stBg(v); g.lineJoin = 'round';
+            g.strokeText(stName(v), x + cwv / 2, y + rhv / 2 + 0.5);
+            g.fillStyle = stFg(v); g.fillText(stName(v), x + cwv / 2, y + rhv / 2 + 0.5);
+          } else cellText(stName(v), x, y, cwv, rhv, stFg(v), fs);
         }
         if (filt && !matches(v)) { g.fillStyle = col.dim; g.fillRect(x, y, cwv, rhv); }
-        if (showFrozen && cwv >= 14 && D.frozen[t][c]) {
-          g.font = 'bold ' + Math.min(12, font + 2) + 'px sans-serif'; g.fillStyle = stFg(v);
-          g.textAlign = 'right'; g.fillText('*', x + cwv - 2, y + Math.min(8, rhv / 3)); g.textAlign = 'center';
-        }
+        if (sg) drawSig(g, sg, x, y, cwv, rhv, col, cwv >= 30 && rhv >= 24);
+        if (fz) drawFrozenEdge(g, x, y, cwv, rhv, col);
       }
       if (showGrid && cwv >= 8) { g.strokeStyle = col.grid; g.lineWidth = 1; g.strokeRect(x + 0.5, y + 0.5, cwv - 1, rhv - 1); }
     }
   }
 }
 
+// 層の信号の描き方。右行き(X>)はセルの上側の青い帯、左行き(<X)は下側の橙の帯、
+// 1/3 信号(~k)は中央の緑の点(位相の数だけ)、印(!m)は右上の小さな四角。
+// 色だけに頼らないよう、帯の位置(上=右行き、下=左行き)と、拡大時の名前と向きの矢印でも区別する。
+function parseSig(sg) {
+  const o = { r: [], l: [], t: -1, m: [] };
+  if (!sg) return o;
+  sg.split(',').forEach(x => {
+    if (x.endsWith('>')) o.r.push(x.slice(0, -1));
+    else if (x.startsWith('<')) o.l.push(x.slice(1));
+    else if (x.startsWith('~')) o.t = +x.slice(1);
+    else if (x.startsWith('!')) o.m.push(x.slice(1));
+  });
+  return o;
+}
+function drawSig(g, sg, x, y, w, h, col, big) {
+  const o = parseSig(sg);
+  const bh = Math.max(2, Math.round(h * (big ? 0.3 : 0.34)));
+  const label = (txt, yy, hh) => {
+    if (!big) return;
+    g.font = 'bold ' + Math.max(8, Math.min(11, hh - 1)) + 'px ui-monospace, Consolas, monospace';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    let s = txt; while (s.length > 1 && g.measureText(s).width > w - 3) s = s.slice(0, -1);
+    g.fillStyle = col.sigInk; g.fillText(s, x + w / 2, yy + hh / 2 + 0.5);
+  };
+  if (o.r.length) { g.fillStyle = col.sigR; g.fillRect(x + 1, y + 1, w - 2, bh); label(o.r.join(',') + '▶', y + 1, bh); }
+  if (o.l.length) { g.fillStyle = col.sigL; g.fillRect(x + 1, y + h - bh - 1, w - 2, bh); label('◀' + o.l.join(','), y + h - bh - 1, bh); }
+  if (o.t >= 0) {
+    // 状態名(中央)と重ならないよう、セルの左端に 1 つの丸を置き、拡大時は中に位相の数字を書く
+    const rr = big ? Math.max(4, Math.min(7.5, h * 0.21, w * 0.16)) : Math.max(1.2, Math.min(2.6, w * 0.06, h * 0.1));
+    const cx = x + 2 + rr, cy = y + h / 2;
+    g.beginPath(); g.arc(cx, cy, rr, 0, Math.PI * 2);
+    g.fillStyle = col.sigT; g.fill();
+    g.lineWidth = Math.max(1, rr * 0.25); g.strokeStyle = col.sigInk; g.stroke();   // 地の色から浮かせる輪
+    if (big) {
+      g.font = 'bold ' + Math.round(rr * 1.5) + 'px ui-monospace, Consolas, monospace';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillStyle = '#0b1a14'; g.fillText(String(o.t), cx, cy + 0.5);
+    }
+  }
+  if (o.m.length) {
+    // 印: 右端の塗りつぶした札(拡大時は名前入り)。色相は 3 色で使い切っているので無彩色にし、形と位置で区別する
+    if (big) {
+      const txt = o.m.join(','); g.font = 'bold 9px ui-monospace, Consolas, monospace';
+      const tw = Math.min(w * 0.45, g.measureText(txt).width + 4), bh2 = 11;
+      const bx = x + w - tw - 2, by = y + h / 2 - bh2 / 2;
+      g.fillStyle = col.fg; g.beginPath(); g.roundRect(bx, by, tw, bh2, 3); g.fill();
+      g.fillStyle = col.panel; g.textAlign = 'center'; g.textBaseline = 'middle';
+      let s = txt; while (s.length > 1 && g.measureText(s).width > tw - 2) s = s.slice(0, -1);
+      g.fillText(s, bx + tw / 2, by + bh2 / 2 + 0.5);
+    } else {
+      const k = Math.max(2, Math.min(4, w / 6)), cx = x + w - k - 2, cy = y + h / 2;
+      g.fillStyle = col.fg; g.beginPath(); g.moveTo(cx, cy - k); g.lineTo(cx + k, cy); g.lineTo(cx, cy + k); g.lineTo(cx - k, cy); g.closePath(); g.fill();
+    }
+  }
+}
+// 凍結: 45° の斜線と縁取り(色だけでなく模様で区別する)
+function drawFrozen(g, x, y, w, h, col) {
+  g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+  const step = Math.max(4, Math.min(10, w / 3.5));
+  g.lineWidth = 1; g.strokeStyle = 'rgba(0,0,0,0.28)';
+  for (let d = -h; d < w; d += step) { g.beginPath(); g.moveTo(x + d, y + h); g.lineTo(x + d + h, y); g.stroke(); }
+  g.restore();
+}
+function drawFrozenEdge(g, x, y, w, h, col) {
+  if (w >= 6) { g.strokeStyle = col.frzE; g.lineWidth = w >= 14 ? 2 : 1; g.strokeRect(x + 1, y + 1, w - 2, h - 2); }
+}
+
 function themeColors() {
   const css = getComputedStyle(document.documentElement);
   const v = k => css.getPropertyValue(k).trim();
-  return { grid: v('--grid'), fg: v('--fg'), muted: v('--muted'), hatch: v('--fault-hatch'), dim: v('--dim'), acc: v('--accent'), panel: v('--panel') };
+  return { grid: v('--grid'), fg: v('--fg'), muted: v('--muted'), hatch: v('--fault-hatch'), dim: v('--dim'), acc: v('--accent'), panel: v('--panel'), sigR: v('--sig-r'), sigL: v('--sig-l'), sigT: v('--sig-t'), sigInk: v('--sig-ink'), frzS: v('--frozen-stripe'), frzE: v('--frozen-edge') };
 }
 
 function draw() {
