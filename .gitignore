@@ -21,3 +21,6 @@ balzer-freeze-pure.rul.txt
 # fssp --html の出力(viewer.html はテンプレートなので除外しない)
 rust/*.html
 !rust/viewer.html
+
+# 論文 PDF と抽出テキスト(再配布しない)
+paper/

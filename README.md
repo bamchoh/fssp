@@ -1,9 +1,9 @@
 # fssp
 
-FSSP is as known as Firing Squad Synchronization Problem. This repository is gathering implementations written in several programming languages (rust / golang / ruby).
+FSSP is as known as Firing Squad Synchronization Problem. This repository is a Rust implementation (including the fault-tolerant FSSP of Umeo 2004).
 
-耐故障 FSSP(Umeo 2004 の A1/A2/A3)の実装は rust 版が本体です。設計と論文との差異は
-`Fault-Tolerant FSSP SPEC.md`、作業記録は `golang/MEMO.md` を参照してください。
+耐故障 FSSP(Umeo 2004 の A1/A2/A3)を含む rust 実装です。設計と論文との差異は
+`Fault-Tolerant FSSP SPEC.md`、作業記録は `MEMO.md` を参照してください。
 
 ## 必要なもの
 

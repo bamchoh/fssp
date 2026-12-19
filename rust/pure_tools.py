@@ -12,7 +12,7 @@
   B1:l##c##r->t         左端セル専用の規則(射影後の l、生の c、r)
   B2:l##c##r->t         右端セル専用の規則(生の l、c、射影後の r)
 
-設計は golang/MEMO.md「(a) 純粋シフト線・A3 限定・n_i > m_i の設計検討」。
+設計は MEMO.md「(a) 純粋シフト線・A3 限定・n_i > m_i の設計検討」。
 """
 import os
 import sys
