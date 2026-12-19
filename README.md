@@ -27,6 +27,7 @@ cargo build --release
 | `balzer.rul.txt` `mazoyer.rul.txt` `waksman-slim.rul.txt` | 素の FSSP 規則表(故障を知らない) |
 | `layer-a3.lay.txt` | 耐故障の層の規則(A3、24 規則)。基底の状態を見ないので、上のどの規則表とも組み合わせられる |
 | `LAYER-DESIGN.md` | 層方式の設計(レーン、規則の書式、A3 の機構、セル機能の決まり) |
+| `LAYER-PROOF.md` | 条件を満たす全ての配置で 2n−2+p に同期することの証明(仮定と範囲を含む) |
 
 ## 実行例
 
