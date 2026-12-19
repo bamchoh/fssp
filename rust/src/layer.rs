@@ -521,6 +521,26 @@ impl LayerCells {
         (all, any)
     }
 
+    // セル c の層の信号(R は X>、L は <X、1/3 は ~位相、印は !X)
+    pub fn layer_text(&self, lr: &LayerRules, c: usize) -> String {
+        let mut parts: Vec<String> = vec![];
+        for s in lr.names_of(Lane::R, self.r[c]) {
+            parts.push(format!("{}>", s));
+        }
+        for s in lr.names_of(Lane::L, self.l[c]) {
+            parts.push(format!("<{}", s));
+        }
+        for k in 0..3 {
+            if self.t[c] & (1 << k) != 0 {
+                parts.push(format!("~{}", k));
+            }
+        }
+        for s in lr.names_of(Lane::M, self.m[c]) {
+            parts.push(format!("!{}", s));
+        }
+        parts.join(",")
+    }
+
     // 1 行目: 基底(凍結は *)。2 行目: 層(R は >、L は <、T は ~位相、M は !)。
     pub fn dump(&self, config: &Config, lr: &LayerRules, t: usize) {
         let n = self.n();
@@ -536,26 +556,7 @@ impl LayerCells {
         if !any {
             return;
         }
-        let lay: Vec<String> = (1..=n)
-            .map(|c| {
-                let mut parts: Vec<String> = vec![];
-                for s in lr.names_of(Lane::R, self.r[c]) {
-                    parts.push(format!("{}>", s));
-                }
-                for s in lr.names_of(Lane::L, self.l[c]) {
-                    parts.push(format!("<{}", s));
-                }
-                for k in 0..3 {
-                    if self.t[c] & (1 << k) != 0 {
-                        parts.push(format!("~{}", k));
-                    }
-                }
-                for s in lr.names_of(Lane::M, self.m[c]) {
-                    parts.push(format!("!{}", s));
-                }
-                format!("{:<6}", parts.join(","))
-            })
-            .collect();
+        let lay: Vec<String> = (1..=n).map(|c| format!("{:<6}", self.layer_text(lr, c))).collect();
         println!("     {}", lay.join("|"));
     }
 }
@@ -570,6 +571,7 @@ pub fn run(
     injections: &[(Ctrl, usize, usize)],
     cap: usize,
     dump: bool,
+    mut trace: Option<&mut crate::Trace>,
 ) -> Result<usize, String> {
     let mut lc = LayerCells::new(n, mask, config, lr);
     let trace_rules = std::env::var("FSSP_LAYER_TRACE").is_ok();
@@ -581,6 +583,20 @@ pub fn run(
         }
         if dump {
             lc.dump(config, lr, t);
+        }
+        if let Some(tr) = trace.as_deref_mut() {
+            tr.push(&lc.base, Some(&lc.frozen));
+            // 層の信号を注記に(ビューアの注記欄に時刻ごとに出る)
+            let mut items: Vec<String> = vec![];
+            for c in 1..=n {
+                let txt = lc.layer_text(lr, c);
+                if !txt.is_empty() {
+                    items.push(format!("c{}:{}", c, txt));
+                }
+            }
+            if !items.is_empty() {
+                tr.notes.push((t, items.join(" ")));
+            }
         }
         let (all, any) = lc.fire_state(config);
         if all {
@@ -708,7 +724,7 @@ pub fn sweep(config: &Config, lr: &LayerRules, p: usize, nmax: usize) -> (usize,
                 pos += len;
             }
             let want = 2 * n - 2 + p;
-            match run(config, lr, n, &mask, &[], want + 2, false) {
+            match run(config, lr, n, &mask, &[], want + 2, false, None) {
                 Ok(t) if t == want => None,
                 Ok(t) => Some(format!("{:?}: fired at t={} (want {})", lay, t, want)),
                 Err(e) => Some(format!("{:?}: {} (want {})", lay, e, want)),
@@ -769,7 +785,7 @@ pub fn random(config: &Config, lr: &LayerRules, pmin: usize, pmax: usize, count:
                 pos += len;
             }
             let want = 2 * n - 2 + p;
-            match run(config, lr, n, &mask, &[], want + 2, false) {
+            match run(config, lr, n, &mask, &[], want + 2, false, None) {
                 Ok(t) if t == want => None,
                 Ok(t) => Some(format!("{:?}: fired at t={} (want {})", lay, t, want)),
                 Err(e) => Some(format!("{:?}: {} (want {})", lay, e, want)),

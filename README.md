@@ -2,15 +2,14 @@
 
 FSSP is as known as Firing Squad Synchronization Problem. This repository is a Rust implementation (including the fault-tolerant FSSP of Umeo 2004).
 
-耐故障 FSSP(Umeo 2004 の A1/A2/A3)を含む rust 実装です。設計と論文との差異は
-`Fault-Tolerant FSSP SPEC.md`、作業記録は `MEMO.md` を参照してください。
+一斉射撃問題(FSSP)の rust 実装です。故障セルを含む配列の同期(Umeo 2004 の A3)は、
+素の FSSP 規則表の上に「層」として故障用の信号を重ねる方式(`--layer`)で実装しています。
+設計は `LAYER-DESIGN.md`、論文との対応と設計の経緯は `Fault-Tolerant FSSP SPEC.md`、
+作業記録は `MEMO.md` を参照してください。
 
 ## 必要なもの
 
 - Rust(cargo)
-- Python 3(標準ライブラリのみ。規則表の生成器とスイープに使う)
-- Windows を前提にしたパスで書いていますが、`rust/freeze_tools.py` の `BIN` を
-  変えれば他の OS でも同じです
 
 ## ビルド
 
@@ -21,78 +20,60 @@ cargo build --release
 
 実行ファイルは `rust\target\release\fssp.exe` です。以下のコマンドは `rust` ディレクトリで実行します。
 
-## 規則表の生成(clone 後に 1 回)
+## ファイル
 
-耐故障用の規則表は大きい(200〜270 MB)ので git には入れず、リポジトリの基底
-`balzer-freeze.rul.txt` から生成器で作ります。
-
-```
-python freeze_tools.py add_ab      # -> ..\balzer-freeze-full.rul.txt(従来モード用)
-python pure_tools.py add_pure      # -> ..\balzer-freeze-pure.rul.txt(--pure 用、約 2 分)
-```
-
-| 規則表 | 用途 |
+| ファイル | 中身 |
 |---|---|
-| `balzer.rul.txt` `mazoyer.rul.txt` `waksman-slim.rul.txt` | 故障なしの通常 FSSP |
-| `balzer-freeze-full.rul.txt` | 故障あり、従来モード(A1/A2/A3) |
-| `balzer-freeze-pure.rul.txt` | 故障あり、純粋シフト線モード `--pure`(A3 専用) |
+| `balzer.rul.txt` `mazoyer.rul.txt` `waksman-slim.rul.txt` | 素の FSSP 規則表(故障を知らない) |
+| `layer-a3.lay.txt` | 耐故障の層の規則(A3、24 規則)。基底の状態を見ないので、上のどの規則表とも組み合わせられる |
+| `LAYER-DESIGN.md` | 層方式の設計(レーン、規則の書式、A3 の機構、セル機能の決まり) |
 
 ## 実行例
 
 故障なし(通常の FSSP、並列実行):
 
 ```
-.\target\release\fssp.exe -r ..\waksman-slim.rul.txt -s 100
+.\target\release\fssp.exe -r ..\waksman-slim.rul.txt -s 100000
 ```
 
 1 ステップごとの途中経過を端末に出す(`-c` は ANSI 色付き):
 
 ```
 .\target\release\fssp.exe -r ..\balzer.rul.txt -s 20 -d
-.\target\release\fssp.exe -r ..\balzer.rul.txt -s 20 -c
 ```
 
-故障あり。`-f` に故障セル(1 始まり、`a-b` と `,` 区切り)を与えます。A1/A2 は
-各正常区間の長さが隣の故障区間以上(n_i ≥ m_i)、A3(`--a3`)はさらに n_i + m_i ≥ p − i
-が条件で、同期時刻は 2n−2(A3 は 2n−2+p)です。
+故障あり。`-f` に故障セル(1 始まり、`a-b` と `,` 区切り)を与えます。条件は
+各正常区間の長さが右隣の故障区間より長いこと(n_i > m_i)と n_i + m_i ≥ p − i で、
+同期時刻は 2n−2+p(p は故障区間の数)です。注入は使いません。
 
 ```
-.\target\release\fssp.exe -r ..\balzer-freeze-full.rul.txt -s 35 -f 14-15,24 --a3
-.\target\release\fssp.exe -r ..\balzer-freeze-full.rul.txt -s 35 -f 14-15,24 --a3 -c
+.\target\release\fssp.exe -r ..\balzer.rul.txt -s 35 -f 14-15,24 --layer --lrule ..\layer-a3.lay.txt
+.\target\release\fssp.exe -r ..\waksman-slim.rul.txt -s 1000 -f 201-260,451-470,701-705,901 --layer --lrule ..\layer-a3.lay.txt
 ```
 
-純粋シフト線モード(故障セルは左右の隣の状態を写すだけ。A3 専用、条件は n_i > m_i)。
-規則表は pure 用を指定します:
-
-```
-.\target\release\fssp.exe -r ..\balzer-freeze-pure.rul.txt -s 35 -f 14-15,24 --a3 --pure
-.\target\release\fssp.exe -r ..\balzer-freeze-pure.rul.txt -s 1000 -f 201-260,451-470,701-705,901 --a3 --pure
-```
+`-d` を付けると、各時刻に 2 行出ます。1 行目は基底の状態(凍結しているセルに `*`)、
+2 行目は層の信号(`S>` は右行き、`<R2` は左行き、`~1` は 1/3 信号の位相、`!w` は印)。
+環境変数 `FSSP_LAYER_TRACE=1` を付けると、適用した層の規則も出ます。
 
 ## ブラウザで見る(時空図ビューア)
 
-`--html` で `-d -c` と同じ内容(各時刻の状態、故障セルの右行き線/左行き線、凍結、注記)を
-自己完結の HTML に書き出します。ブラウザで開くと時刻の再生、ズーム、状態名での強調、
-セルをクリックして 1 歩前の入力と遷移規則の鍵を確認、時空図全体の PNG / SVG 保存ができます。
+`--html` で時空図を自己完結の HTML に書き出します(`--json` で JSON も出せます)。
+`--layer` では、層の信号を各時刻の注記に出します。
 
 ```
-.\target\release\fssp.exe -r ..\balzer-freeze-pure.rul.txt -s 1000 -f 201-260,451-470,701-705,901 --a3 --pure --html big.html
-start big.html
+.\target\release\fssp.exe -r ..\balzer.rul.txt -s 35 -f 14-15,24 --layer --lrule ..\layer-a3.lay.txt --html out.html
+start out.html
 ```
 
-`--json out.json` で同じ内容の JSON も出せます(`rust\viewer.html` を単体で開いてドロップすると表示されます)。
-
-## スイープ(定理の検証)
-
-条件を満たす配置を網羅して「全正常セルが 2n−2(+p) に同時発火、注入 0(A2 は p)」を確認します。
-規則表は 1 回だけ読む一括モード(`--batch`)で回るので数秒〜20 秒です。
+## 検証
 
 ```
-python freeze_tools.py sweep_a1    # A1: 305 配置
-python freeze_tools.py sweep_a2    # A2: 487 配置
-python freeze_tools.py sweep_a3    # A3: 1695 配置
-python pure_tools.py sweep 1 1     # --pure A3: n_i >= m_i+1、最終区間 >= 1、p=1..4、n <= 16(1451 配置)
-python pure_tools.py sweep_highp 1 1500 80   # --pure A3: p=5..12 のランダム配置 1500 個(seed 1、n <= 80)
+# A3 の条件を満たす全配置(p 個の故障区間、全長 n <= nmax)を並列に調べる
+.\target\release\fssp.exe -r ..\balzer.rul.txt --layer --lrule ..\layer-a3.lay.txt --layer-sweep 3,30
+# 高い p のランダム配置(pmin,pmax,個数,nmax,seed)
+.\target\release\fssp.exe -r ..\balzer.rul.txt --layer --lrule ..\layer-a3.lay.txt --layer-random 5,20,3000,200,1
+# Lemma 1(凍結・解凍で全体が Δt 遅れるだけになること)を全行照合する
+.\target\release\fssp.exe -r ..\balzer.rul.txt -s 37 --lemma1
 cargo test --release
 ```
 
@@ -102,6 +83,11 @@ cargo test --release
 .\target\release\fssp.exe -h
 ```
 
-`--inject kind@cell@t`(制御メッセージの注入、デバッグ用)、`--wallset state@t`、
-`-t`(ステップ上限)、`--strict`(条件を満たさない配置を拒否)、`--batch <file>` があります。
-未定義の遷移鍵を調べるときは環境変数 `FSSP_TRACE_FB=1` を付けて実行します。
+`--inject freeze|thaw@セル@時刻`(`--layer` で凍結/解凍の制御信号を与える、検証用)、
+`-t`(`--layer` のステップ上限)があります。
+
+## 以前の実装
+
+2026-12-19 までは、凍結と信号の重なりを全て状態遷移規則に展開した実装(A1/A2/A3 の
+従来モードと `--pure`、規則表 725 万〜1355 万規則)でした。層方式への移行で削除しました。
+git の履歴(コミット 47ed734 以前)と `MEMO.md` に残っています。
