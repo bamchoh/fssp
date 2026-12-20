@@ -1,0 +1,167 @@
+# 層の規則(A_2c: 卒論の A_2 を、区間の識別なしで一般の p に広げたもの。試作)。
+# 土台は A3(layer-a3.lay.txt)。区間の見分けは A3 の往復対 a/b(状態数は p によらない)。
+# そこに A_2 の「n_k ≤ m_k なら次の区間の将軍を E で早く起こし、その分だけ長く凍結する」を足す。
+#   - 途中の区間(早く生まれた区間): A3 と同じく右端から凍結し、往復対で解凍の時刻を決める。
+#     往復対も早く出るので、足りない遅れは区間の中で測って足す(印 mk と信号 rho)。
+#   - 最後の区間(早く生まれた区間): 卒論 A_2 の p=1 と同じく中点から凍結し、U と V の会合で解凍する。
+
+signal R S      # Umeo の時刻に生まれた将軍の 1/1 信号
+signal R Sx     # E で早く生まれた将軍の 1/1 信号
+signal R NG
+signal R E
+signal R U
+signal R Ua
+signal R a
+signal R b
+signal R rhoR   # 遅れを足す往復の帰り
+signal L R2
+signal L frz
+signal L aR
+signal L bR
+signal L Qx
+signal L W
+signal L gm     # 遅れを測る 1/1 信号(U が右端を通るときに出る)
+signal L rho    # 遅れを足す往復の行き
+signal M g
+signal M bb
+signal M hb
+signal M ha
+signal M kb
+signal M thw
+signal M id
+signal M se
+signal M ex     # 早く生まれた区間の右端の印
+signal M ex2    # rho を 1 歩とどめた印
+signal M y0     # 左行き 1/5 信号(遅れを測る)
+signal M y1
+signal M y2
+signal M y3
+signal M y4
+signal M mk1    # 遅れの印(1/5 信号と gm の会合。番号は会合の位相)
+signal M mk3
+signal M st2
+signal M fzl
+signal M fzr
+signal M twl
+signal M twr
+signal M v0
+signal M v1
+signal M v2
+
+init R+S T+
+
+# ════ A3 の部分 ════
+# 凍結の起動(右端から)。S でも Sx でも同じ
+rule l.R:S, rf, !l.lf -> freeze L+frz R+a R=a M+bb
+rule l.R:S, rf, l.M:g -> freeze L+frz R+a R=a M+bb
+rule l.R:Sx, rf, !l.lf -> freeze L+frz R+a R=a M+bb
+rule l.R:Sx, rf, l.M:g -> freeze L+frz R+a R=a M+bb
+rule c.M:bb -> M-bb R+b
+rule c.L:frz, lb -> L-frz
+rule c.L:R2, lb -> L-R2
+# 第 2 反射
+rule c.R:S, lf, !c.M:g -> R-S L+R2
+rule c.R:Sx, lf, !c.M:g -> R-Sx
+rule c.M:g -> M-g
+# 会合(1/3 信号も消す。消さないと右端で E を出してしまう)
+rule l.T:2, r.L:R2 -> R+NG R=NG
+rule c.T:0, c.L:R2 -> L-R2 T-
+rule l.T:1, c.L:R2 -> R+NG R=NG L-R2
+rule c.T:1, r.L:R2 -> T-
+rule c.T:1, r.L:R2, rf -> R+NG
+#   早く生まれた区間では 1/3 信号と R2 の時刻がずれ、隣り合ってすれ違う形も起こる
+rule c.T:2, r.L:R2, !rf -> T- R+NG
+rule l.T:2, c.L:R2 -> L-R2
+rule c.R:NG, lf -> R-NG general R+S R=S T+ M+g
+# 往復対
+rule c.R:b, lf, !c.M:hb -> R=b M+hb
+rule c.R:b, c.M:hb -> M-hb
+rule c.R:a, rw -> R-a L+aR
+rule c.R:b, rw, !lf -> R-b L+bR
+rule c.R:b, rw, c.M:hb -> R-b L+bR
+rule c.L:aR, rf, !c.M:ha -> L=aR M+ha
+rule c.L:aR, c.M:ha -> M-ha
+#   Umeo の時刻に生まれた区間: そのまま解凍
+rule c.L:aR, rf, !c.M:ha, r.L:bR, !c.M:ex -> thaw M+thw M+kb
+#   早く生まれた区間: 解凍せずに rho を左へ出す(右隣を読むので 1 歩とどめる)
+rule c.L:aR, rf, !c.M:ha, r.L:bR, c.M:ex, !c.M:mk1 -> M+kb L+rho L=rho M+ex2
+#   遅れが 0(印 mk1 が右端にある)なら、そのまま解凍
+rule c.L:aR, rf, !c.M:ha, r.L:bR, c.M:ex, c.M:mk1 -> thaw M+thw M+kb M-mk1
+rule c.L:aR, c.M:kb -> L-aR
+rule c.L:bR, c.M:kb -> L-bR M-kb
+rule r.M:thw -> thaw M+thw
+rule c.M:thw -> M-thw
+
+# ════ E(次の区間の将軍を早く起こす) ════
+rule c.R:S, rf -> M+id
+rule c.R:Sx, rf -> M+id M+ex M+y0
+rule c.T:2, rf, c.M:id -> R+E M+se
+rule c.R:E, lf -> R-E general R+Sx R=Sx T+ M+g
+# R2 が静止信号 se で右へ反射して U。U は次の区間の左端で Ua になり、その次の区間の左端で R2 を出す
+rule c.M:se, r.L:R2 -> R+U R=U
+rule c.M:se, c.L:R2 -> L-R2 M-se
+rule c.R:U, lf -> R-U R+Ua
+rule c.R:Ua, lf -> R-Ua
+rule l.R:Ua, lf -> L+R2
+
+# ════ 途中の区間で遅れを測る ════
+# 1/5 信号 y(Sx が右端に着いたときに出る)と、Ua が右端を通るときに出る gm の会合で印 mk
+rule c.M:y0 -> M-y0 M+y1
+rule c.M:y1, !c.L:gm -> M-y1 M+y2
+rule c.M:y2 -> M-y2 M+y3
+rule c.M:y3, !c.L:gm -> M-y3 M+y4
+rule c.M:y4 -> M-y4
+rule r.M:y4 -> M+y0
+rule c.R:Ua, rf, c.M:ex -> L+gm L=gm
+rule c.L:gm, lb -> L-gm
+#   Sx と Ua が右端に着く時刻の差 G は 2D+1(奇数)なので、会合は位相 1 か 3 で起きる。
+#   G = 4a + k のとき印は右端から a セル左。足す遅れは k=1 で 2a、k=3 で 2a+1。
+rule c.L:gm, c.M:y1 -> L-gm M-y1 M+mk1
+rule c.L:gm, c.M:y3 -> L-gm M-y3 M+mk3
+# rho が印で折り返し、右端に戻ったら解凍
+rule c.M:ex2 -> M-ex2
+#   k=3: 印のセルで折り返す(往復 2a、行きの 1 歩とどめと合わせて 2a+1)
+rule c.L:rho, c.M:mk3, !rf -> L-rho R+rhoR M-mk3
+#   a=0(印が右端): 折り返さずにその場で解凍
+rule c.L:rho, c.M:mk3, rf -> L-rho M-mk3 thaw M+thw
+#   k=1: 印の右隣で折り返し、左隣を読むので 1 歩とどめる(往復 2a−2、とどめ 2 歩で 2a)
+rule c.L:rho, l.M:mk1 -> L-rho R+rhoR R=rhoR
+rule c.M:mk1, r.L:rho -> M-mk1
+rule c.L:rho, lb -> L-rho
+rule c.R:rhoR, rf -> R-rhoR thaw M+thw
+
+# ════ 最後の区間(早く生まれた区間): 卒論 A_2 の p=1 と同じ ════
+rule r.M:fzl -> freeze M+fzl
+rule l.M:fzr -> freeze M+fzr
+rule c.M:fzl -> M-fzl
+rule c.M:fzr -> M-fzr
+rule r.M:twl -> thaw M+twl
+rule l.M:twr -> thaw M+twr
+rule c.M:twl -> M-twl
+rule c.M:twr -> M-twr
+rule c.R:Sx, rw, !lb -> L+Qx
+rule c.L:Qx, lb -> L-Qx
+rule l.T:2, r.L:Qx -> freeze M+fzl M+fzr M+st2
+rule l.T:0, r.L:Qx -> freeze M+fzl M+fzr M+st2
+rule l.T:2, r.R:Sx, r.rw -> freeze M+fzl M+fzr M+st2
+rule l.T:0, r.R:Sx, r.rw -> freeze M+fzl M+fzr M+st2
+rule l.T:0, l.R:Sx, rw -> freeze M+fzl M+fzr M+st2
+rule c.R:Sx, r.rw -> M+v0
+rule c.M:v0 -> M-v0 M+v1
+rule c.M:v1 -> M-v1 M+v2
+rule c.M:v2 -> M-v2
+rule r.M:v2 -> M+v0
+rule c.R:Ua, c.M:v0 -> L+W
+rule c.R:Ua, r.M:v1 -> L+W L=W
+rule c.M:st2, c.L:W -> thaw M+twl M+twr M-st2 L-W
+rule c.M:st2, c.R:Ua, c.M:v0 -> thaw M+twl M+twr M-st2
+rule l.T:2, r.L:Qx, c.L:W -> thaw M-fzl M-fzr M-st2
+rule l.T:2, r.L:Qx, c.R:Ua, c.M:v0 -> thaw M-fzl M-fzr M-st2
+rule l.T:0, r.L:Qx, c.L:W -> thaw M-fzl M-fzr M-st2
+rule l.T:0, r.L:Qx, c.R:Ua, c.M:v0 -> thaw M-fzl M-fzr M-st2
+rule l.T:2, r.R:Sx, r.rw, c.L:W -> thaw M-fzl M-fzr M-st2
+rule l.T:2, r.R:Sx, r.rw, c.R:Ua, c.M:v0 -> thaw M-fzl M-fzr M-st2
+rule l.T:0, r.R:Sx, r.rw, c.L:W -> thaw M-fzl M-fzr M-st2
+rule l.T:0, r.R:Sx, r.rw, c.R:Ua, c.M:v0 -> thaw M-fzl M-fzr M-st2
+rule l.T:0, l.R:Sx, rw, c.L:W -> thaw M-fzl M-fzr M-st2
+rule l.T:0, l.R:Sx, rw, c.R:Ua, c.M:v0 -> thaw M-fzl M-fzr M-st2
