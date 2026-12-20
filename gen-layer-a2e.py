@@ -101,5 +101,14 @@ g.append('rule c.M:h0, !rf -> M-h0 R+rhoR')
 
 head = head.replace('# 層の規則(A_2c:', '# 層の規則(A_2e: A_2c に、対が印より先に戻ったときの道(w)を足し、自分の対を凍結中の区間でだけ認めるようにしたもの。gen-layer-a2e.py で生成。元の説明は A_2c:', 1)
 out = head + '\n'.join(g) + '\n\n# ════ 最後の区間' + tail
+# last interval: when Ua (or U) reaches the left neighbour of the freeze origin while v is at the
+# origin in phase 1, the thaw is due right now (the causal limit; the meeting of Ua and v would fall
+# left of the origin and W could not come back to it)
+out += '''
+# 最後の区間: Ua(または U)が凍結の起点の左隣に着いたとき、v が起点で位相 1 なら、解凍はちょうど今。
+# Ua と v の会合が起点より左になり、W が起点に戻れない場合(因果の限界ちょうど)。
+rule c.M:st2, c.M:v1, l.R:Ua -> thaw M+twl M+twr M-st2
+rule c.M:st2, c.M:v1, l.R:U -> thaw M+twl M+twr M-st2
+'''
 open(a.o, 'w', encoding='utf-8').write(out)
 print(f'{a.o}: holds={H} default={a.default} zmax={ZMAX}')

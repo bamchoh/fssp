@@ -343,3 +343,8 @@ rule l.T:0, r.R:Sx, r.rw, c.L:W -> thaw M-fzl M-fzr M-st2
 rule l.T:0, r.R:Sx, r.rw, c.R:Ua, c.M:v0 -> thaw M-fzl M-fzr M-st2
 rule l.T:0, l.R:Sx, rw, c.L:W -> thaw M-fzl M-fzr M-st2
 rule l.T:0, l.R:Sx, rw, c.R:Ua, c.M:v0 -> thaw M-fzl M-fzr M-st2
+
+# 最後の区間: Ua(または U)が凍結の起点の左隣に着いたとき、v が起点で位相 1 なら、解凍はちょうど今。
+# Ua と v の会合が起点より左になり、W が起点に戻れない場合(因果の限界ちょうど)。
+rule c.M:st2, c.M:v1, l.R:Ua -> thaw M+twl M+twr M-st2
+rule c.M:st2, c.M:v1, l.R:U -> thaw M+twl M+twr M-st2
