@@ -1,0 +1,341 @@
+# 層の規則(A_2e: A_2c に、対が印より先に戻ったときの道(w)を足したもの。gen-layer-a2e.py で生成。元の説明は A_2c: 卒論の A_2 を、区間の識別なしで一般の p に広げたもの。試作)。
+# 土台は A3(layer-a3.lay.txt)。区間の見分けは A3 の往復対 a/b(状態数は p によらない)。
+# そこに A_2 の「n_k ≤ m_k なら次の区間の将軍を E で早く起こし、その分だけ長く凍結する」を足す。
+#   - 途中の区間(早く生まれた区間): A3 と同じく右端から凍結し、往復対で解凍の時刻を決める。
+#     往復対も早く出るので、足りない遅れは区間の中で測って足す(印 mk と信号 rho)。
+#   - 最後の区間(早く生まれた区間): 卒論 A_2 の p=1 と同じく中点から凍結し、U と V の会合で解凍する。
+
+signal R S      # Umeo の時刻に生まれた将軍の 1/1 信号
+signal R Sx     # E で早く生まれた将軍の 1/1 信号
+signal R NG
+signal R E
+signal R U
+signal R Ua
+signal R a
+signal R b
+signal R rhoR   # 遅れを足す往復の帰り
+signal L R2
+signal L frz
+signal L aR
+signal L bR
+signal L Qx
+signal L W
+signal L gm     # 遅れを測る 1/1 信号(U が右端を通るときに出る)
+signal L rho    # 遅れを足す往復の行き
+signal M g
+signal M bb
+signal M hb
+signal M ha
+signal M kb
+signal M thw
+signal M id
+signal M se
+signal M ex     # 早く生まれた区間の右端の印
+signal M ex2    # rho を 1 歩とどめた印
+signal M y0     # 左行き 1/5 信号(遅れを測る)
+signal M y1
+signal M y2
+signal M y3
+signal M y4
+signal M mk1    # 遅れの印(1/5 信号と gm の会合。番号は会合の位相)
+signal M mk3
+signal M w00
+signal M w01
+signal M w02
+signal M w10
+signal M w11
+signal M w12
+signal M w20
+signal M w21
+signal M w22
+signal M w30
+signal M w31
+signal M w32
+signal M w50
+signal M w51
+signal M w52
+signal M w60
+signal M w61
+signal M w62
+signal M w70
+signal M w71
+signal M w72
+signal M w80
+signal M w81
+signal M w82
+signal M w90
+signal M w91
+signal M w92
+signal M h0
+signal M h1
+signal M h2
+signal M st2
+signal M fzl
+signal M fzr
+signal M twl
+signal M twr
+signal M v0
+signal M v1
+signal M v2
+
+init R+S T+
+
+# ════ A3 の部分 ════
+# 凍結の起動(右端から)。S でも Sx でも同じ
+rule l.R:S, rf, !l.lf -> freeze L+frz R+a R=a M+bb
+rule l.R:S, rf, l.M:g -> freeze L+frz R+a R=a M+bb
+rule l.R:Sx, rf, !l.lf -> freeze L+frz R+a R=a M+bb
+rule l.R:Sx, rf, l.M:g -> freeze L+frz R+a R=a M+bb
+rule c.M:bb -> M-bb R+b
+rule c.L:frz, lb -> L-frz
+rule c.L:R2, lb -> L-R2
+# 第 2 反射
+rule c.R:S, lf, !c.M:g -> R-S L+R2
+rule c.R:Sx, lf, !c.M:g -> R-Sx
+rule c.M:g -> M-g
+# 会合(1/3 信号も消す。消さないと右端で E を出してしまう)
+rule l.T:2, r.L:R2 -> R+NG R=NG
+rule c.T:0, c.L:R2 -> L-R2 T-
+rule l.T:1, c.L:R2 -> R+NG R=NG L-R2
+rule c.T:1, r.L:R2 -> T-
+rule c.T:1, r.L:R2, rf -> R+NG
+#   早く生まれた区間では 1/3 信号と R2 の時刻がずれ、隣り合ってすれ違う形も起こる
+rule c.T:2, r.L:R2, !rf -> T- R+NG
+rule l.T:2, c.L:R2 -> L-R2
+rule c.R:NG, lf -> R-NG general R+S R=S T+ M+g
+# 往復対
+rule c.R:b, lf, !c.M:hb -> R=b M+hb
+rule c.R:b, c.M:hb -> M-hb
+rule c.R:a, rw -> R-a L+aR
+rule c.R:b, rw, !lf -> R-b L+bR
+rule c.R:b, rw, c.M:hb -> R-b L+bR
+rule c.L:aR, rf, !c.M:ha -> L=aR M+ha
+rule c.L:aR, c.M:ha -> M-ha
+#   Umeo の時刻に生まれた区間: そのまま解凍
+rule c.L:aR, rf, !c.M:ha, r.L:bR, !c.M:ex -> thaw M+thw M+kb
+#   早く生まれた区間: 解凍せずに rho を左へ出す(右隣を読むので 1 歩とどめる)
+rule c.L:aR, rf, !c.M:ha, r.L:bR, c.M:ex, !c.M:mk1 -> M+kb L+rho L=rho M+ex2
+#   遅れが 0(印 mk1 が右端にある)なら、そのまま解凍
+rule c.L:aR, rf, !c.M:ha, r.L:bR, c.M:ex, c.M:mk1 -> thaw M+thw M+kb M-mk1
+rule c.L:aR, c.M:kb -> L-aR
+rule c.L:bR, c.M:kb -> L-bR M-kb
+rule r.M:thw -> thaw M+thw
+rule c.M:thw -> M-thw
+
+# ════ E(次の区間の将軍を早く起こす) ════
+rule c.R:S, rf -> M+id
+rule c.R:Sx, rf -> M+id M+ex M+y0
+rule c.T:2, rf, c.M:id -> R+E M+se
+rule c.R:E, lf -> R-E general R+Sx R=Sx T+ M+g
+# R2 が静止信号 se で右へ反射して U。U は次の区間の左端で Ua になり、その次の区間の左端で R2 を出す
+rule c.M:se, r.L:R2 -> R+U R=U
+rule c.M:se, c.L:R2 -> L-R2 M-se
+rule c.R:U, lf -> R-U R+Ua
+rule c.R:Ua, lf -> R-Ua
+rule l.R:Ua, lf -> L+R2
+
+# ════ 途中の区間で遅れを測る ════
+# 1/5 信号 y(Sx が右端に着いたときに出る)と、Ua が右端を通るときに出る gm の会合で印 mk
+rule c.M:y0 -> M-y0 M+y1
+rule c.M:y1, !c.L:gm -> M-y1 M+y2
+rule c.M:y2 -> M-y2 M+y3
+rule c.M:y3, !c.L:gm -> M-y3 M+y4
+rule c.M:y4 -> M-y4
+rule r.M:y4 -> M+y0
+rule c.R:Ua, rf, c.M:ex -> L+gm L=gm
+rule c.L:gm, lb -> L-gm
+#   Sx と Ua が右端に着く時刻の差 G は 2D+1(奇数)なので、会合は位相 1 か 3 で起きる。
+#   G = 4a + k のとき印は右端から a セル左。足す遅れは k=1 で 2a、k=3 で 2a+1。
+rule c.L:gm, c.M:y1 -> L-gm M-y1 M+mk1
+rule c.L:gm, c.M:y3 -> L-gm M-y3 M+mk3
+# rho が印で折り返し、右端に戻ったら解凍
+rule c.M:ex2 -> M-ex2
+#   k=3: 印のセルで折り返す(往復 2a、行きの 1 歩とどめと合わせて 2a+1)
+rule c.L:rho, c.M:mk3, !rf -> L-rho R+rhoR M-mk3
+#   a=0(印が右端): 折り返さずにその場で解凍
+rule c.L:rho, c.M:mk3, rf -> L-rho M-mk3 thaw M+thw
+#   k=1: 印の右隣で折り返し、左隣を読むので 1 歩とどめる(往復 2a−2、とどめ 2 歩で 2a)
+rule c.L:rho, l.M:mk1 -> L-rho R+rhoR R=rhoR
+rule c.M:mk1, r.L:rho -> M-mk1
+rule c.L:rho, lb -> L-rho
+rule c.R:rhoR, rf -> R-rhoR thaw M+thw
+
+# ════ 対が印より先に戻ったとき(生成: gen-layer-a2e.py) ════
+# rho が y に追いついたら、y を連れて 1/3 の w で右へ戻る。gm と会ったら rhoR を右端へ返す。
+# w の名前の 1 桁目は追いつき方(0〜3: 右隣から y の位相、5〜9: 同じセルで y の位相+5)、2 桁目は w の位相。
+rule c.L:rho, l.M:y0, !l.L:gm, !c.L:gm -> L-rho M+w02
+rule c.M:y0, r.L:rho, !c.L:gm, !r.L:gm -> M-y0 M-y1
+rule c.L:rho, l.M:y1, !l.L:gm, !c.L:gm -> L-rho M+w12
+rule c.M:y1, r.L:rho, !c.L:gm, !r.L:gm -> M-y1 M-y2
+rule c.L:rho, l.M:y2, !l.L:gm, !c.L:gm -> L-rho M+w22
+rule c.M:y2, r.L:rho, !c.L:gm, !r.L:gm -> M-y2 M-y3
+rule c.L:rho, l.M:y3, !l.L:gm, !c.L:gm -> L-rho M+w32
+rule c.M:y3, r.L:rho, !c.L:gm, !r.L:gm -> M-y3 M-y4
+rule c.L:rho, c.M:y0, !c.L:gm, !l.M:y0, !l.M:y1, !l.M:y2, !l.M:y3 -> L-rho M-y0 M-y1 M+w50
+rule c.L:rho, c.M:y1, !c.L:gm, !l.M:y0, !l.M:y1, !l.M:y2, !l.M:y3 -> L-rho M-y1 M-y2 M+w60
+rule c.L:rho, c.M:y2, !c.L:gm, !l.M:y0, !l.M:y1, !l.M:y2, !l.M:y3 -> L-rho M-y2 M-y3 M+w70
+rule c.L:rho, c.M:y3, !c.L:gm, !l.M:y0, !l.M:y1, !l.M:y2, !l.M:y3 -> L-rho M-y3 M-y4 M+w80
+rule c.L:rho, c.M:y4, !c.L:gm, !l.M:y0, !l.M:y1, !l.M:y2, !l.M:y3 -> L-rho M-y4 M+w90
+rule r.M:y4, r.L:rho -> M-y0
+# rho が右隣にいるステップに gm が y1 と会うとき: 印を作らず、印を読んだときと同じ時刻に折り返す
+rule c.L:rho, l.L:gm, l.M:y1 -> L-rho R+rhoR R=rhoR
+rule c.L:gm, c.M:y1, r.L:rho -> M-mk1
+rule c.M:w00 -> M-w00 M+w01
+rule c.M:w01 -> M-w01 M+w02
+rule c.M:w02 -> M-w02
+rule c.M:w02, rf -> M+w00
+rule l.M:w02, !l.L:gm, !c.L:gm -> M+w00
+rule c.M:w10 -> M-w10 M+w11
+rule c.M:w11 -> M-w11 M+w12
+rule c.M:w12 -> M-w12
+rule c.M:w12, rf -> M+w10
+rule l.M:w12, !l.L:gm, !c.L:gm -> M+w10
+rule c.M:w20 -> M-w20 M+w21
+rule c.M:w21 -> M-w21 M+w22
+rule c.M:w22 -> M-w22
+rule c.M:w22, rf -> M+w20
+rule l.M:w22, !l.L:gm, !c.L:gm -> M+w20
+rule c.M:w30 -> M-w30 M+w31
+rule c.M:w31 -> M-w31 M+w32
+rule c.M:w32 -> M-w32
+rule c.M:w32, rf -> M+w30
+rule l.M:w32, !l.L:gm, !c.L:gm -> M+w30
+rule c.M:w50 -> M-w50 M+w51
+rule c.M:w51 -> M-w51 M+w52
+rule c.M:w52 -> M-w52
+rule c.M:w52, rf -> M+w50
+rule l.M:w52, !l.L:gm, !c.L:gm -> M+w50
+rule c.M:w60 -> M-w60 M+w61
+rule c.M:w61 -> M-w61 M+w62
+rule c.M:w62 -> M-w62
+rule c.M:w62, rf -> M+w60
+rule l.M:w62, !l.L:gm, !c.L:gm -> M+w60
+rule c.M:w70 -> M-w70 M+w71
+rule c.M:w71 -> M-w71 M+w72
+rule c.M:w72 -> M-w72
+rule c.M:w72, rf -> M+w70
+rule l.M:w72, !l.L:gm, !c.L:gm -> M+w70
+rule c.M:w80 -> M-w80 M+w81
+rule c.M:w81 -> M-w81 M+w82
+rule c.M:w82 -> M-w82
+rule c.M:w82, rf -> M+w80
+rule l.M:w82, !l.L:gm, !c.L:gm -> M+w80
+rule c.M:w90 -> M-w90 M+w91
+rule c.M:w91 -> M-w91 M+w92
+rule c.M:w92 -> M-w92
+rule c.M:w92, rf -> M+w90
+rule l.M:w92, !l.L:gm, !c.L:gm -> M+w90
+rule c.L:gm, c.M:w00 -> M-w00 M-w01 L-gm M+h0
+rule c.L:gm, c.M:w01 -> M-w01 M-w02 L-gm M+h0
+rule c.L:gm, c.M:w02 -> M-w02 L-gm M+h0
+rule c.L:gm, l.M:w02, !c.M:w00, !c.M:w01, !c.M:w02 ->  L-gm M+h0
+rule c.M:w02, r.L:gm -> M-w02
+rule c.L:gm, c.M:w10 -> M-w10 M-w11 L-gm M+h1
+rule c.L:gm, c.M:w11 -> M-w11 M-w12 L-gm M+h0
+rule c.L:gm, c.M:w12 -> M-w12 L-gm M+h0
+rule c.L:gm, l.M:w12, !c.M:w10, !c.M:w11, !c.M:w12 ->  L-gm M+h0
+rule c.M:w12, r.L:gm -> M-w12
+rule c.L:gm, c.M:w20 -> M-w20 M-w21 L-gm M+h0
+rule c.L:gm, c.M:w21 -> M-w21 M-w22 L-gm M+h0
+rule c.L:gm, c.M:w22 -> M-w22 L-gm M+h0
+rule c.L:gm, l.M:w22, !c.M:w20, !c.M:w21, !c.M:w22 ->  L-gm M+h0
+rule c.M:w22, r.L:gm -> M-w22
+rule c.L:gm, c.M:w30 -> M-w30 M-w31 L-gm M+h2
+rule c.L:gm, c.M:w31 -> M-w31 M-w32 L-gm M+h0
+rule c.L:gm, c.M:w32 -> M-w32 L-gm M+h1
+rule c.L:gm, l.M:w32, !c.M:w30, !c.M:w31, !c.M:w32 ->  L-gm M+h0
+rule c.M:w32, r.L:gm -> M-w32
+rule c.L:gm, c.M:w50 -> M-w50 M-w51 L-gm M+h0
+rule c.L:gm, c.M:w51 -> M-w51 M-w52 L-gm M+h0
+rule c.L:gm, c.M:w52 -> M-w52 L-gm M+h0
+rule c.L:gm, l.M:w52, !c.M:w50, !c.M:w51, !c.M:w52 ->  L-gm M+h0
+rule c.M:w52, r.L:gm -> M-w52
+rule c.L:gm, c.M:w60 -> M-w60 M-w61 L-gm M+h0
+rule c.L:gm, c.M:w61 -> M-w61 M-w62 L-gm M+h0
+rule c.L:gm, c.M:w62 -> M-w62 L-gm M+h0
+rule c.L:gm, l.M:w62, !c.M:w60, !c.M:w61, !c.M:w62 ->  L-gm M+h0
+rule c.M:w62, r.L:gm -> M-w62
+rule c.L:gm, c.M:w70 -> M-w70 M-w71 L-gm M+h0
+rule c.L:gm, c.M:w71 -> M-w71 M-w72 L-gm M+h0
+rule c.L:gm, c.M:w72 -> M-w72 L-gm M+h0
+rule c.L:gm, l.M:w72, !c.M:w70, !c.M:w71, !c.M:w72 ->  L-gm M+h0
+rule c.M:w72, r.L:gm -> M-w72
+rule c.L:gm, c.M:w80 -> M-w80 M-w81 L-gm M+h0
+rule c.L:gm, c.M:w81 -> M-w81 M-w82 L-gm M+h0
+rule c.L:gm, c.M:w82 -> M-w82 L-gm M+h0
+rule c.L:gm, l.M:w82, !c.M:w80, !c.M:w81, !c.M:w82 ->  L-gm M+h0
+rule c.M:w82, r.L:gm -> M-w82
+rule c.L:gm, c.M:w90, !rf -> M-w90 M-w91 L-gm R+rhoR
+rule c.L:gm, c.M:w90, rf -> M-w90 M-w91 L-gm thaw M+thw
+rule c.L:gm, c.M:w91 -> M-w91 M-w92 L-gm M+h0
+rule c.L:gm, c.M:w92 -> M-w92 L-gm M+h0
+rule c.L:gm, l.M:w92, !c.M:w90, !c.M:w91, !c.M:w92 ->  L-gm M+h0
+rule c.M:w92, r.L:gm -> M-w92
+# w が右端で待っているうちに Ua が着いたら、gm を出さずにそこで決める(位相は待った時間)
+rule c.R:Ua, rf, c.M:w00 -> L-gm M-w00 M-w01 M+h0
+rule c.R:Ua, rf, c.M:w01 -> L-gm M-w01 M-w02 M+h0
+rule c.R:Ua, rf, c.M:w02 -> L-gm M-w02 M-w00 M+h0
+rule c.R:Ua, rf, c.M:w10 -> L-gm M-w10 M-w11 M+h0
+rule c.R:Ua, rf, c.M:w11 -> L-gm M-w11 M-w12 M+h0
+rule c.R:Ua, rf, c.M:w12 -> L-gm M-w12 M-w10 thaw M+thw
+rule c.R:Ua, rf, c.M:w20 -> L-gm M-w20 M-w21 M+h0
+rule c.R:Ua, rf, c.M:w21 -> L-gm M-w21 M-w22 M+h0
+rule c.R:Ua, rf, c.M:w22 -> L-gm M-w22 M-w20 M+h0
+rule c.R:Ua, rf, c.M:w30 -> L-gm M-w30 M-w31 M+h1
+rule c.R:Ua, rf, c.M:w31 -> L-gm M-w31 M-w32 thaw M+thw
+rule c.R:Ua, rf, c.M:w32 -> L-gm M-w32 M-w30 M+h0
+rule c.R:Ua, rf, c.M:w50 -> L-gm M-w50 M-w51 M+h0
+rule c.R:Ua, rf, c.M:w51 -> L-gm M-w51 M-w52 M+h0
+rule c.R:Ua, rf, c.M:w52 -> L-gm M-w52 M-w50 M+h0
+rule c.R:Ua, rf, c.M:w60 -> L-gm M-w60 M-w61 M+h0
+rule c.R:Ua, rf, c.M:w61 -> L-gm M-w61 M-w62 M+h0
+rule c.R:Ua, rf, c.M:w62 -> L-gm M-w62 M-w60 M+h0
+rule c.R:Ua, rf, c.M:w70 -> L-gm M-w70 M-w71 M+h0
+rule c.R:Ua, rf, c.M:w71 -> L-gm M-w71 M-w72 M+h0
+rule c.R:Ua, rf, c.M:w72 -> L-gm M-w72 M-w70 M+h0
+rule c.R:Ua, rf, c.M:w80 -> L-gm M-w80 M-w81 M+h0
+rule c.R:Ua, rf, c.M:w81 -> L-gm M-w81 M-w82 M+h0
+rule c.R:Ua, rf, c.M:w82 -> L-gm M-w82 M-w80 M+h0
+rule c.R:Ua, rf, c.M:w90 -> L-gm M-w90 M-w91 thaw M+thw
+rule c.R:Ua, rf, c.M:w91 -> L-gm M-w91 M-w92 thaw M+thw
+rule c.R:Ua, rf, c.M:w92 -> L-gm M-w92 M-w90 M+h0
+rule c.M:h2 -> M-h2 M+h1
+rule c.M:h1 -> M-h1 M+h0
+rule c.M:h0, rf -> M-h0 thaw M+thw
+rule c.M:h0, !rf -> M-h0 R+rhoR
+
+# ════ 最後の区間(早く生まれた区間): 卒論 A_2 の p=1 と同じ ════
+rule r.M:fzl -> freeze M+fzl
+rule l.M:fzr -> freeze M+fzr
+rule c.M:fzl -> M-fzl
+rule c.M:fzr -> M-fzr
+rule r.M:twl -> thaw M+twl
+rule l.M:twr -> thaw M+twr
+rule c.M:twl -> M-twl
+rule c.M:twr -> M-twr
+rule c.R:Sx, rw, !lb -> L+Qx
+rule c.L:Qx, lb -> L-Qx
+rule l.T:2, r.L:Qx -> freeze M+fzl M+fzr M+st2
+rule l.T:0, r.L:Qx -> freeze M+fzl M+fzr M+st2
+rule l.T:2, r.R:Sx, r.rw -> freeze M+fzl M+fzr M+st2
+rule l.T:0, r.R:Sx, r.rw -> freeze M+fzl M+fzr M+st2
+rule l.T:0, l.R:Sx, rw -> freeze M+fzl M+fzr M+st2
+rule c.R:Sx, r.rw -> M+v0
+rule c.M:v0 -> M-v0 M+v1
+rule c.M:v1 -> M-v1 M+v2
+rule c.M:v2 -> M-v2
+rule r.M:v2 -> M+v0
+rule c.R:Ua, c.M:v0 -> L+W
+rule c.R:Ua, r.M:v1 -> L+W L=W
+rule c.M:st2, c.L:W -> thaw M+twl M+twr M-st2 L-W
+rule c.M:st2, c.R:Ua, c.M:v0 -> thaw M+twl M+twr M-st2
+rule l.T:2, r.L:Qx, c.L:W -> thaw M-fzl M-fzr M-st2
+rule l.T:2, r.L:Qx, c.R:Ua, c.M:v0 -> thaw M-fzl M-fzr M-st2
+rule l.T:0, r.L:Qx, c.L:W -> thaw M-fzl M-fzr M-st2
+rule l.T:0, r.L:Qx, c.R:Ua, c.M:v0 -> thaw M-fzl M-fzr M-st2
+rule l.T:2, r.R:Sx, r.rw, c.L:W -> thaw M-fzl M-fzr M-st2
+rule l.T:2, r.R:Sx, r.rw, c.R:Ua, c.M:v0 -> thaw M-fzl M-fzr M-st2
+rule l.T:0, r.R:Sx, r.rw, c.L:W -> thaw M-fzl M-fzr M-st2
+rule l.T:0, r.R:Sx, r.rw, c.R:Ua, c.M:v0 -> thaw M-fzl M-fzr M-st2
+rule l.T:0, l.R:Sx, rw, c.L:W -> thaw M-fzl M-fzr M-st2
+rule l.T:0, l.R:Sx, rw, c.R:Ua, c.M:v0 -> thaw M-fzl M-fzr M-st2
