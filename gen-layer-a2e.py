@@ -44,7 +44,7 @@ ap.add_argument('--no-fold', action='store_true', help='do not fold the mark pat
 ap.add_argument('--no-colour', action='store_true', help='do not colour the round-trip pairs')
 ap.add_argument('--no-frozen-gate', action='store_true', help='recognise the own pair also at a right end that is not frozen (as in layer-a2c)')
 ap.add_argument('--no-single', action='store_true', help='do not handle normal intervals of length 1 before the last (E1)')
-ap.add_argument('--no-same-step', action='store_true', help='leave out the two rules for rho reaching a mark in the step it is made (6.10)')
+ap.add_argument('--no-same-step', action='store_true', help='leave out the two rules for rho reaching a mark in the step it is made')
 ap.add_argument('--colours', type=int, default=3, help='number of pair colours (2: neighbours differ; 3: also intervals two apart)')
 ap.add_argument('--src', default='layer-a2c.lay.txt')
 a = ap.parse_args()
@@ -224,7 +224,7 @@ if not a.no_colour:
     # that of the last `a` that passed its right end (always the left neighbour's, which passes before the
     # birth), so intervals i-1, i-2, ..., i-K+1 all have colours other than that of interval i. A frozen
     # right end then never takes their bR for its own pair's. With K = 2 only neighbours differ; with
-    # 1-cell intervals the pairs of I_i and I_{i-2} also meet (6.5), which K = 3 rules out.
+    # 1-cell intervals the pairs of I_i and I_{i-2} also meet (paper 6.7), which K = 3 rules out.
     K = a.colours
     # bb (send b next step) moves to the R lane (held one step) to keep the M lane within 64 signals
     if K > 2:

@@ -7,17 +7,18 @@ def panel(ret, title, ox):
     W = 8                   # cells shown left of r
     X = lambda x: ox + 40 + (W - x) * SX    # x = distance left of r
     Y = lambda t: 60 + t * ST
-    o=[f'<text x="{ox+40}" y="22" font-size="14" fill="#191919">{title}</text>',
+    o=[f'<text x="{ox+40}" y="22" font-size="15" fill="#191919">{title}</text>',
        f'<line x1="{X(0)}" y1="{Y(-2)}" x2="{X(0)}" y2="{Y(34)}" stroke="#191919" stroke-width="1.2"/>',
-       f'<text x="{X(0)+4}" y="{Y(-1)}" font-size="11" fill="#666">右端 r</text>']
+       f'<text x="{X(0)+4}" y="{Y(-1)}" font-size="13" fill="#666">右端</text>',
+       f'<text x="{X(8)}" y="{Y(-1)}" font-size="13" fill="#666">← 区間の中（左）　　時刻は下向き</text>']
     def seg(x0,t0,x1,t1,col,dash='',w=2):
         return f'<line x1="{X(x0):.1f}" y1="{Y(t0):.1f}" x2="{X(x1):.1f}" y2="{Y(t1):.1f}" stroke="{col}" stroke-width="{w}"{dash}/>'
     def lab(x,t,s,col,dx=6,anchor='start'):
-        return f'<text x="{X(x)+dx:.1f}" y="{Y(t)+4:.1f}" font-size="12" font-style="italic" fill="{col}" text-anchor="{anchor}" stroke="#fff" stroke-width="3" paint-order="stroke">{s}</text>'
+        return f'<text x="{X(x)+dx:.1f}" y="{Y(t)+4:.1f}" font-size="14" font-style="italic" fill="{col}" text-anchor="{anchor}" stroke="#fff" stroke-width="3" paint-order="stroke">{s}</text>'
     def dot(x,t,s,anchor='end',dx=-8):
         return f'<circle cx="{X(x):.1f}" cy="{Y(t):.1f}" r="4" fill="#191919"/>'+lab(x,t,s,'#191919',dx,anchor).replace('font-style="italic" ','')
     def tick(t,s):
-        return f'<line x1="{X(0)}" y1="{Y(t)}" x2="{X(0)+6}" y2="{Y(t)}" stroke="#191919"/><text x="{X(0)+10}" y="{Y(t)+4}" font-size="11" fill="#191919">{s}</text>'
+        return f'<line x1="{X(0)}" y1="{Y(t)}" x2="{X(0)+6}" y2="{Y(t)}" stroke="#191919"/><text x="{X(0)+10}" y="{Y(t)+4}" font-size="13" fill="#191919">{s}</text>'
     P,O,B,G='#8a5cc2','#f47230','#257de0','#d6336c'
     tmax=34
     if ret >= u:
@@ -44,11 +45,11 @@ def panel(ret, title, ox):
         back=tm+xm
     o+=[tick(0,'s: Sx が着く'), tick(ret,'対が戻る'), tick(u,'Ua が通る (s+2e+1)'),
         f'<line x1="{X(0)-10}" y1="{Y(back)}" x2="{X(0)+6}" y2="{Y(back)}" stroke="#191919" stroke-width="3"/>',
-        f'<text x="{X(0)+10}" y="{Y(back)+4}" font-size="11" font-weight="bold" fill="#191919">解凍 = 対が戻った時刻 + e</text>']
+        f'<text x="{X(0)+10}" y="{Y(back)+4}" font-size="13" font-weight="bold" fill="#191919">解凍 = 対が戻った時刻 + e</text>']
     return o, back
-o=['<svg xmlns="http://www.w3.org/2000/svg" width="940" height="400" font-family="Helvetica, Arial, sans-serif">','<rect width="940" height="400" fill="#fff"/>']
-a,b1=panel(20,'(a) 対が Ua より後に戻る: 印の道 (layer-a2c)',0)
-b,b2=panel(12,'(b) 対が Ua より先に戻る: w の道 (layer-a2e で追加)',470)
+o=['<svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" font-family="Helvetica, Arial, sans-serif">','<rect width="880" height="400" fill="#fff"/>']
+a,b1=panel(20,'(a) 対が Ua より後に戻る: 印の道',0)
+b,b2=panel(12,'(b) 対が Ua より先に戻る: w の道',430)
 o+=a+b+['</svg>']
 open(sys.argv[1],'w',encoding='utf-8').write('\n'.join(o))
 print('return-after-ret: a', b1-20, 'b', b2-12, '(e =',e,')')

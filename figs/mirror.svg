@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="376" height="346.0" viewBox="0 0 376 346.0" font-family="Helvetica, Arial, sans-serif" font-size="12"><defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#e4e4e4"/><line x1="0" y1="0" x2="0" y2="5" stroke="#a8a8a8" stroke-width="1.4"/></pattern><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#666666"/></marker></defs><rect width="376" height="346.0" fill="#ffffff"/><rect x="40" y="44" width="136" height="286.0" fill="url(#hatch)"/>
+<rect x="312" y="44" width="34" height="286.0" fill="url(#hatch)"/>
+<line x1="176.0" y1="44.0" x2="176.0" y2="330.0" stroke="#dddddd" stroke-width="1" stroke-linecap="round"/>
+<line x1="210.0" y1="44.0" x2="210.0" y2="330.0" stroke="#dddddd" stroke-width="1" stroke-linecap="round"/>
+<line x1="244.0" y1="44.0" x2="244.0" y2="330.0" stroke="#dddddd" stroke-width="1" stroke-linecap="round"/>
+<line x1="278.0" y1="44.0" x2="278.0" y2="330.0" stroke="#dddddd" stroke-width="1" stroke-linecap="round"/>
+<line x1="312.0" y1="44.0" x2="312.0" y2="330.0" stroke="#dddddd" stroke-width="1" stroke-linecap="round"/>
+<line x1="176.0" y1="44.0" x2="176.0" y2="330.0" stroke="#191919" stroke-width="1.6" stroke-dasharray="6 3" stroke-linecap="round"/>
+<text x="172.0" y="20.0" text-anchor="end" fill="#191919" font-size="12" stroke="#ffffff" stroke-width="3" paint-order="stroke">鏡</text>
+<polyline points="295.0,57.0 295.0,63.5 295.0,70.0 295.0,76.5 295.0,83.0 261.0,89.5 261.0,96.0 261.0,102.5 261.0,109.0 261.0,115.5 227.0,122.0 227.0,128.5 227.0,135.0 227.0,141.5 227.0,148.0 193.0,154.5 193.0,161.0 193.0,167.5 193.0,174.0 193.0,180.5 159.0,187.0 159.0,193.5 159.0,200.0 159.0,206.5 159.0,213.0 125.0,219.5 125.0,226.0 125.0,232.5 125.0,239.0 125.0,245.5 91.0,252.0 91.0,258.5 91.0,265.0 91.0,271.5 91.0,278.0" fill="none" stroke="#8a5cc2" stroke-width="1.2" stroke-dasharray="2 3" opacity="0.6"/>
+<line x1="295.0" y1="232.5" x2="91.0" y2="271.5" stroke="#f47230" stroke-width="1.2" stroke-dasharray="2 3" stroke-linecap="round"/>
+<polyline points="295.0,57.0 295.0,63.5 295.0,70.0 295.0,76.5 295.0,83.0 261.0,89.5 261.0,96.0 261.0,102.5 261.0,109.0 261.0,115.5 227.0,122.0 227.0,128.5 227.0,135.0 227.0,141.5 227.0,148.0 193.0,154.5 193.0,161.0 193.0,167.5 193.0,174.0 193.0,180.5 193.0,187.0 193.0,193.5 193.0,200.0 193.0,206.5 193.0,213.0 227.0,219.5 227.0,226.0 227.0,232.5 227.0,239.0 227.0,245.5 261.0,252.0 261.0,258.5 261.0,265.0 261.0,271.5 261.0,278.0" fill="none" stroke="#8a5cc2" stroke-width="1.8" stroke-dasharray="5 3"/>
+<line x1="295.0" y1="232.5" x2="193.0" y2="252.0" stroke="#f47230" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="193.0" y1="252.0" x2="193.0" y2="258.5" stroke="#f47230" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="193.0" y1="258.5" x2="261.0" y2="278.0" stroke="#257de0" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M261.0,272.0 L267.0,278.0 L261.0,284.0 L255.0,278.0 Z" fill="#191919" stroke="#191919" stroke-width="1"/>
+<path d="M91.0,265.5 L97.0,271.5 L91.0,277.5 L85.0,271.5 Z" fill="#ffffff" stroke="#191919" stroke-width="1"/>
+<text x="271.0" y="282.0" text-anchor="start" fill="#191919" font-size="12" stroke="#ffffff" stroke-width="3" paint-order="stroke">印</text>
+<text x="46.0" y="295.5" text-anchor="start" fill="#666666" font-size="11" stroke="#ffffff" stroke-width="3" paint-order="stroke">鏡がなければ印ができる位置</text>
+<text x="277.0" y="102.5" text-anchor="middle" fill="#8a5cc2" font-size="12" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">y</text>
+<text x="243.0" y="219.5" text-anchor="middle" fill="#8a5cc2" font-size="12" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">z</text>
+<text x="263.0" y="233.0" text-anchor="middle" fill="#f47230" font-size="12" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">gm</text>
+<text x="223.0" y="282.9" text-anchor="middle" fill="#257de0" font-size="12" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">gmr</text>
+<text x="295.0" y="36.0" text-anchor="middle" fill="#666666" font-size="11" stroke="#ffffff" stroke-width="3" paint-order="stroke">0</text>
+<text x="261.0" y="36.0" text-anchor="middle" fill="#666666" font-size="11" stroke="#ffffff" stroke-width="3" paint-order="stroke">1</text>
+<text x="227.0" y="36.0" text-anchor="middle" fill="#666666" font-size="11" stroke="#ffffff" stroke-width="3" paint-order="stroke">2</text>
+<text x="193.0" y="36.0" text-anchor="middle" fill="#666666" font-size="11" stroke="#ffffff" stroke-width="3" paint-order="stroke">3</text>
+<text x="159.0" y="36.0" text-anchor="middle" fill="#aaaaaa" font-size="11" stroke="#ffffff" stroke-width="3" paint-order="stroke">4</text>
+<text x="125.0" y="36.0" text-anchor="middle" fill="#aaaaaa" font-size="11" stroke="#ffffff" stroke-width="3" paint-order="stroke">5</text>
+<text x="91.0" y="36.0" text-anchor="middle" fill="#aaaaaa" font-size="11" stroke="#ffffff" stroke-width="3" paint-order="stroke">6</text>
+<text x="57.0" y="36.0" text-anchor="middle" fill="#aaaaaa" font-size="11" stroke="#ffffff" stroke-width="3" paint-order="stroke">7</text>
+<text x="329.0" y="36.0" text-anchor="middle" fill="#666666" font-size="11" stroke="#ffffff" stroke-width="3" paint-order="stroke">Dₖ</text>
+<text x="34.0" y="48.0" text-anchor="end" fill="#666666" font-size="11" stroke="#ffffff" stroke-width="3" paint-order="stroke">時刻</text>
+<text x="254.0" y="20.0" text-anchor="middle" fill="#666666" font-size="11" stroke="#ffffff" stroke-width="3" paint-order="stroke">Iₖ（数字は右端からの距離）</text></svg>

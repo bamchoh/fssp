@@ -32,6 +32,12 @@ html = re.sub(r'@@M(\d+)@@', lambda m: store[int(m.group(1))].replace('&', '&amp
 # Display math standing alone in a paragraph becomes a block.
 html = re.sub(r'<p>(\$\$.*?\$\$)</p>', r'<div class="disp">\1</div>', html, flags=re.S)
 
+# The source has one sentence per line. A browser shows a line break between two Japanese sentences as a
+# space, so join such lines (outside <pre>): a break after Japanese punctuation that is not followed by a block tag.
+BLOCK = r'(?!\s*</?(?:p|li|ul|ol|div|table|thead|tbody|tr|td|th|h\d|pre|hr|blockquote)\b)'
+segs = re.split(r'(<pre>.*?</pre>)', html, flags=re.S)
+html = ''.join(x if x.startswith('<pre>') else re.sub(r'(?<=[。、：）」])\n' + BLOCK, '', x) for x in segs)
+
 title = re.search(r'<h1>(.*?)</h1>', html).group(1)
 page = f'''<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
@@ -55,11 +61,17 @@ th, td {{ border-top: 1px solid #bbb; border-bottom: 1px solid #bbb; padding: .3
 thead th {{ border-top: 2px solid #333; border-bottom: 1px solid #333; }}
 tbody tr:last-child td {{ border-bottom: 2px solid #333; }}
 code {{ font-family: Consolas, monospace; font-size: .9em; background: #f3f3f3; padding: 0 .25em; border-radius: 3px; }}
-pre {{ background: #f6f6f6; padding: .8em 1em; overflow-x: auto; font-size: .85em; line-height: 1.5; border-radius: 4px; }}
+pre {{ background: #f6f6f6; padding: .8em 1em; overflow-x: auto; font-size: .85em; line-height: 1.5; border-radius: 4px;
+  white-space: pre-wrap; overflow-wrap: anywhere; }}
 pre code {{ background: none; padding: 0; }}
 .disp {{ margin: 1em 0; overflow-x: auto; overflow-y: hidden; }}
 p:has(> img) {{ text-align: center; margin-bottom: .2em; }}
 img {{ max-width: 100%; vertical-align: top; margin: 0 .6em; }}
+/* two or three figures in one paragraph stay side by side, on screen and in print */
+p:has(> img:nth-of-type(2)) img {{ max-width: 46%; margin: 0 1%; }}
+p:has(> img:nth-of-type(3)) img {{ max-width: 31%; margin: 0 .5%; }}
+img {{ break-inside: avoid; }}
+table {{ break-inside: avoid; }}
 .footnote {{ font-size: .9em; color: #444; }}
 </style></head><body>
 {html}

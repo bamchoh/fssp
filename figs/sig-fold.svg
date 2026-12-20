@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="434" viewBox="0 0 360 434" font-family="Helvetica, Arial, sans-serif" font-size="11">
+<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#e4e4e4"/><line x1="0" y1="0" x2="0" y2="5" stroke="#a8a8a8" stroke-width="1.4"/></pattern></defs>
+<rect width="360" height="434" fill="#ffffff"/>
+<rect x="46.0" y="40.0" width="88.0" height="322.0" fill="url(#hatch)"/>
+<rect x="222.0" y="40.0" width="44.0" height="322.0" fill="url(#hatch)"/>
+<rect x="134.0" y="138.0" width="44.0" height="224.0" fill="#f8e7a6"/>
+<rect x="178.0" y="124.0" width="44.0" height="238.0" fill="#f8e7a6"/>
+<rect x="266.0" y="334.0" width="44.0" height="28.0" fill="#f8e7a6"/>
+<line x1="156.0" y1="138.0" x2="200.0" y2="124.0" stroke="#c99a00" stroke-width="1.6"/>
+<line x1="156.0" y1="362.0" x2="200.0" y2="362.0" stroke="#c99a00" stroke-width="1.6" stroke-dasharray="4 2"/>
+<line x1="46.0" y1="40.0" x2="310.0" y2="40.0" stroke="#191919" stroke-width="1"/>
+<line x1="46.0" y1="40.0" x2="46.0" y2="362.0" stroke="#191919" stroke-width="1"/>
+<line x1="310.0" y1="40.0" x2="310.0" y2="362.0" stroke="#191919" stroke-width="1"/>
+<polyline points="156.0,47.0 288.0,89.0" fill="none" stroke="#257de0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="200.0,131.0 288.0,159.0" fill="none" stroke="#257de0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="156.0,47.0 156.0,61.0 288.0,103.0 288.0,117.0" fill="none" stroke="#257de0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="244.0,145.0 288.0,159.0 288.0,173.0" fill="none" stroke="#257de0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="156.0,117.0 288.0,159.0" fill="none" stroke="#257de0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="200.0,145.0 200.0,201.0 156.0,215.0 156.0,271.0" fill="none" stroke="#8a5cc2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
+<polyline points="288.0,201.0 200.0,229.0 200.0,243.0 68.0,285.0" fill="none" stroke="#f47230" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="288.0,271.0 200.0,299.0 200.0,313.0" fill="none" stroke="#f47230" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="288.0,229.0 68.0,299.0" fill="none" stroke="#f47230" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="288.0,285.0 200.0,313.0" fill="none" stroke="#f47230" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="200.0,257.0 288.0,285.0" fill="none" stroke="#257de0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="200.0,271.0 156.0,285.0" fill="none" stroke="#f47230" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="156.0,285.0 156.0,299.0" fill="none" stroke="#8a5cc2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
+<polyline points="200.0,313.0 156.0,327.0" fill="none" stroke="#f47230" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="156.0,341.0 200.0,355.0" fill="none" stroke="#257de0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M156.0,307.0 L162.0,313.0 L156.0,319.0 L150.0,313.0 Z" fill="#191919"/>
+<text x="205.0" y="65.0" text-anchor="start" fill="#257de0" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">a</text>
+<text x="249.0" y="149.0" text-anchor="start" fill="#257de0" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">a</text>
+<text x="205.0" y="79.0" text-anchor="start" fill="#257de0" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">b</text>
+<text x="293.0" y="163.0" text-anchor="start" fill="#257de0" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">b</text>
+<text x="205.0" y="135.0" text-anchor="start" fill="#257de0" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">Sx</text>
+<text x="195.0" y="191.0" text-anchor="end" fill="#8a5cc2" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">y</text>
+<text x="195.0" y="233.0" text-anchor="end" fill="#f47230" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">aR</text>
+<text x="239.0" y="289.0" text-anchor="end" fill="#f47230" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">aR</text>
+<text x="195.0" y="261.0" text-anchor="end" fill="#f47230" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">bR</text>
+<text x="239.0" y="303.0" text-anchor="end" fill="#f47230" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">bR</text>
+<text x="249.0" y="275.0" text-anchor="start" fill="#257de0" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">Ua</text>
+<text x="151.0" y="289.0" text-anchor="end" fill="#f47230" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">gm</text>
+<text x="161.0" y="303.0" text-anchor="start" fill="#8a5cc2" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">z</text>
+<text x="151.0" y="331.0" text-anchor="end" fill="#f47230" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">rho</text>
+<text x="205.0" y="359.0" text-anchor="start" fill="#257de0" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">rhoR</text>
+<text x="148.0" y="317.0" text-anchor="end" fill="#191919" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">印</text>
+<text x="38" y="32" text-anchor="end" fill="#666666">時刻</text>
+<text x="314.0" y="32" fill="#666666">セル</text>
+<text x="38" y="51.0" text-anchor="end" fill="#666666">8</text>
+<text x="38" y="79.0" text-anchor="end" fill="#666666">10</text>
+<text x="38" y="107.0" text-anchor="end" fill="#666666">12</text>
+<text x="38" y="135.0" text-anchor="end" fill="#666666">14</text>
+<text x="38" y="163.0" text-anchor="end" fill="#666666">16</text>
+<text x="38" y="191.0" text-anchor="end" fill="#666666">18</text>
+<text x="38" y="219.0" text-anchor="end" fill="#666666">20</text>
+<text x="38" y="247.0" text-anchor="end" fill="#666666">22</text>
+<text x="38" y="275.0" text-anchor="end" fill="#666666">24</text>
+<text x="38" y="303.0" text-anchor="end" fill="#666666">26</text>
+<text x="38" y="331.0" text-anchor="end" fill="#666666">28</text>
+<text x="38" y="359.0" text-anchor="end" fill="#666666">30</text>
+<text x="68.0" y="32" text-anchor="middle" fill="#666666">7</text>
+<text x="112.0" y="32" text-anchor="middle" fill="#666666">8</text>
+<text x="156.0" y="32" text-anchor="middle" fill="#666666">9</text>
+<text x="200.0" y="32" text-anchor="middle" fill="#666666">10</text>
+<text x="244.0" y="32" text-anchor="middle" fill="#666666">11</text>
+<text x="288.0" y="32" text-anchor="middle" fill="#666666">12</text>
+<line x1="46" y1="382.0" x2="64" y2="382.0" stroke="#257de0" stroke-width="2"/>
+<text x="68" y="386.0" fill="#191919">右行き 1/1</text>
+<line x1="157" y1="382.0" x2="175" y2="382.0" stroke="#f47230" stroke-width="2"/>
+<text x="179" y="386.0" fill="#191919">左行き 1/1</text>
+<line x1="268" y1="382.0" x2="286" y2="382.0" stroke="#8a5cc2" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="290" y="386.0" fill="#191919">1/5</text>
+<rect x="49" y="396.0" width="12" height="12" fill="#f8e7a6" stroke="#999" stroke-width="0.5"/>
+<text x="68" y="406.0" fill="#191919">凍結</text>
+<line x1="102" y1="402.0" x2="120" y2="402.0" stroke="#c99a00" stroke-width="2"/>
+<text x="124" y="406.0" fill="#191919">凍結の波</text>
+<line x1="180" y1="402.0" x2="198" y2="402.0" stroke="#c99a00" stroke-width="2" stroke-dasharray="4 2"/>
+<text x="202" y="406.0" fill="#191919">解凍の波</text>
+<rect x="261" y="396.0" width="12" height="12" fill="url(#hatch)" stroke="#999" stroke-width="0.5"/>
+<text x="280" y="406.0" fill="#191919">故障</text>
+</svg>

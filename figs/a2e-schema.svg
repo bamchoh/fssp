@@ -1,42 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="940" height="400" font-family="Helvetica, Arial, sans-serif">
-<rect width="940" height="400" fill="#fff"/>
-<text x="40" y="22" font-size="14" fill="#191919">(a) 対が Ua より後に戻る: 印の道 (layer-a2c)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" font-family="Helvetica, Arial, sans-serif">
+<rect width="880" height="400" fill="#fff"/>
+<text x="40" y="22" font-size="15" fill="#191919">(a) 対が Ua より後に戻る: 印の道</text>
 <line x1="280" y1="42" x2="280" y2="366" stroke="#191919" stroke-width="1.2"/>
-<text x="284" y="51" font-size="11" fill="#666">右端 r</text>
+<text x="284" y="51" font-size="13" fill="#666">右端</text>
+<text x="40" y="51" font-size="13" fill="#666">← 区間の中（左）　　時刻は下向き</text>
 <line x1="280.0" y1="60.0" x2="152.5" y2="251.2" stroke="#8a5cc2" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="208.2" y="159.6" font-size="12" font-style="italic" fill="#8a5cc2" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke">y (1/5)</text>
+<text x="208.2" y="159.6" font-size="14" font-style="italic" fill="#8a5cc2" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke">y (1/5)</text>
 <line x1="280.0" y1="213.0" x2="152.5" y2="251.2" stroke="#f47230" stroke-width="2"/>
-<text x="228.6" y="234.2" font-size="12" font-style="italic" fill="#f47230" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke">gm</text>
+<text x="228.6" y="234.2" font-size="14" font-style="italic" fill="#f47230" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke">gm</text>
 <line x1="152.5" y1="251.2" x2="152.5" y2="278.2" stroke="#191919" stroke-width="1.5" stroke-dasharray="2 3"/>
-<circle cx="152.5" cy="251.2" r="4" fill="#191919"/><text x="144.5" y="255.2" font-size="12" fill="#191919" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke">印</text>
+<circle cx="152.5" cy="251.2" r="4" fill="#191919"/><text x="144.5" y="255.2" font-size="14" fill="#191919" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke">印</text>
 <line x1="280.0" y1="240.0" x2="152.5" y2="278.2" stroke="#f47230" stroke-width="2"/>
-<text x="222.2" y="263.1" font-size="12" font-style="italic" fill="#f47230" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke">rho</text>
+<text x="222.2" y="263.1" font-size="14" font-style="italic" fill="#f47230" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke">rho</text>
 <line x1="152.5" y1="278.2" x2="280.0" y2="316.5" stroke="#257de0" stroke-width="2"/>
-<text x="208.2" y="301.4" font-size="12" font-style="italic" fill="#257de0" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke">rhoR</text>
-<line x1="280" y1="60" x2="286" y2="60" stroke="#191919"/><text x="290" y="64" font-size="11" fill="#191919">s: Sx が着く</text>
-<line x1="280" y1="240" x2="286" y2="240" stroke="#191919"/><text x="290" y="244" font-size="11" fill="#191919">対が戻る</text>
-<line x1="280" y1="213" x2="286" y2="213" stroke="#191919"/><text x="290" y="217" font-size="11" fill="#191919">Ua が通る (s+2e+1)</text>
+<text x="208.2" y="301.4" font-size="14" font-style="italic" fill="#257de0" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke">rhoR</text>
+<line x1="280" y1="60" x2="286" y2="60" stroke="#191919"/><text x="290" y="64" font-size="13" fill="#191919">s: Sx が着く</text>
+<line x1="280" y1="240" x2="286" y2="240" stroke="#191919"/><text x="290" y="244" font-size="13" fill="#191919">対が戻る</text>
+<line x1="280" y1="213" x2="286" y2="213" stroke="#191919"/><text x="290" y="217" font-size="13" fill="#191919">Ua が通る (s+2e+1)</text>
 <line x1="270" y1="316.5" x2="286" y2="316.5" stroke="#191919" stroke-width="3"/>
-<text x="290" y="320.5" font-size="11" font-weight="bold" fill="#191919">解凍 = 対が戻った時刻 + e</text>
-<text x="510" y="22" font-size="14" fill="#191919">(b) 対が Ua より先に戻る: w の道 (layer-a2e で追加)</text>
-<line x1="750" y1="42" x2="750" y2="366" stroke="#191919" stroke-width="1.2"/>
-<text x="754" y="51" font-size="11" fill="#666">右端 r</text>
-<line x1="750.0" y1="60.0" x2="660.0" y2="195.0" stroke="#8a5cc2" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="697.0" y="131.5" font-size="12" font-style="italic" fill="#8a5cc2" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke">y (1/5)</text>
-<line x1="660.0" y1="195.0" x2="612.0" y2="267.0" stroke="#8a5cc2" stroke-width="1.2" stroke-dasharray="2 4"/>
-<line x1="750.0" y1="168.0" x2="660.0" y2="195.0" stroke="#f47230" stroke-width="2"/>
-<text x="711.0" y="185.5" font-size="12" font-style="italic" fill="#f47230" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke">rho</text>
-<circle cx="660.0" cy="195.0" r="4" fill="#191919"/><text x="652.0" y="199.0" font-size="12" fill="#191919" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke">追いつく</text>
-<line x1="660.0" y1="195.0" x2="697.5" y2="228.8" stroke="#d6336c" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="670.8" y="215.9" font-size="12" font-style="italic" fill="#d6336c" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke">w (1/3)</text>
-<line x1="750.0" y1="213.0" x2="697.5" y2="228.8" stroke="#f47230" stroke-width="2"/>
-<text x="737.0" y="223.3" font-size="12" font-style="italic" fill="#f47230" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke">gm</text>
-<circle cx="697.5" cy="228.8" r="4" fill="#191919"/><text x="689.5" y="232.8" font-size="12" fill="#191919" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke">会う</text>
-<line x1="697.5" y1="228.8" x2="750.0" y2="244.5" stroke="#257de0" stroke-width="2"/>
-<text x="715.8" y="240.6" font-size="12" font-style="italic" fill="#257de0" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke">rhoR</text>
-<line x1="750" y1="60" x2="756" y2="60" stroke="#191919"/><text x="760" y="64" font-size="11" fill="#191919">s: Sx が着く</text>
-<line x1="750" y1="168" x2="756" y2="168" stroke="#191919"/><text x="760" y="172" font-size="11" fill="#191919">対が戻る</text>
-<line x1="750" y1="213" x2="756" y2="213" stroke="#191919"/><text x="760" y="217" font-size="11" fill="#191919">Ua が通る (s+2e+1)</text>
-<line x1="740" y1="244.5" x2="756" y2="244.5" stroke="#191919" stroke-width="3"/>
-<text x="760" y="248.5" font-size="11" font-weight="bold" fill="#191919">解凍 = 対が戻った時刻 + e</text>
+<text x="290" y="320.5" font-size="13" font-weight="bold" fill="#191919">解凍 = 対が戻った時刻 + e</text>
+<text x="470" y="22" font-size="15" fill="#191919">(b) 対が Ua より先に戻る: w の道</text>
+<line x1="710" y1="42" x2="710" y2="366" stroke="#191919" stroke-width="1.2"/>
+<text x="714" y="51" font-size="13" fill="#666">右端</text>
+<text x="470" y="51" font-size="13" fill="#666">← 区間の中（左）　　時刻は下向き</text>
+<line x1="710.0" y1="60.0" x2="620.0" y2="195.0" stroke="#8a5cc2" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="657.0" y="131.5" font-size="14" font-style="italic" fill="#8a5cc2" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke">y (1/5)</text>
+<line x1="620.0" y1="195.0" x2="572.0" y2="267.0" stroke="#8a5cc2" stroke-width="1.2" stroke-dasharray="2 4"/>
+<line x1="710.0" y1="168.0" x2="620.0" y2="195.0" stroke="#f47230" stroke-width="2"/>
+<text x="671.0" y="185.5" font-size="14" font-style="italic" fill="#f47230" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke">rho</text>
+<circle cx="620.0" cy="195.0" r="4" fill="#191919"/><text x="612.0" y="199.0" font-size="14" fill="#191919" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke">追いつく</text>
+<line x1="620.0" y1="195.0" x2="657.5" y2="228.8" stroke="#d6336c" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="630.8" y="215.9" font-size="14" font-style="italic" fill="#d6336c" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke">w (1/3)</text>
+<line x1="710.0" y1="213.0" x2="657.5" y2="228.8" stroke="#f47230" stroke-width="2"/>
+<text x="697.0" y="223.3" font-size="14" font-style="italic" fill="#f47230" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke">gm</text>
+<circle cx="657.5" cy="228.8" r="4" fill="#191919"/><text x="649.5" y="232.8" font-size="14" fill="#191919" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke">会う</text>
+<line x1="657.5" y1="228.8" x2="710.0" y2="244.5" stroke="#257de0" stroke-width="2"/>
+<text x="675.8" y="240.6" font-size="14" font-style="italic" fill="#257de0" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke">rhoR</text>
+<line x1="710" y1="60" x2="716" y2="60" stroke="#191919"/><text x="720" y="64" font-size="13" fill="#191919">s: Sx が着く</text>
+<line x1="710" y1="168" x2="716" y2="168" stroke="#191919"/><text x="720" y="172" font-size="13" fill="#191919">対が戻る</text>
+<line x1="710" y1="213" x2="716" y2="213" stroke="#191919"/><text x="720" y="217" font-size="13" fill="#191919">Ua が通る (s+2e+1)</text>
+<line x1="700" y1="244.5" x2="716" y2="244.5" stroke="#191919" stroke-width="3"/>
+<text x="720" y="248.5" font-size="13" font-weight="bold" fill="#191919">解凍 = 対が戻った時刻 + e</text>
 </svg>

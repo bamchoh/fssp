@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="460" viewBox="0 0 450 460" font-family="Helvetica, Arial, sans-serif" font-size="11">
+<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#e4e4e4"/><line x1="0" y1="0" x2="0" y2="5" stroke="#a8a8a8" stroke-width="1.4"/></pattern></defs>
+<rect width="450" height="460" fill="#ffffff"/>
+<rect x="124.0" y="40.0" width="52.0" height="348.0" fill="url(#hatch)"/>
+<rect x="202.0" y="40.0" width="52.0" height="348.0" fill="url(#hatch)"/>
+<rect x="46.0" y="88.0" width="26.0" height="288.0" fill="#f8e7a6"/>
+<rect x="72.0" y="76.0" width="26.0" height="288.0" fill="#f8e7a6"/>
+<rect x="98.0" y="64.0" width="26.0" height="288.0" fill="#f8e7a6"/>
+<rect x="176.0" y="172.0" width="26.0" height="204.0" fill="#f8e7a6"/>
+<rect x="254.0" y="364.0" width="26.0" height="12.0" fill="#f8e7a6"/>
+<rect x="280.0" y="352.0" width="26.0" height="12.0" fill="#f8e7a6"/>
+<rect x="306.0" y="340.0" width="26.0" height="12.0" fill="#f8e7a6"/>
+<rect x="332.0" y="328.0" width="26.0" height="12.0" fill="#f8e7a6"/>
+<rect x="358.0" y="340.0" width="26.0" height="12.0" fill="#f8e7a6"/>
+<rect x="384.0" y="352.0" width="26.0" height="12.0" fill="#f8e7a6"/>
+<line x1="59.0" y1="88.0" x2="85.0" y2="76.0" stroke="#c99a00" stroke-width="1.6"/>
+<line x1="85.0" y1="76.0" x2="111.0" y2="64.0" stroke="#c99a00" stroke-width="1.6"/>
+<line x1="267.0" y1="364.0" x2="293.0" y2="352.0" stroke="#c99a00" stroke-width="1.6"/>
+<line x1="293.0" y1="352.0" x2="319.0" y2="340.0" stroke="#c99a00" stroke-width="1.6"/>
+<line x1="319.0" y1="340.0" x2="345.0" y2="328.0" stroke="#c99a00" stroke-width="1.6"/>
+<line x1="345.0" y1="328.0" x2="371.0" y2="340.0" stroke="#c99a00" stroke-width="1.6"/>
+<line x1="371.0" y1="340.0" x2="397.0" y2="352.0" stroke="#c99a00" stroke-width="1.6"/>
+<line x1="59.0" y1="376.0" x2="85.0" y2="364.0" stroke="#c99a00" stroke-width="1.6" stroke-dasharray="4 2"/>
+<line x1="85.0" y1="364.0" x2="111.0" y2="352.0" stroke="#c99a00" stroke-width="1.6" stroke-dasharray="4 2"/>
+<line x1="267.0" y1="376.0" x2="293.0" y2="364.0" stroke="#c99a00" stroke-width="1.6" stroke-dasharray="4 2"/>
+<line x1="293.0" y1="364.0" x2="319.0" y2="352.0" stroke="#c99a00" stroke-width="1.6" stroke-dasharray="4 2"/>
+<line x1="319.0" y1="352.0" x2="345.0" y2="340.0" stroke="#c99a00" stroke-width="1.6" stroke-dasharray="4 2"/>
+<line x1="345.0" y1="340.0" x2="371.0" y2="352.0" stroke="#c99a00" stroke-width="1.6" stroke-dasharray="4 2"/>
+<line x1="371.0" y1="352.0" x2="397.0" y2="364.0" stroke="#c99a00" stroke-width="1.6" stroke-dasharray="4 2"/>
+<line x1="46.0" y1="40.0" x2="410.0" y2="40.0" stroke="#191919" stroke-width="1"/>
+<line x1="46.0" y1="40.0" x2="46.0" y2="388.0" stroke="#191919" stroke-width="1"/>
+<line x1="410.0" y1="40.0" x2="410.0" y2="388.0" stroke="#191919" stroke-width="1"/>
+<line x1="46.0" y1="382.0" x2="72.0" y2="382.0" stroke="#191919" stroke-width="4"/>
+<line x1="72.0" y1="382.0" x2="98.0" y2="382.0" stroke="#191919" stroke-width="4"/>
+<line x1="98.0" y1="382.0" x2="124.0" y2="382.0" stroke="#191919" stroke-width="4"/>
+<line x1="176.0" y1="382.0" x2="202.0" y2="382.0" stroke="#191919" stroke-width="4"/>
+<line x1="254.0" y1="382.0" x2="280.0" y2="382.0" stroke="#191919" stroke-width="4"/>
+<line x1="280.0" y1="382.0" x2="306.0" y2="382.0" stroke="#191919" stroke-width="4"/>
+<line x1="306.0" y1="382.0" x2="332.0" y2="382.0" stroke="#191919" stroke-width="4"/>
+<line x1="332.0" y1="382.0" x2="358.0" y2="382.0" stroke="#191919" stroke-width="4"/>
+<line x1="358.0" y1="382.0" x2="384.0" y2="382.0" stroke="#191919" stroke-width="4"/>
+<line x1="384.0" y1="382.0" x2="410.0" y2="382.0" stroke="#191919" stroke-width="4"/>
+<polyline points="59.0,46.0 189.0,106.0" fill="none" stroke="#257de0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="189.0,178.0 267.0,214.0" fill="none" stroke="#257de0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="59.0,46.0 59.0,70.0 85.0,82.0 85.0,106.0 111.0,118.0 111.0,130.0" fill="none" stroke="#00a383" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
+<polyline points="189.0,178.0 189.0,202.0" fill="none" stroke="#00a383" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
+<polyline points="267.0,250.0 267.0,274.0 293.0,286.0 293.0,310.0 319.0,322.0 319.0,346.0 345.0,358.0 345.0,370.0" fill="none" stroke="#00a383" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
+<polyline points="111.0,70.0 397.0,202.0" fill="none" stroke="#257de0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="137.0,82.0 189.0,106.0 189.0,118.0 267.0,154.0 267.0,166.0 397.0,226.0" fill="none" stroke="#257de0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="163.0,118.0 59.0,166.0" fill="none" stroke="#f47230" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="241.0,226.0 189.0,250.0" fill="none" stroke="#f47230" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="137.0,142.0 189.0,166.0" fill="none" stroke="#257de0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="189.0,178.0 397.0,274.0" fill="none" stroke="#257de0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="215.0,190.0 267.0,214.0 267.0,226.0 397.0,286.0" fill="none" stroke="#257de0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="215.0,214.0 267.0,238.0" fill="none" stroke="#257de0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="371.0,214.0 189.0,298.0 189.0,310.0 111.0,346.0 111.0,358.0" fill="none" stroke="#f47230" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="371.0,238.0 111.0,358.0" fill="none" stroke="#f47230" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="189.0,250.0 267.0,286.0" fill="none" stroke="#257de0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="267.0,250.0 397.0,310.0" fill="none" stroke="#257de0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="371.0,286.0 189.0,370.0" fill="none" stroke="#f47230" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="293.0,298.0 397.0,346.0" fill="none" stroke="#257de0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="371.0,298.0 215.0,370.0" fill="none" stroke="#f47230" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="371.0,310.0 371.0,334.0 345.0,346.0 345.0,370.0" fill="none" stroke="#00a383" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
+<polyline points="371.0,322.0 267.0,370.0" fill="none" stroke="#f47230" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="116.0" y="74.0" text-anchor="start" fill="#257de0" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">S</text>
+<text x="220.0" y="194.0" text-anchor="start" fill="#257de0" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">S</text>
+<text x="64.0" y="74.0" text-anchor="start" fill="#00a383" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">T</text>
+<text x="194.0" y="194.0" text-anchor="start" fill="#00a383" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">T</text>
+<text x="298.0" y="290.0" text-anchor="start" fill="#00a383" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">T</text>
+<text x="220.0" y="122.0" text-anchor="start" fill="#257de0" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">a1</text>
+<text x="272.0" y="158.0" text-anchor="start" fill="#257de0" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">b1</text>
+<text x="132.0" y="134.0" text-anchor="end" fill="#f47230" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">R2</text>
+<text x="210.0" y="242.0" text-anchor="end" fill="#f47230" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">R2</text>
+<text x="168.0" y="158.0" text-anchor="start" fill="#257de0" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">NG</text>
+<text x="272.0" y="218.0" text-anchor="start" fill="#257de0" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">a2</text>
+<text x="298.0" y="242.0" text-anchor="start" fill="#257de0" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">b2</text>
+<text x="246.0" y="230.0" text-anchor="start" fill="#257de0" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">E</text>
+<text x="262.0" y="266.0" text-anchor="end" fill="#f47230" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">aR1</text>
+<text x="288.0" y="278.0" text-anchor="end" fill="#f47230" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">bR1</text>
+<text x="220.0" y="266.0" text-anchor="start" fill="#257de0" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">U</text>
+<text x="324.0" y="278.0" text-anchor="start" fill="#257de0" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">Sx</text>
+<text x="314.0" y="314.0" text-anchor="end" fill="#f47230" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">aR2</text>
+<text x="324.0" y="314.0" text-anchor="start" fill="#257de0" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">Ua</text>
+<text x="288.0" y="338.0" text-anchor="end" fill="#f47230" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">bR2</text>
+<text x="366.0" y="338.0" text-anchor="end" fill="#00a383" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">V</text>
+<text x="340.0" y="338.0" text-anchor="end" fill="#f47230" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">Qx</text>
+<text x="38" y="32" text-anchor="end" fill="#666666">時刻</text>
+<text x="414.0" y="32" fill="#666666">セル</text>
+<text x="38" y="50.0" text-anchor="end" fill="#666666">0</text>
+<text x="38" y="110.0" text-anchor="end" fill="#666666">5</text>
+<text x="38" y="170.0" text-anchor="end" fill="#666666">10</text>
+<text x="38" y="230.0" text-anchor="end" fill="#666666">15</text>
+<text x="38" y="290.0" text-anchor="end" fill="#666666">20</text>
+<text x="38" y="350.0" text-anchor="end" fill="#666666">25</text>
+<text x="59.0" y="32" text-anchor="middle" fill="#666666">1</text>
+<text x="189.0" y="32" text-anchor="middle" fill="#666666">6</text>
+<text x="319.0" y="32" text-anchor="middle" fill="#666666">11</text>
+<line x1="46" y1="408.0" x2="64" y2="408.0" stroke="#257de0" stroke-width="2"/>
+<text x="68" y="412.0" fill="#191919">右行き 1/1</text>
+<line x1="157" y1="408.0" x2="175" y2="408.0" stroke="#f47230" stroke-width="2"/>
+<text x="179" y="412.0" fill="#191919">左行き 1/1</text>
+<line x1="268" y1="408.0" x2="286" y2="408.0" stroke="#00a383" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="290" y="412.0" fill="#191919">1/3</text>
+<rect x="338" y="402.0" width="12" height="12" fill="#f8e7a6" stroke="#999" stroke-width="0.5"/>
+<text x="357" y="412.0" fill="#191919">凍結</text>
+<line x1="46" y1="428.0" x2="64" y2="428.0" stroke="#c99a00" stroke-width="2"/>
+<text x="68" y="432.0" fill="#191919">凍結の波</text>
+<line x1="124" y1="428.0" x2="142" y2="428.0" stroke="#c99a00" stroke-width="2" stroke-dasharray="4 2"/>
+<text x="146" y="432.0" fill="#191919">解凍の波</text>
+<rect x="205" y="422.0" width="12" height="12" fill="url(#hatch)" stroke="#999" stroke-width="0.5"/>
+<text x="224" y="432.0" fill="#191919">故障</text>
+<line x1="258" y1="428.0" x2="276" y2="428.0" stroke="#191919" stroke-width="4"/>
+<text x="280" y="432.0" fill="#191919">発火</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="611" height="124" viewBox="0 0 611 124" font-family="Helvetica, Arial, sans-serif" font-size="12"><defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#e4e4e4"/><line x1="0" y1="0" x2="0" y2="5" stroke="#a8a8a8" stroke-width="1.4"/></pattern><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#666666"/></marker></defs><rect width="611" height="124" fill="#ffffff"/><rect x="24" y="46" width="68" height="24" fill="#257de0" fill-opacity="0.25" stroke="#257de0" stroke-width="1.4"/>
+<text x="58.0" y="38.0" text-anchor="middle" fill="#191919" font-size="12" stroke="#ffffff" stroke-width="3" paint-order="stroke">I₁</text>
+<text x="58.0" y="63.0" text-anchor="middle" fill="#257de0" font-size="12" stroke="#ffffff" stroke-width="3" paint-order="stroke">1</text>
+<text x="58.0" y="86.0" text-anchor="middle" fill="#257de0" font-size="11" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">a1, b1</text>
+<rect x="92" y="46" width="34" height="24" fill="url(#hatch)"/>
+<rect x="126" y="46" width="51" height="24" fill="#f47230" fill-opacity="0.25" stroke="#f47230" stroke-width="1.4"/>
+<text x="151.5" y="38.0" text-anchor="middle" fill="#191919" font-size="12" stroke="#ffffff" stroke-width="3" paint-order="stroke">I₂</text>
+<text x="151.5" y="63.0" text-anchor="middle" fill="#f47230" font-size="12" stroke="#ffffff" stroke-width="3" paint-order="stroke">2</text>
+<text x="151.5" y="86.0" text-anchor="middle" fill="#f47230" font-size="11" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">a2, b2</text>
+<rect x="177" y="46" width="34" height="24" fill="url(#hatch)"/>
+<rect x="211" y="46" width="17" height="24" fill="#00a383" fill-opacity="0.25" stroke="#00a383" stroke-width="1.4"/>
+<text x="219.5" y="38.0" text-anchor="middle" fill="#191919" font-size="12" stroke="#ffffff" stroke-width="3" paint-order="stroke">I₃</text>
+<text x="219.5" y="63.0" text-anchor="middle" fill="#00a383" font-size="12" stroke="#ffffff" stroke-width="3" paint-order="stroke">0</text>
+<text x="219.5" y="86.0" text-anchor="middle" fill="#00a383" font-size="11" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">a0, b0</text>
+<rect x="228" y="46" width="34" height="24" fill="url(#hatch)"/>
+<rect x="262" y="46" width="68" height="24" fill="#257de0" fill-opacity="0.25" stroke="#257de0" stroke-width="1.4"/>
+<text x="296.0" y="38.0" text-anchor="middle" fill="#191919" font-size="12" stroke="#ffffff" stroke-width="3" paint-order="stroke">I₄</text>
+<text x="296.0" y="63.0" text-anchor="middle" fill="#257de0" font-size="12" stroke="#ffffff" stroke-width="3" paint-order="stroke">1</text>
+<text x="296.0" y="86.0" text-anchor="middle" fill="#257de0" font-size="11" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">a1, b1</text>
+<rect x="330" y="46" width="17" height="24" fill="url(#hatch)"/>
+<rect x="347" y="46" width="51" height="24" fill="#f47230" fill-opacity="0.25" stroke="#f47230" stroke-width="1.4"/>
+<text x="372.5" y="38.0" text-anchor="middle" fill="#191919" font-size="12" stroke="#ffffff" stroke-width="3" paint-order="stroke">I₅</text>
+<text x="372.5" y="63.0" text-anchor="middle" fill="#f47230" font-size="12" stroke="#ffffff" stroke-width="3" paint-order="stroke">2</text>
+<text x="372.5" y="86.0" text-anchor="middle" fill="#f47230" font-size="11" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">a2, b2</text>
+<rect x="398" y="46" width="34" height="24" fill="url(#hatch)"/>
+<rect x="432" y="46" width="34" height="24" fill="#00a383" fill-opacity="0.25" stroke="#00a383" stroke-width="1.4"/>
+<text x="449.0" y="38.0" text-anchor="middle" fill="#191919" font-size="12" stroke="#ffffff" stroke-width="3" paint-order="stroke">I₆</text>
+<text x="449.0" y="63.0" text-anchor="middle" fill="#00a383" font-size="12" stroke="#ffffff" stroke-width="3" paint-order="stroke">0</text>
+<text x="449.0" y="86.0" text-anchor="middle" fill="#00a383" font-size="11" font-style="italic" stroke="#ffffff" stroke-width="3" paint-order="stroke">a0, b0</text>
+<rect x="466" y="46" width="34" height="24" fill="url(#hatch)"/>
+<rect x="500" y="46" width="51" height="24" fill="#ffffff" fill-opacity="1" stroke="#999999" stroke-width="1.4"/>
+<text x="525.5" y="38.0" text-anchor="middle" fill="#191919" font-size="12" stroke="#ffffff" stroke-width="3" paint-order="stroke">I₇</text>
+<text x="24.0" y="110.0" text-anchor="start" fill="#666666" font-size="11" stroke="#ffffff" stroke-width="3" paint-order="stroke">区間の対の色は、右端を最後に通った a の色の次（1 → 2 → 0 → 1 …）。同じ色になるのは 3 つ離れた区間。</text></svg>
