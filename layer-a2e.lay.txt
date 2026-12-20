@@ -13,15 +13,19 @@ signal R U
 signal R Ua
 signal R a0
 signal R a1
+signal R a2
 signal R b0
 signal R b1
+signal R b2
 signal R rhoR   # 遅れを足す往復の帰り
 signal L R2
 signal L frz
 signal L aR0
 signal L aR1
+signal L aR2
 signal L bR0
 signal L bR1
+signal L bR2
 signal L Qx
 signal L W
 signal L gm     # 遅れを測る 1/1 信号(U が右端を通るときに出る)
@@ -44,16 +48,20 @@ signal R rhor   # 左端で折り返した rho
 signal L rhoRr  # 折り返した印で向きを変えた rho
 signal L rho    # 遅れを足す往復の行き
 signal M g
-signal M bb0
-signal M bb1
+signal R bb0
+signal R bb1
+signal R bb2
 signal M hb
 signal M ha
 signal M kb0
 signal M kb1
-signal M pc     # 右端を最後に通った a の色が 1
+signal M kb2
+signal M pc1     # 右端を最後に通った a の色
+signal M pc2
 signal M thw
 signal M id
 signal M se
+signal M uo     # 長さ 1 の区間で生まれたばかりの U
 signal M ex     # 早く生まれた区間の右端の印
 signal M ex2    # rho を 1 歩とどめた印
 signal M y0     # 左行き 1/5 信号(遅れを測る)
@@ -109,16 +117,21 @@ init R+S T+
 
 # ════ A3 の部分 ════
 # 凍結の起動(右端から)。S でも Sx でも同じ
-rule l.R:S, rf, !l.lf, c.M:pc -> freeze L+frz R+a0 R=a0 M+bb0
-rule l.R:S, rf, !l.lf, !c.M:pc -> freeze L+frz R+a1 R=a1 M+bb1
-rule l.R:S, rf, l.M:g, c.M:pc -> freeze L+frz R+a0 R=a0 M+bb0
-rule l.R:S, rf, l.M:g, !c.M:pc -> freeze L+frz R+a1 R=a1 M+bb1
-rule l.R:Sx, rf, !l.lf, c.M:pc -> freeze L+frz R+a0 R=a0 M+bb0
-rule l.R:Sx, rf, !l.lf, !c.M:pc -> freeze L+frz R+a1 R=a1 M+bb1
-rule l.R:Sx, rf, l.M:g, c.M:pc -> freeze L+frz R+a0 R=a0 M+bb0
-rule l.R:Sx, rf, l.M:g, !c.M:pc -> freeze L+frz R+a1 R=a1 M+bb1
-rule c.M:bb0 -> M-bb0 R+b0
-rule c.M:bb1 -> M-bb1 R+b1
+rule l.R:S, rf, !l.lf, c.M:pc2 -> freeze L+frz R+a0 R=a0 R+bb0 R=bb0
+rule l.R:S, rf, !l.lf, !c.M:pc1, !c.M:pc2 -> freeze L+frz R+a1 R=a1 R+bb1 R=bb1
+rule l.R:S, rf, !l.lf, c.M:pc1 -> freeze L+frz R+a2 R=a2 R+bb2 R=bb2
+rule l.R:S, rf, l.M:g, c.M:pc2 -> freeze L+frz R+a0 R=a0 R+bb0 R=bb0
+rule l.R:S, rf, l.M:g, !c.M:pc1, !c.M:pc2 -> freeze L+frz R+a1 R=a1 R+bb1 R=bb1
+rule l.R:S, rf, l.M:g, c.M:pc1 -> freeze L+frz R+a2 R=a2 R+bb2 R=bb2
+rule l.R:Sx, rf, !l.lf, c.M:pc2 -> freeze L+frz R+a0 R=a0 R+bb0 R=bb0
+rule l.R:Sx, rf, !l.lf, !c.M:pc1, !c.M:pc2 -> freeze L+frz R+a1 R=a1 R+bb1 R=bb1
+rule l.R:Sx, rf, !l.lf, c.M:pc1 -> freeze L+frz R+a2 R=a2 R+bb2 R=bb2
+rule l.R:Sx, rf, l.M:g, c.M:pc2 -> freeze L+frz R+a0 R=a0 R+bb0 R=bb0
+rule l.R:Sx, rf, l.M:g, !c.M:pc1, !c.M:pc2 -> freeze L+frz R+a1 R=a1 R+bb1 R=bb1
+rule l.R:Sx, rf, l.M:g, c.M:pc1 -> freeze L+frz R+a2 R=a2 R+bb2 R=bb2
+rule c.R:bb0 -> R-bb0 R+b0
+rule c.R:bb1 -> R-bb1 R+b1
+rule c.R:bb2 -> R-bb2 R+b2
 rule c.L:frz, lb -> L-frz
 rule c.L:R2, lb -> L-R2
 # 第 2 反射
@@ -138,43 +151,57 @@ rule c.R:NG, lf -> R-NG general R+S R=S T+ M+g
 # 往復対
 rule c.R:b0, lf, !c.M:hb -> R=b0 M+hb
 rule c.R:b1, lf, !c.M:hb -> R=b1 M+hb
+rule c.R:b2, lf, !c.M:hb -> R=b2 M+hb
 rule c.R:b0, c.M:hb -> M-hb
 rule c.R:b1, c.M:hb -> M-hb
+rule c.R:b2, c.M:hb -> M-hb
 rule c.R:a0, rw -> R-a0 L+aR0
 rule c.R:a1, rw -> R-a1 L+aR1
+rule c.R:a2, rw -> R-a2 L+aR2
 rule c.R:b0, rw, !lf -> R-b0 L+bR0
 rule c.R:b1, rw, !lf -> R-b1 L+bR1
+rule c.R:b2, rw, !lf -> R-b2 L+bR2
 rule c.R:b0, rw, c.M:hb -> R-b0 L+bR0
 rule c.R:b1, rw, c.M:hb -> R-b1 L+bR1
+rule c.R:b2, rw, c.M:hb -> R-b2 L+bR2
 rule c.L:aR0, rf, !c.M:ha -> L=aR0 M+ha
 rule c.L:aR1, rf, !c.M:ha -> L=aR1 M+ha
+rule c.L:aR2, rf, !c.M:ha -> L=aR2 M+ha
 rule c.L:aR0, c.M:ha -> M-ha
 rule c.L:aR1, c.M:ha -> M-ha
+rule c.L:aR2, c.M:ha -> M-ha
 #   Umeo の時刻に生まれた区間: そのまま解凍
 rule c.L:aR0, rf, frozen, !c.M:ha, r.L:bR0, !c.M:ex -> thaw M+thw M+kb0
 rule c.L:aR1, rf, frozen, !c.M:ha, r.L:bR1, !c.M:ex -> thaw M+thw M+kb1
+rule c.L:aR2, rf, frozen, !c.M:ha, r.L:bR2, !c.M:ex -> thaw M+thw M+kb2
 #   早く生まれた区間: 解凍せずに rho を左へ出す(右隣を読むので 1 歩とどめる)
 rule c.L:aR0, rf, frozen, !c.M:ha, r.L:bR0, c.M:ex, !c.M:mk1 -> M+kb0 L+rho L=rho M+ex2
 rule c.L:aR1, rf, frozen, !c.M:ha, r.L:bR1, c.M:ex, !c.M:mk1 -> M+kb1 L+rho L=rho M+ex2
+rule c.L:aR2, rf, frozen, !c.M:ha, r.L:bR2, c.M:ex, !c.M:mk1 -> M+kb2 L+rho L=rho M+ex2
 #   遅れが 0(印 mk1 が右端にある)なら、そのまま解凍
 rule c.L:aR0, rf, frozen, !c.M:ha, r.L:bR0, c.M:ex, c.M:mk1 -> thaw M+thw M+kb0 M-mk1
 rule c.L:aR1, rf, frozen, !c.M:ha, r.L:bR1, c.M:ex, c.M:mk1 -> thaw M+thw M+kb1 M-mk1
+rule c.L:aR2, rf, frozen, !c.M:ha, r.L:bR2, c.M:ex, c.M:mk1 -> thaw M+thw M+kb2 M-mk1
 rule c.L:aR0, c.M:kb0 -> L-aR0
 rule c.L:aR1, c.M:kb1 -> L-aR1
+rule c.L:aR2, c.M:kb2 -> L-aR2
 rule c.L:bR0, c.M:kb0 -> L-bR0 M-kb0
 rule c.L:bR1, c.M:kb1 -> L-bR1 M-kb1
+rule c.L:bR2, c.M:kb2 -> L-bR2 M-kb2
 rule r.M:thw -> thaw M+thw
 rule c.M:thw -> M-thw
 
 # ════ E(次の区間の将軍を早く起こす) ════
-rule c.R:S, rf -> M+id
-rule c.R:Sx, rf -> M+id M+ex M+y0
+rule c.R:S, rf, !lf -> M+id
+rule c.R:S, rf, lf, c.M:g -> M+id
+rule c.R:Sx, rf, !lf -> M+id M+ex M+y0
+rule c.R:Sx, rf, lf, c.M:g -> M+id M+ex M+y0
 rule c.T:2, rf, c.M:id -> R+E M+se
 rule c.R:E, lf -> R-E general R+Sx R=Sx T+ M+g
 # R2 が静止信号 se で右へ反射して U。U は次の区間の左端で Ua になり、その次の区間の左端で R2 を出す
 rule c.M:se, r.L:R2 -> R+U R=U
 rule c.M:se, c.L:R2 -> L-R2 M-se
-rule c.R:U, lf -> R-U R+Ua
+rule c.R:U, lf, !c.M:uo -> R-U R+Ua
 rule c.R:Ua, lf -> R-Ua
 rule l.R:Ua, lf -> L+R2
 
@@ -186,7 +213,8 @@ rule c.M:y2 -> M-y2 M+y3
 rule c.M:y3, !c.L:gm -> M-y3 M+y4
 rule c.M:y4 -> M-y4
 rule r.M:y4 -> M+y0
-rule c.R:Ua, rf, c.M:ex -> L+gm L=gm
+rule c.R:Ua, rf, c.M:ex, !lf -> L+gm L=gm
+rule c.R:U, !c.M:uo, rf, c.M:ex, lf -> L+gm L=gm
 rule c.L:gm, lb -> L-gm
 #   Sx と Ua が右端に着く時刻の差 G は 2D+1(奇数)なので、会合は位相 1 か 3 で起きる。
 #   G = 4a + k のとき印は右端から a セル左。足す遅れは k=1 で 2a、k=3 で 2a+1。
@@ -228,6 +256,8 @@ rule c.L:gm, c.M:y1, r.L:rho -> M-mk1
 rule c.L:rho, c.L:gm, c.M:y3 -> L-rho R+rhoR
 rule c.L:gm, c.M:y3, c.L:rho -> M-mk3
 rule c.L:rho, c.L:gm, l.M:y1 -> L-rho R+rhoR R=rhoR
+rule c.L:rho, c.L:gm, l.M:y0 -> L-rho R+rhoR R=rhoR
+rule c.L:gm, c.M:y1, r.R:rhoR -> M-mk1
 rule c.M:w00 -> M-w00 M+w01
 rule c.M:w01 -> M-w01 M+w02
 rule c.M:w02 -> M-w02
@@ -276,7 +306,7 @@ rule l.M:w92, !l.L:gm, !c.L:gm -> M+w90
 rule c.L:gm, c.M:w00 -> M-w00 M-w01 L-gm M+h0
 rule c.L:gm, c.M:w01 -> M-w01 M-w02 L-gm M+h0
 rule c.L:gm, c.M:w02 -> M-w02 L-gm M+h0
-rule c.L:gm, l.M:w02, !c.M:w00, !c.M:w01, !c.M:w02 ->  L-gm M+h0
+rule c.L:gm, l.M:w02, !c.M:w00, !c.M:w01, !c.M:w02 ->  L-gm M+h1
 rule c.M:w02, r.L:gm -> M-w02
 rule c.L:gm, c.M:w10 -> M-w10 M-w11 L-gm M+h1
 rule c.L:gm, c.M:w11 -> M-w11 M-w12 L-gm M+h0
@@ -286,7 +316,7 @@ rule c.M:w12, r.L:gm -> M-w12
 rule c.L:gm, c.M:w20 -> M-w20 M-w21 L-gm M+h0
 rule c.L:gm, c.M:w21 -> M-w21 M-w22 L-gm M+h0
 rule c.L:gm, c.M:w22 -> M-w22 L-gm M+h0
-rule c.L:gm, l.M:w22, !c.M:w20, !c.M:w21, !c.M:w22 ->  L-gm M+h0
+rule c.L:gm, l.M:w22, !c.M:w20, !c.M:w21, !c.M:w22 ->  L-gm M+h2
 rule c.M:w22, r.L:gm -> M-w22
 rule c.L:gm, c.M:w30 -> M-w30 M-w31 L-gm M+h2
 rule c.L:gm, c.M:w31 -> M-w31 M-w32 L-gm M+h0
@@ -320,103 +350,198 @@ rule c.L:gm, c.M:w92 -> M-w92 L-gm M+h0
 rule c.L:gm, l.M:w92, !c.M:w90, !c.M:w91, !c.M:w92 ->  L-gm M+h0
 rule c.M:w92, r.L:gm -> M-w92
 # w が右端で待っているうちに Ua が着いたら、gm を出さずにそこで決める(位相は待った時間)
-rule c.R:Ua, rf, c.M:w00 -> L-gm M-w00 M-w01 M+h0
-rule c.R:Ua, rf, c.M:w01 -> L-gm M-w01 M-w02 M+h0
-rule c.R:Ua, rf, c.M:w02 -> L-gm M-w02 M-w00 M+h0
-rule c.R:Ua, rf, c.M:w10 -> L-gm M-w10 M-w11 M+h0
-rule c.R:Ua, rf, c.M:w11 -> L-gm M-w11 M-w12 M+h1
-rule c.R:Ua, rf, c.M:w12 -> L-gm M-w12 M-w10 thaw M+thw
-rule c.R:Ua, rf, c.M:w20 -> L-gm M-w20 M-w21 M+h0
-rule c.R:Ua, rf, c.M:w21 -> L-gm M-w21 M-w22 M+h0
-rule c.R:Ua, rf, c.M:w22 -> L-gm M-w22 M-w20 M+h0
-rule c.R:Ua, rf, c.M:w30 -> L-gm M-w30 M-w31 M+h1
-rule c.R:Ua, rf, c.M:w31 -> L-gm M-w31 M-w32 thaw M+thw
-rule c.R:Ua, rf, c.M:w32 -> L-gm M-w32 M-w30 M+h0
-rule c.R:Ua, rf, c.M:w50 -> L-gm M-w50 M-w51 M+h0
-rule c.R:Ua, rf, c.M:w51 -> L-gm M-w51 M-w52 M+h0
-rule c.R:Ua, rf, c.M:w52 -> L-gm M-w52 M-w50 M+h0
-rule c.R:Ua, rf, c.M:w60 -> L-gm M-w60 M-w61 M+h0
-rule c.R:Ua, rf, c.M:w61 -> L-gm M-w61 M-w62 M+h0
-rule c.R:Ua, rf, c.M:w62 -> L-gm M-w62 M-w60 M+h0
-rule c.R:Ua, rf, c.M:w70 -> L-gm M-w70 M-w71 M+h0
-rule c.R:Ua, rf, c.M:w71 -> L-gm M-w71 M-w72 M+h0
-rule c.R:Ua, rf, c.M:w72 -> L-gm M-w72 M-w70 M+h0
-rule c.R:Ua, rf, c.M:w80 -> L-gm M-w80 M-w81 M+h0
-rule c.R:Ua, rf, c.M:w81 -> L-gm M-w81 M-w82 M+h0
-rule c.R:Ua, rf, c.M:w82 -> L-gm M-w82 M-w80 M+h0
-rule c.R:Ua, rf, c.M:w90 -> L-gm M-w90 M-w91 thaw M+thw
-rule c.R:Ua, rf, c.M:w91 -> L-gm M-w91 M-w92 thaw M+thw
-rule c.R:Ua, rf, c.M:w92 -> L-gm M-w92 M-w90 M+h0
+rule c.R:Ua, rf, c.M:w00, !lf -> L-gm M-w00 M-w01 M+h1
+rule c.R:U, !c.M:uo, rf, c.M:w00, lf -> L-gm M-w00 M-w01 M+h1
+rule c.R:Ua, rf, c.M:w01, !lf -> L-gm M-w01 M-w02 thaw M+thw
+rule c.R:U, !c.M:uo, rf, c.M:w01, lf -> L-gm M-w01 M-w02 thaw M+thw
+rule c.R:Ua, rf, c.M:w02, !lf -> L-gm M-w02 M-w00 M+h0
+rule c.R:U, !c.M:uo, rf, c.M:w02, lf -> L-gm M-w02 M-w00 M+h0
+rule c.R:Ua, rf, c.M:w10, !lf -> L-gm M-w10 M-w11 M+h0
+rule c.R:U, !c.M:uo, rf, c.M:w10, lf -> L-gm M-w10 M-w11 M+h0
+rule c.R:Ua, rf, c.M:w11, !lf -> L-gm M-w11 M-w12 M+h1
+rule c.R:U, !c.M:uo, rf, c.M:w11, lf -> L-gm M-w11 M-w12 M+h1
+rule c.R:Ua, rf, c.M:w12, !lf -> L-gm M-w12 M-w10 thaw M+thw
+rule c.R:U, !c.M:uo, rf, c.M:w12, lf -> L-gm M-w12 M-w10 thaw M+thw
+rule c.R:Ua, rf, c.M:w20, !lf -> L-gm M-w20 M-w21 M+h2
+rule c.R:U, !c.M:uo, rf, c.M:w20, lf -> L-gm M-w20 M-w21 M+h2
+rule c.R:Ua, rf, c.M:w21, !lf -> L-gm M-w21 M-w22 M+h0
+rule c.R:U, !c.M:uo, rf, c.M:w21, lf -> L-gm M-w21 M-w22 M+h0
+rule c.R:Ua, rf, c.M:w22, !lf -> L-gm M-w22 M-w20 M+h1
+rule c.R:U, !c.M:uo, rf, c.M:w22, lf -> L-gm M-w22 M-w20 M+h1
+rule c.R:Ua, rf, c.M:w30, !lf -> L-gm M-w30 M-w31 M+h1
+rule c.R:U, !c.M:uo, rf, c.M:w30, lf -> L-gm M-w30 M-w31 M+h1
+rule c.R:Ua, rf, c.M:w31, !lf -> L-gm M-w31 M-w32 thaw M+thw
+rule c.R:U, !c.M:uo, rf, c.M:w31, lf -> L-gm M-w31 M-w32 thaw M+thw
+rule c.R:Ua, rf, c.M:w32, !lf -> L-gm M-w32 M-w30 M+h0
+rule c.R:U, !c.M:uo, rf, c.M:w32, lf -> L-gm M-w32 M-w30 M+h0
+rule c.R:Ua, rf, c.M:w50, !lf -> L-gm M-w50 M-w51 M+h0
+rule c.R:U, !c.M:uo, rf, c.M:w50, lf -> L-gm M-w50 M-w51 M+h0
+rule c.R:Ua, rf, c.M:w51, !lf -> L-gm M-w51 M-w52 M+h0
+rule c.R:U, !c.M:uo, rf, c.M:w51, lf -> L-gm M-w51 M-w52 M+h0
+rule c.R:Ua, rf, c.M:w52, !lf -> L-gm M-w52 M-w50 M+h0
+rule c.R:U, !c.M:uo, rf, c.M:w52, lf -> L-gm M-w52 M-w50 M+h0
+rule c.R:Ua, rf, c.M:w60, !lf -> L-gm M-w60 M-w61 M+h0
+rule c.R:U, !c.M:uo, rf, c.M:w60, lf -> L-gm M-w60 M-w61 M+h0
+rule c.R:Ua, rf, c.M:w61, !lf -> L-gm M-w61 M-w62 M+h0
+rule c.R:U, !c.M:uo, rf, c.M:w61, lf -> L-gm M-w61 M-w62 M+h0
+rule c.R:Ua, rf, c.M:w62, !lf -> L-gm M-w62 M-w60 M+h0
+rule c.R:U, !c.M:uo, rf, c.M:w62, lf -> L-gm M-w62 M-w60 M+h0
+rule c.R:Ua, rf, c.M:w70, !lf -> L-gm M-w70 M-w71 M+h0
+rule c.R:U, !c.M:uo, rf, c.M:w70, lf -> L-gm M-w70 M-w71 M+h0
+rule c.R:Ua, rf, c.M:w71, !lf -> L-gm M-w71 M-w72 M+h0
+rule c.R:U, !c.M:uo, rf, c.M:w71, lf -> L-gm M-w71 M-w72 M+h0
+rule c.R:Ua, rf, c.M:w72, !lf -> L-gm M-w72 M-w70 M+h0
+rule c.R:U, !c.M:uo, rf, c.M:w72, lf -> L-gm M-w72 M-w70 M+h0
+rule c.R:Ua, rf, c.M:w80, !lf -> L-gm M-w80 M-w81 M+h0
+rule c.R:U, !c.M:uo, rf, c.M:w80, lf -> L-gm M-w80 M-w81 M+h0
+rule c.R:Ua, rf, c.M:w81, !lf -> L-gm M-w81 M-w82 M+h0
+rule c.R:U, !c.M:uo, rf, c.M:w81, lf -> L-gm M-w81 M-w82 M+h0
+rule c.R:Ua, rf, c.M:w82, !lf -> L-gm M-w82 M-w80 M+h0
+rule c.R:U, !c.M:uo, rf, c.M:w82, lf -> L-gm M-w82 M-w80 M+h0
+rule c.R:Ua, rf, c.M:w90, !lf -> L-gm M-w90 M-w91 thaw M+thw
+rule c.R:U, !c.M:uo, rf, c.M:w90, lf -> L-gm M-w90 M-w91 thaw M+thw
+rule c.R:Ua, rf, c.M:w91, !lf -> L-gm M-w91 M-w92 thaw M+thw
+rule c.R:U, !c.M:uo, rf, c.M:w91, lf -> L-gm M-w91 M-w92 thaw M+thw
+rule c.R:Ua, rf, c.M:w92, !lf -> L-gm M-w92 M-w90 M+h0
+rule c.R:U, !c.M:uo, rf, c.M:w92, lf -> L-gm M-w92 M-w90 M+h0
 # w が右端で待った歩数を L レーンの q で数え、Ua が左隣に来たステップに解凍の時刻を決める
 # (位相だけでは 3 歩以上違う待ち方を区別できず、Ua が着くステップの解凍は 1 歩前に決める必要がある)
-rule c.M:w00, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> L+q0 L=q0
-rule c.M:w01, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> L+q0 L=q0
-rule c.M:w02, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> L+q0 L=q0
-rule c.M:w10, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> L+q0 L=q0
-rule c.M:w11, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> L+q0 L=q0
-rule c.M:w12, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> L+q0 L=q0
-rule c.M:w20, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> L+q0 L=q0
-rule c.M:w21, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> L+q0 L=q0
-rule c.M:w22, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> L+q0 L=q0
-rule c.M:w30, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> L+q0 L=q0
-rule c.M:w31, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> L+q0 L=q0
-rule c.M:w32, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> L+q0 L=q0
-rule c.M:w50, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> L+q0 L=q0
-rule c.M:w51, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> L+q0 L=q0
-rule c.M:w52, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> L+q0 L=q0
-rule c.M:w60, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> L+q0 L=q0
-rule c.M:w61, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> L+q0 L=q0
-rule c.M:w62, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> L+q0 L=q0
-rule c.M:w70, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> L+q0 L=q0
-rule c.M:w71, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> L+q0 L=q0
-rule c.M:w72, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> L+q0 L=q0
-rule c.M:w80, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> L+q0 L=q0
-rule c.M:w81, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> L+q0 L=q0
-rule c.M:w82, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> L+q0 L=q0
-rule c.M:w90, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> L+q0 L=q0
-rule c.M:w91, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> L+q0 L=q0
-rule c.M:w92, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> L+q0 L=q0
-rule c.L:q0, rf, !l.R:Ua -> L-q0 L+q1 L=q1
-rule c.L:q1, rf, !l.R:Ua -> L-q1 L+q2 L=q2
-rule c.L:q2, rf, !l.R:Ua -> L-q2 L+q3 L=q3
-rule c.L:q3, rf, !l.R:Ua -> L-q3 L+q4 L=q4
-rule c.L:q4, rf, !l.R:Ua -> L-q4 L+q5 L=q5
-rule c.L:q5, rf, !l.R:Ua -> L-q5 L+q6 L=q6
-rule c.L:q6, rf, !l.R:Ua -> L-q6 L+q7 L=q7
-rule c.L:q7, rf, !l.R:Ua -> L-q7 L+q8 L=q8
-rule c.L:q8, rf, !l.R:Ua -> L-q8 L+q8 L=q8
-rule l.R:Ua, rf, c.M:w12, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> M-w12 M-w10 M+h1
-rule l.R:Ua, rf, c.M:w12, c.L:q1 -> M-w12 M-w10 L-q1 M+h1
-rule l.R:Ua, rf, c.M:w10, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> M-w10 M-w11 M+h2
-rule l.R:Ua, rf, c.M:w10, c.L:q3 -> M-w10 M-w11 L-q3 thaw M+thw
-rule l.R:Ua, rf, c.M:w10, c.L:q5 -> M-w10 M-w11 L-q5 thaw M+thw
-rule l.R:Ua, rf, c.M:w11, c.L:q1 -> M-w11 M-w12 L-q1 M+h0
-rule l.R:Ua, rf, c.M:w11, c.L:q3 -> M-w11 M-w12 L-q3 M+h0
-rule l.R:Ua, rf, c.M:w32, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> M-w32 M-w30 M+h2
-rule l.R:Ua, rf, c.M:w32, c.L:q1 -> M-w32 M-w30 L-q1 M+h2
-rule l.R:Ua, rf, c.M:w32, c.L:q5 -> M-w32 M-w30 L-q5 thaw M+thw
-rule l.R:Ua, rf, c.M:w32, c.L:q7 -> M-w32 M-w30 L-q7 thaw M+thw
-rule l.R:Ua, rf, c.M:w30, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> M-w30 M-w31 M+h3
-rule l.R:Ua, rf, c.M:w30, c.L:q3 -> M-w30 M-w31 L-q3 M+h0
-rule l.R:Ua, rf, c.M:w30, c.L:q5 -> M-w30 M-w31 L-q5 M+h0
-rule l.R:Ua, rf, c.M:w31, c.L:q1 -> M-w31 M-w32 L-q1 M+h1
-rule l.R:Ua, rf, c.M:w31, c.L:q3 -> M-w31 M-w32 L-q3 M+h1
-rule l.R:Ua, rf, c.M:w92, c.L:q1 -> M-w92 M-w90 L-q1 thaw M+thw
-rule l.R:Ua, rf, c.M:w90, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8 -> M-w90 M-w91 M+h0
-rule c.L:q0, rf, l.R:Ua -> L-q0
-rule c.L:q1, rf, l.R:Ua -> L-q1
-rule c.L:q2, rf, l.R:Ua -> L-q2
-rule c.L:q3, rf, l.R:Ua -> L-q3
-rule c.L:q4, rf, l.R:Ua -> L-q4
-rule c.L:q5, rf, l.R:Ua -> L-q5
-rule c.L:q6, rf, l.R:Ua -> L-q6
-rule c.L:q7, rf, l.R:Ua -> L-q7
-rule c.L:q8, rf, l.R:Ua -> L-q8
-rule c.R:Ua, rf, c.M:thw -> L-gm
-rule c.R:Ua, rf, c.M:h0 -> L-gm
-rule c.R:Ua, rf, c.M:h1 -> L-gm
-rule c.R:Ua, rf, c.M:h2 -> L-gm
-rule c.R:Ua, rf, c.M:h3 -> L-gm
+rule c.M:w00, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> L+q0 L=q0
+rule c.M:w00, rf, !l.R:U, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> L+q0 L=q0
+rule c.M:w01, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> L+q0 L=q0
+rule c.M:w01, rf, !l.R:U, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> L+q0 L=q0
+rule c.M:w02, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> L+q0 L=q0
+rule c.M:w02, rf, !l.R:U, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> L+q0 L=q0
+rule c.M:w10, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> L+q0 L=q0
+rule c.M:w10, rf, !l.R:U, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> L+q0 L=q0
+rule c.M:w11, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> L+q0 L=q0
+rule c.M:w11, rf, !l.R:U, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> L+q0 L=q0
+rule c.M:w12, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> L+q0 L=q0
+rule c.M:w12, rf, !l.R:U, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> L+q0 L=q0
+rule c.M:w20, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> L+q0 L=q0
+rule c.M:w20, rf, !l.R:U, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> L+q0 L=q0
+rule c.M:w21, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> L+q0 L=q0
+rule c.M:w21, rf, !l.R:U, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> L+q0 L=q0
+rule c.M:w22, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> L+q0 L=q0
+rule c.M:w22, rf, !l.R:U, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> L+q0 L=q0
+rule c.M:w30, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> L+q0 L=q0
+rule c.M:w30, rf, !l.R:U, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> L+q0 L=q0
+rule c.M:w31, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> L+q0 L=q0
+rule c.M:w31, rf, !l.R:U, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> L+q0 L=q0
+rule c.M:w32, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> L+q0 L=q0
+rule c.M:w32, rf, !l.R:U, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> L+q0 L=q0
+rule c.M:w50, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> L+q0 L=q0
+rule c.M:w50, rf, !l.R:U, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> L+q0 L=q0
+rule c.M:w51, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> L+q0 L=q0
+rule c.M:w51, rf, !l.R:U, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> L+q0 L=q0
+rule c.M:w52, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> L+q0 L=q0
+rule c.M:w52, rf, !l.R:U, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> L+q0 L=q0
+rule c.M:w60, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> L+q0 L=q0
+rule c.M:w60, rf, !l.R:U, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> L+q0 L=q0
+rule c.M:w61, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> L+q0 L=q0
+rule c.M:w61, rf, !l.R:U, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> L+q0 L=q0
+rule c.M:w62, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> L+q0 L=q0
+rule c.M:w62, rf, !l.R:U, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> L+q0 L=q0
+rule c.M:w70, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> L+q0 L=q0
+rule c.M:w70, rf, !l.R:U, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> L+q0 L=q0
+rule c.M:w71, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> L+q0 L=q0
+rule c.M:w71, rf, !l.R:U, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> L+q0 L=q0
+rule c.M:w72, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> L+q0 L=q0
+rule c.M:w72, rf, !l.R:U, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> L+q0 L=q0
+rule c.M:w80, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> L+q0 L=q0
+rule c.M:w80, rf, !l.R:U, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> L+q0 L=q0
+rule c.M:w81, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> L+q0 L=q0
+rule c.M:w81, rf, !l.R:U, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> L+q0 L=q0
+rule c.M:w82, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> L+q0 L=q0
+rule c.M:w82, rf, !l.R:U, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> L+q0 L=q0
+rule c.M:w90, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> L+q0 L=q0
+rule c.M:w90, rf, !l.R:U, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> L+q0 L=q0
+rule c.M:w91, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> L+q0 L=q0
+rule c.M:w91, rf, !l.R:U, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> L+q0 L=q0
+rule c.M:w92, rf, !l.R:Ua, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> L+q0 L=q0
+rule c.M:w92, rf, !l.R:U, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> L+q0 L=q0
+rule c.L:q0, rf, !l.R:Ua, !lf -> L-q0 L+q1 L=q1
+rule c.L:q0, rf, !l.R:U, lf -> L-q0 L+q1 L=q1
+rule c.L:q1, rf, !l.R:Ua, !lf -> L-q1 L+q2 L=q2
+rule c.L:q1, rf, !l.R:U, lf -> L-q1 L+q2 L=q2
+rule c.L:q2, rf, !l.R:Ua, !lf -> L-q2 L+q3 L=q3
+rule c.L:q2, rf, !l.R:U, lf -> L-q2 L+q3 L=q3
+rule c.L:q3, rf, !l.R:Ua, !lf -> L-q3 L+q4 L=q4
+rule c.L:q3, rf, !l.R:U, lf -> L-q3 L+q4 L=q4
+rule c.L:q4, rf, !l.R:Ua, !lf -> L-q4 L+q5 L=q5
+rule c.L:q4, rf, !l.R:U, lf -> L-q4 L+q5 L=q5
+rule c.L:q5, rf, !l.R:Ua, !lf -> L-q5 L+q6 L=q6
+rule c.L:q5, rf, !l.R:U, lf -> L-q5 L+q6 L=q6
+rule c.L:q6, rf, !l.R:Ua, !lf -> L-q6 L+q7 L=q7
+rule c.L:q6, rf, !l.R:U, lf -> L-q6 L+q7 L=q7
+rule c.L:q7, rf, !l.R:Ua, !lf -> L-q7 L+q8 L=q8
+rule c.L:q7, rf, !l.R:U, lf -> L-q7 L+q8 L=q8
+rule c.L:q8, rf, !l.R:Ua, !lf -> L-q8 L+q8 L=q8
+rule c.L:q8, rf, !l.R:U, lf -> L-q8 L+q8 L=q8
+rule l.R:Ua, rf, c.M:w12, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> M-w12 M-w10 M+h1
+rule l.R:U, rf, c.M:w12, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> M-w12 M-w10 M+h1
+rule l.R:Ua, rf, c.M:w12, c.L:q1, !lf -> M-w12 M-w10 L-q1 M+h1
+rule l.R:U, rf, c.M:w12, c.L:q1, lf -> M-w12 M-w10 L-q1 M+h1
+rule l.R:Ua, rf, c.M:w10, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> M-w10 M-w11 M+h2
+rule l.R:U, rf, c.M:w10, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> M-w10 M-w11 M+h2
+rule l.R:Ua, rf, c.M:w10, c.L:q3, !lf -> M-w10 M-w11 L-q3 thaw M+thw
+rule l.R:U, rf, c.M:w10, c.L:q3, lf -> M-w10 M-w11 L-q3 thaw M+thw
+rule l.R:Ua, rf, c.M:w10, c.L:q5, !lf -> M-w10 M-w11 L-q5 thaw M+thw
+rule l.R:U, rf, c.M:w10, c.L:q5, lf -> M-w10 M-w11 L-q5 thaw M+thw
+rule l.R:Ua, rf, c.M:w11, c.L:q1, !lf -> M-w11 M-w12 L-q1 M+h0
+rule l.R:U, rf, c.M:w11, c.L:q1, lf -> M-w11 M-w12 L-q1 M+h0
+rule l.R:Ua, rf, c.M:w11, c.L:q3, !lf -> M-w11 M-w12 L-q3 M+h0
+rule l.R:U, rf, c.M:w11, c.L:q3, lf -> M-w11 M-w12 L-q3 M+h0
+rule l.R:Ua, rf, c.M:w32, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> M-w32 M-w30 M+h2
+rule l.R:U, rf, c.M:w32, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> M-w32 M-w30 M+h2
+rule l.R:Ua, rf, c.M:w32, c.L:q1, !lf -> M-w32 M-w30 L-q1 M+h2
+rule l.R:U, rf, c.M:w32, c.L:q1, lf -> M-w32 M-w30 L-q1 M+h2
+rule l.R:Ua, rf, c.M:w32, c.L:q5, !lf -> M-w32 M-w30 L-q5 thaw M+thw
+rule l.R:U, rf, c.M:w32, c.L:q5, lf -> M-w32 M-w30 L-q5 thaw M+thw
+rule l.R:Ua, rf, c.M:w32, c.L:q7, !lf -> M-w32 M-w30 L-q7 thaw M+thw
+rule l.R:U, rf, c.M:w32, c.L:q7, lf -> M-w32 M-w30 L-q7 thaw M+thw
+rule l.R:Ua, rf, c.M:w30, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> M-w30 M-w31 M+h3
+rule l.R:U, rf, c.M:w30, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> M-w30 M-w31 M+h3
+rule l.R:Ua, rf, c.M:w30, c.L:q3, !lf -> M-w30 M-w31 L-q3 M+h0
+rule l.R:U, rf, c.M:w30, c.L:q3, lf -> M-w30 M-w31 L-q3 M+h0
+rule l.R:Ua, rf, c.M:w30, c.L:q5, !lf -> M-w30 M-w31 L-q5 M+h0
+rule l.R:U, rf, c.M:w30, c.L:q5, lf -> M-w30 M-w31 L-q5 M+h0
+rule l.R:Ua, rf, c.M:w31, c.L:q1, !lf -> M-w31 M-w32 L-q1 M+h1
+rule l.R:U, rf, c.M:w31, c.L:q1, lf -> M-w31 M-w32 L-q1 M+h1
+rule l.R:Ua, rf, c.M:w31, c.L:q3, !lf -> M-w31 M-w32 L-q3 M+h1
+rule l.R:U, rf, c.M:w31, c.L:q3, lf -> M-w31 M-w32 L-q3 M+h1
+rule l.R:Ua, rf, c.M:w92, c.L:q1, !lf -> M-w92 M-w90 L-q1 thaw M+thw
+rule l.R:U, rf, c.M:w92, c.L:q1, lf -> M-w92 M-w90 L-q1 thaw M+thw
+rule l.R:Ua, rf, c.M:w90, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, !lf -> M-w90 M-w91 M+h0
+rule l.R:U, rf, c.M:w90, !c.L:q0, !c.L:q1, !c.L:q2, !c.L:q3, !c.L:q4, !c.L:q5, !c.L:q6, !c.L:q7, !c.L:q8, lf -> M-w90 M-w91 M+h0
+rule c.L:q0, rf, l.R:Ua, !lf -> L-q0
+rule c.L:q0, rf, l.R:U, lf -> L-q0
+rule c.L:q1, rf, l.R:Ua, !lf -> L-q1
+rule c.L:q1, rf, l.R:U, lf -> L-q1
+rule c.L:q2, rf, l.R:Ua, !lf -> L-q2
+rule c.L:q2, rf, l.R:U, lf -> L-q2
+rule c.L:q3, rf, l.R:Ua, !lf -> L-q3
+rule c.L:q3, rf, l.R:U, lf -> L-q3
+rule c.L:q4, rf, l.R:Ua, !lf -> L-q4
+rule c.L:q4, rf, l.R:U, lf -> L-q4
+rule c.L:q5, rf, l.R:Ua, !lf -> L-q5
+rule c.L:q5, rf, l.R:U, lf -> L-q5
+rule c.L:q6, rf, l.R:Ua, !lf -> L-q6
+rule c.L:q6, rf, l.R:U, lf -> L-q6
+rule c.L:q7, rf, l.R:Ua, !lf -> L-q7
+rule c.L:q7, rf, l.R:U, lf -> L-q7
+rule c.L:q8, rf, l.R:Ua, !lf -> L-q8
+rule c.L:q8, rf, l.R:U, lf -> L-q8
+rule c.R:Ua, rf, c.M:thw, !lf -> L-gm
+rule c.R:U, !c.M:uo, rf, c.M:thw, lf -> L-gm
+rule c.R:Ua, rf, c.M:h0, !lf -> L-gm
+rule c.R:U, !c.M:uo, rf, c.M:h0, lf -> L-gm
+rule c.R:Ua, rf, c.M:h1, !lf -> L-gm
+rule c.R:U, !c.M:uo, rf, c.M:h1, lf -> L-gm
+rule c.R:Ua, rf, c.M:h2, !lf -> L-gm
+rule c.R:U, !c.M:uo, rf, c.M:h2, lf -> L-gm
+rule c.R:Ua, rf, c.M:h3, !lf -> L-gm
+rule c.R:U, !c.M:uo, rf, c.M:h3, lf -> L-gm
 rule c.M:h3 -> M-h3 M+h2
 rule c.M:h2 -> M-h2 M+h1
 rule c.M:h1 -> M-h1 M+h0
@@ -489,7 +614,25 @@ rule c.R:z0, rf -> R-z0
 rule c.R:z4, rf -> R-z0
 rule c.R:gmr, rf -> R-gmr
 rule c.R:rhor, rf -> R-rhor
+#   rho が左端に着くステップに、そこで折り返した gm が z1 と会って印 mkr1 ができるとき:
+#   印を読んだときと同じに向きを変え、印は作らない
+rule c.L:rho, lb, c.R:gmr, c.R:z1 -> R-rhor M-mkr1 R+rhoR R=rhoR
+
+# ════ 長さ 1 の正常区間(最後を除く): 生まれると同時に凍結する(生成: gen-layer-a2e.py) ════
+# 将軍になる 1 ステップ前に凍結したとみなす(g = t − 1)。対は長い区間と同じ時刻に右隣へ出て、
+# 解凍の次のステップにセル機能が発火させる。
+rule c.R:NG, lf, rf, c.M:pc2 -> freeze R+a0 R=a0 R+bb0 R=bb0
+rule c.R:NG, lf, rf, !c.M:pc1, !c.M:pc2 -> freeze R+a1 R=a1 R+bb1 R=bb1
+rule c.R:NG, lf, rf, c.M:pc1 -> freeze R+a2 R=a2 R+bb2 R=bb2
+rule c.R:E, lf, rf, c.M:pc2 -> freeze R+a0 R=a0 R+bb0 R=bb0
+rule c.R:E, lf, rf, !c.M:pc1, !c.M:pc2 -> freeze R+a1 R=a1 R+bb1 R=bb1
+rule c.R:E, lf, rf, c.M:pc1 -> freeze R+a2 R=a2 R+bb2 R=bb2
+#   この区間の右端で生まれた U は、同じセル(左端でもある)で Ua に変えない(次の区間の左端で変える)
+rule c.M:se, r.L:R2, lf -> M+uo
+rule c.M:uo -> M-uo
 
 # 対の色: 右端(rf)を通る a の色を覚える
-rule c.R:a1, rf -> M+pc
-rule c.R:a0, rf -> M-pc
+rule c.R:a0, rf -> M-pc1 M-pc2
+rule c.R:a1, rf -> M+pc1 M-pc2
+rule c.R:a2, rf -> M-pc1 M+pc2
+init1 R+a1 R+b1

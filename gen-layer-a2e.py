@@ -20,11 +20,15 @@ Usage: python gen-layer-a2e.py [--hold C.K.X:H,...] [--wait C.K.W:D,...] [--phas
   C: how rho took y (0-3: from the next cell, y phase C; 5-9: in the same cell, y phase C-5).
   K: phase of w. X: s (gm and w in one cell), c (they cross) or u (w waits at the right end
   when Ua arrives). H: steps to wait before rhoR leaves; -1: rhoR leaves (or the right end
-  thaws) at once. The values used for layer-a2e.lay.txt were measured on p=2 layouts:
-    --hold 1.0.s:1,1.2.s:0,3.2.s:1,3.0.s:2,9.0.s:-1,1.2.u:-1,3.1.u:-1,9.0.u:-1,9.1.u:-1,3.0.u:1,1.1.u:1
+  thaws) at once. The values used for layer-a2e.lay.txt were measured on p=2 layouts, and the
+  first six on p=3 layouts (with p - k odd, catch kinds and phases occur that p=2 never makes):
+    --hold 0.2.c:1,2.2.c:2,0.0.u:1,2.0.u:2,2.2.u:1,0.1.u:-1,1.0.s:1,1.2.s:0,3.2.s:1,3.0.s:2,9.0.s:-1,1.2.u:-1,3.1.u:-1,9.0.u:-1,9.1.u:-1,3.0.u:1,1.1.u:1
   --wait C.K.W:D: w of kind C waited W steps and has phase K when Ua arrives; the thaw is due D
   steps after Ua arrives (D = 0: in that very step). The values used, measured on p=2 layouts:
     --wait 1.0.1:2,1.0.3:2,1.1.1:3,1.1.5:0,1.1.7:0,1.2.3:1,1.2.5:1,3.0.1:3,3.0.3:3,3.0.7:0,3.0.9:0,3.1.1:4,3.1.5:1,3.1.7:1,3.2.3:2,3.2.5:2,9.0.3:0,9.1.1:1
+
+Normal intervals of length 1 before the last (--no-single to leave them out) are born frozen, and the
+pairs take one of three colours (--colours), so that intervals two apart also differ.
 """
 import argparse
 import re
@@ -39,6 +43,9 @@ ap.add_argument('--no-count', action='store_true', help='do not count the wait o
 ap.add_argument('--no-fold', action='store_true', help='do not fold the mark path at the left end of the interval')
 ap.add_argument('--no-colour', action='store_true', help='do not colour the round-trip pairs')
 ap.add_argument('--no-frozen-gate', action='store_true', help='recognise the own pair also at a right end that is not frozen (as in layer-a2c)')
+ap.add_argument('--no-single', action='store_true', help='do not handle normal intervals of length 1 before the last (E1)')
+ap.add_argument('--no-same-step', action='store_true', help='leave out the two rules for rho reaching a mark in the step it is made (6.10)')
+ap.add_argument('--colours', type=int, default=3, help='number of pair colours (2: neighbours differ; 3: also intervals two apart)')
 ap.add_argument('--src', default='layer-a2c.lay.txt')
 a = ap.parse_args()
 
@@ -90,6 +97,11 @@ g.append('# rho と gm が同じセルを並んで進むとき: gm が y と会�
 g.append('rule c.L:rho, c.L:gm, c.M:y3 -> L-rho R+rhoR')
 g.append('rule c.L:gm, c.M:y3, c.L:rho -> M-mk3')
 g.append('rule c.L:rho, c.L:gm, l.M:y1 -> L-rho R+rhoR R=rhoR')
+# rho and gm side by side one cell right of y0: gm will meet y1 there next step, so the mark (k=1) would be
+# made one cell left of rho just after rho should have read it; turn round now and drop that mark
+if not a.no_same_step:
+    g.append('rule c.L:rho, c.L:gm, l.M:y0 -> L-rho R+rhoR R=rhoR')
+    g.append('rule c.L:gm, c.M:y1, r.R:rhoR -> M-mk1')
 for c in CATS:
     g.append(f'rule c.M:w{c}0 -> M-w{c}0 M+w{c}1')
     g.append(f'rule c.M:w{c}1 -> M-w{c}1 M+w{c}2')
@@ -188,32 +200,88 @@ rule c.R:rhor, rf -> R-rhor
     out = out.replace('signal M st2', 'signal M mkr1   # 折り返した遅れの印\nsignal M mkr3\nsignal M st2', 1)
     out = out.replace('signal L rho ', 'signal R z0     # 左端で折り返した 1/5 信号(位相 0〜4)\nsignal R z1\nsignal R z2\nsignal R z3\nsignal R z4\n'
                       'signal R gmr    # 左端で折り返した gm\nsignal R rhor   # 左端で折り返した rho\nsignal L rhoRr  # 折り返した印で向きを変えた rho\nsignal L rho ', 1)
+if not a.no_fold and not a.no_same_step:
+    out += '''#   rho が左端に着くステップに、そこで折り返した gm が z1 と会って印 mkr1 ができるとき:
+#   印を読んだときと同じに向きを変え、印は作らない
+rule c.L:rho, lb, c.R:gmr, c.R:z1 -> R-rhor M-mkr1 R+rhoR R=rhoR
+'''
+if not a.no_single:
+    # a normal interval of length 1 (both ends at once) before the last: it is born frozen (as if the
+    # freeze came one step before the birth, g = t - 1), so the pair leaves at the same times as in a
+    # longer interval and the cell function fires it the step after the thaw
+    out += '''
+# ════ 長さ 1 の正常区間(最後を除く): 生まれると同時に凍結する(生成: gen-layer-a2e.py) ════
+# 将軍になる 1 ステップ前に凍結したとみなす(g = t − 1)。対は長い区間と同じ時刻に右隣へ出て、
+# 解凍の次のステップにセル機能が発火させる。
+rule c.R:NG, lf, rf -> freeze R+a R=a M+bb
+rule c.R:E, lf, rf -> freeze R+a R=a M+bb
+#   この区間の右端で生まれた U は、同じセル(左端でもある)で Ua に変えない(次の区間の左端で変える)
+rule c.M:se, r.L:R2, lf -> M+uo
+rule c.M:uo -> M-uo
+'''
 if not a.no_colour:
-    # colour the round-trip pairs (0/1) so that adjacent intervals differ: a pair takes the opposite
-    # colour of the last `a` that passed its right end (always the left neighbour's, which passes before
-    # the birth). A frozen right end then never takes the left neighbour's bR for its own pair's.
+    # colour the round-trip pairs (K colours) so that nearby intervals differ: a pair takes the colour after
+    # that of the last `a` that passed its right end (always the left neighbour's, which passes before the
+    # birth), so intervals i-1, i-2, ..., i-K+1 all have colours other than that of interval i. A frozen
+    # right end then never takes their bR for its own pair's. With K = 2 only neighbours differ; with
+    # 1-cell intervals the pairs of I_i and I_{i-2} also meet (6.5), which K = 3 rules out.
+    K = a.colours
+    # bb (send b next step) moves to the R lane (held one step) to keep the M lane within 64 signals
+    if K > 2:
+        out = out.replace('signal M bb', 'signal R bb').replace('M+bb', 'R+bb R=bb').replace('rule c.M:bb -> M-bb R+b', 'rule c.R:bb -> R-bb R+b')
+    pcs = ['pc'] if K == 2 else [f'pc{x}' for x in range(1, K)]
+    def last_is(x):  # condition: the last a that passed had colour x
+        if K == 2:
+            return 'c.M:pc' if x == 1 else '!c.M:pc'
+        return f'c.M:pc{x}' if x else ', '.join(f'!c.M:{q}' for q in pcs)
+    def set_last(x):
+        if K == 2:
+            return 'M+pc' if x == 1 else 'M-pc'
+        return ' '.join(('M+' if q == f'pc{x}' else 'M-') + q for q in pcs)
     PAIR = re.compile(r'(?<=[:+=!-])(aR|bR|bb|kb|a|b)\b')
     lines = []
     for ln in out.split('\n'):
         m = re.match(r'signal ([RLM]) (aR|bR|bb|kb|a|b)\b(.*)$', ln)
         if m:
-            lines += [f'signal {m.group(1)} {m.group(2)}{c}{m.group(3) if c == 0 else ""}' for c in (0, 1)]
+            lines += [f'signal {m.group(1)} {m.group(2)}{c}{m.group(3) if c == 0 else ""}' for c in range(K)]
             if m.group(2) == 'kb':
-                lines.append('signal M pc     # 右端を最後に通った a の色が 1')
+                lines += [f'signal M {q}' + (('     # 右端を最後に通った a の色' + ('が 1' if K == 2 else '')) if j == 0 else '') for j, q in enumerate(pcs)]
             continue
         if ln.startswith('rule ') and PAIR.search(ln):
             creates = ' R+a ' in ln + ' '
-            for c in (0, 1):
+            for c in range(K):
                 x = PAIR.sub(lambda mm: mm.group(1) + str(c), ln)
                 if creates:
-                    x = x.replace(' -> ', (', c.M:pc' if c == 0 else ', !c.M:pc') + ' -> ', 1)
+                    x = x.replace(' -> ', ', ' + last_is((c - 1) % K) + ' -> ', 1)
                 lines.append(x)
             continue
         lines.append(ln)
-    out = '\n'.join(lines) + """
-# 対の色: 右端(rf)を通る a の色を覚える
-rule c.R:a1, rf -> M+pc
-rule c.R:a0, rf -> M-pc
-"""
+    out = '\n'.join(lines) + '\n# 対の色: 右端(rf)を通る a の色を覚える\n' + ''.join(f'rule c.R:a{x}, rf -> {set_last(x)}\n' for x in (range(K) if K > 2 else (1, 0)))
+if not a.no_single:
+    # I_1 of length 1: it starts frozen with the pair already out (the colour of a pair with no `a` before it)
+    # in a 1-cell interval, U turns into Ua on entering it, so `Ua at the right end` is `U at the cell`
+    # and `Ua in the left neighbour` is `U in the left neighbour`; the Ua that does reach the cell is the
+    # one of the interval two before (it ends there), so the right-end rules must not take it
+    lines = []
+    for ln in out.split('\n'):
+        m = re.match(r'rule (.*) -> (.*)$', ln)
+        if m:
+            conds = [x.strip() for x in m.group(1).split(',')]
+            if 'rf' in conds and any(x in ('c.R:S', 'c.R:Sx') for x in conds) and 'lf' not in conds:
+                # the S (Sx) that reaches a 1-cell interval from the left is the previous interval's,
+                # which ends there; only the cell's own (marked g at its birth) starts the right-end path
+                lines.append(f"rule {', '.join(conds + ['!lf'])} -> {m.group(2)}")
+                lines.append(f"rule {', '.join(conds + ['lf', 'c.M:g'])} -> {m.group(2)}")
+                continue
+            if 'rf' in conds and any(x in ('c.R:Ua', 'l.R:Ua', '!l.R:Ua') for x in conds) and 'lf' not in conds:
+                lines.append(f"rule {', '.join(conds + ['!lf'])} -> {m.group(2)}")
+                sub = {'c.R:Ua': 'c.R:U, !c.M:uo', 'l.R:Ua': 'l.R:U', '!l.R:Ua': '!l.R:U'}
+                lines.append(f"rule {', '.join([sub.get(x, x) for x in conds] + ['lf'])} -> {m.group(2)}")
+                continue
+        lines.append(ln)
+    out = '\n'.join(lines)
+    out = out.replace('rule c.R:U, lf -> R-U R+Ua', 'rule c.R:U, lf, !c.M:uo -> R-U R+Ua', 1)
+    out = out.replace('signal M se\n', 'signal M se\nsignal M uo     # 長さ 1 の区間で生まれたばかりの U\n', 1)
+    out += 'init1 ' + ('R+a1 R+b1' if not a.no_colour else 'R+a R+b') + '\n'
 open(a.o, 'w', encoding='utf-8').write(out)
 print(f'{a.o}: holds={H} default={a.default} zmax={ZMAX}')

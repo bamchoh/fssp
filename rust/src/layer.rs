@@ -34,6 +34,8 @@ fn rule(config: &Config, l: St, c: St, r: St) -> St {
 //
 //   signal R S          # レーン R に信号 S を宣言(R/L/M、各 64 個まで)
 //   init R+S T+         # 初期配置の将軍セル(セル 1)の層
+//   init1 R+a1 R+b1     # I_1 が 1 セルで最後の区間でないときに足す層。これがあると、
+//                       # そのセルは発火せず、凍結した将軍として始まる(セル機能 4)
 //   rule <条件>, <条件> -> <動作> <動作>
 //
 // 条件(カンマ区切り、全て成り立つとき適用。! で否定):
@@ -139,6 +141,7 @@ pub struct LayerRules {
     init_l: u64,
     init_m: u64,
     init_t: bool,
+    init1: Option<(u64, u64, u64)>,
     rules: Vec<LRule>,
     frz: u64, // L レーンの frz / thw のビット(無ければ 0)
     thw: u64,
@@ -163,7 +166,7 @@ fn lane_ix(l: Lane) -> usize {
 
 impl LayerRules {
     pub fn empty() -> LayerRules {
-        LayerRules { names: [vec![], vec![], vec![]], init_r: 0, init_l: 0, init_m: 0, init_t: false, rules: vec![], frz: 0, thw: 0 }
+        LayerRules { names: [vec![], vec![], vec![]], init_r: 0, init_l: 0, init_m: 0, init_t: false, init1: None, rules: vec![], frz: 0, thw: 0 }
     }
 
     fn bit(&self, lane: Lane, name: &str) -> Result<u64, String> {
@@ -198,6 +201,18 @@ impl LayerRules {
                         return Err(err("too many signals".into()));
                     }
                     v.push(name.to_string());
+                }
+                "init1" => {
+                    let mut v = (0u64, 0u64, 0u64);
+                    for w in words {
+                        let (lane, b) = lr.lane_sig(w, '+').map_err(err)?;
+                        match lane {
+                            Lane::R => v.0 |= b,
+                            Lane::L => v.1 |= b,
+                            Lane::M => v.2 |= b,
+                        }
+                    }
+                    lr.init1 = Some(v);
                 }
                 "init" => {
                     for w in words {
@@ -341,15 +356,25 @@ impl LayerCells {
             t: vec![0; n + 2],
             mask: mask.to_vec(),
         };
-        // 長さ 1 の区間は即発火(セル機能の決まり 4。初期配置の将軍にも同じく適用)
+        // 長さ 1 の区間は即発火(セル機能の決まり 4。初期配置の将軍にも同じく適用)。
+        // ただし最後の区間でなく、層の規則が init1 を持つなら、凍結した将軍として始まる
+        // (将軍になる 1 ステップ前に凍結したとみなし、層の往復対が解凍の時刻を決める)。
         if !mask[1] && (n == 1 || mask[2]) {
-            lc.base[1] = config.firing as St;
+            match lr.init1 {
+                Some((r, l, m)) if n > 1 => {
+                    lc.frozen[1] = true;
+                    lc.r[1] = r;
+                    lc.l[1] = l;
+                    lc.m[1] = m;
+                }
+                _ => lc.base[1] = config.firing as St,
+            }
         }
         // 発火状態は層を吸収する(F5)ので、即発火したセルには初期の信号を置かない
         if !mask[1] && lc.base[1] != config.firing as St {
-            lc.r[1] = lr.init_r;
-            lc.l[1] = lr.init_l;
-            lc.m[1] = lr.init_m;
+            lc.r[1] |= lr.init_r;
+            lc.l[1] |= lr.init_l;
+            lc.m[1] |= lr.init_m;
             lc.t[1] = if lr.init_t { 1 } else { 0 };
         }
         lc
@@ -495,7 +520,12 @@ impl LayerCells {
                 // 保存した値は解凍で使い終わるので初期値(ext)に戻す(状態の一部なので、発火時にそろえる)
                 self.saved_left[c] = ext;
                 self.saved_right[c] = ext;
-                rule(config, lft, me, rgt)
+                if me == config.general as St && self.boundary(c - 1) && self.boundary(c + 1) {
+                    // 長さ 1 の区間の凍結した将軍: 解凍の次のステップに発火する(n=1 の FSSP)
+                    config.firing as St
+                } else {
+                    rule(config, lft, me, rgt)
+                }
             } else if self.frozen[c] {
                 me
             } else if me == config.soldier as St
@@ -512,7 +542,8 @@ impl LayerCells {
             if gen[c] {
                 // 長さ 1 の区間(両隣が区間の端)は FSSP の n=1 として即発火する
                 // (2n−2 = 0。素の規則表は n=1 を想定していない)
-                nb[c] = if self.boundary(c - 1) && self.boundary(c + 1) {
+                // ただし同じステップに凍結したなら、凍結した将軍になり、解凍の次のステップに発火する。
+                nb[c] = if self.boundary(c - 1) && self.boundary(c + 1) && !self.frozen[c] {
                     config.firing as St
                 } else {
                     config.general as St
@@ -899,8 +930,9 @@ pub fn sweep_a2p(config: &Config, lr: &LayerRules, p: usize, nmax: usize) -> Vec
             }
             return;
         }
-        let rest_min = 3 * (p - i - 1) + 1;
-        for n in 2..=nmax {
+        let nmin: usize = std::env::var("FSSP_NMIN").ok().and_then(|v| v.parse().ok()).unwrap_or(2);
+        let rest_min = (nmin + 1) * (p - i - 1) + 1;
+        for n in nmin..=nmax {
             for m in 1..=nmax {
                 if used + n + m + rest_min > nmax {
                     break;
