@@ -17,16 +17,25 @@ ap.add_argument('--cx', type=float, default=16, help='width of one cell')
 ap.add_argument('--ct', type=float, default=9, help='height of one step')
 ap.add_argument('--hide', default='', help='comma-separated signal names not to draw')
 ap.add_argument('--title', default='')
+ap.add_argument('--win', default='', help='x0,x1,t0,t1: draw only cells x0..x1 (1-based) and steps t0..t1')
 a = ap.parse_args()
 hide = set(s for s in a.hide.split(',') if s)
 
 d = json.load(open(a.src, encoding='utf-8'))
 rows, mask, frozen, layer = d['rows'], d['mask'], d['frozen'], d['layer']
 kinds = [s['k'] for s in d['states']]
+XO = TO = 0
+if a.win:
+    x0, x1, t0, t1 = map(int, a.win.split(','))
+    XO, TO = x0 - 1, t0
+    rows = [r[x0 - 1:x1] for r in rows[t0:t1 + 1]]
+    frozen = [r[x0 - 1:x1] for r in frozen[t0:t1 + 1]]
+    layer = [r[x0 - 1:x1] for r in layer[t0:t1 + 1]]
+    mask = mask[x0 - 1:x1]
 n, T = len(mask), len(rows)
 fire_t = d['meta'].get('t')
 
-BLUE, ORANGE, AQUA, PURPLE = '#257de0', '#f47230', '#00a383', '#8a5cc2'
+BLUE, ORANGE, AQUA, PURPLE, PINK = '#257de0', '#f47230', '#00a383', '#8a5cc2', '#d6336c'
 
 # Names shown in the figure. Reflected and returning copies keep the name of the signal
 # they come from, as in the paper's figures.
@@ -46,6 +55,8 @@ def family(tok):
         return 'y', 'Y'
     if tok.startswith('!v') and tok[2:].isdigit():
         return 'V', 'V'
+    if tok.startswith('!w') and tok[2:].isdigit():
+        return 'w', 'W'
     return None
 
 pts = {}   # (name, kind) -> {t: set(x)}
@@ -57,7 +68,7 @@ for t in range(T):
                 continue
             pts.setdefault(f, {}).setdefault(t, set()).add(x)
 
-STEPS = {'R': (1, 0), 'L': (-1, 0), 'T': (0, 1), 'Y': (0, -1), 'V': (0, -1)}
+STEPS = {'R': (1, 0), 'L': (-1, 0), 'T': (0, 1), 'Y': (0, -1), 'V': (0, -1), 'W': (0, 1)}
 
 # Follow each signal: a point links to the same signal one step later, one cell on in its
 # direction, or held in place.
@@ -156,7 +167,7 @@ for x in fired:
     o.append(f'<line x1="{X(x):.1f}" y1="{Y(T - .5):.1f}" x2="{X(x + 1):.1f}" y2="{Y(T - .5):.1f}" stroke="#191919" stroke-width="4"/>')
 
 # signals
-COL = {'R': BLUE, 'L': ORANGE, 'T': AQUA, 'Y': PURPLE, 'V': AQUA}
+COL = {'R': BLUE, 'L': ORANGE, 'T': AQUA, 'Y': PURPLE, 'V': AQUA, 'W': PINK}
 labels = []
 for name, kind, line in tracks:
     shown = SHOW.get(name, name)
@@ -166,31 +177,42 @@ for name, kind, line in tracks:
         continue
     pl = simplify(line)
     ptxt = ' '.join(f'{X(x + .5):.1f},{Y(t + .5):.1f}' for t, x in pl)
-    dash = ' stroke-dasharray="5 3"' if kind in ('T', 'Y', 'V') else ''
+    dash = ' stroke-dasharray="5 3"' if kind in ('T', 'Y', 'V', 'W') else ''
     o.append(f'<polyline points="{ptxt}" fill="none" stroke="{COL[kind]}" stroke-width="1.8" '
              f'stroke-linejoin="round" stroke-linecap="round"{dash}/>')
-    if len(line) >= 3:
+    if len(line) >= (2 if a.win else 3):
         t, x = line[min(len(line) - 1, max(1, len(line) // 3))]
         labels.append((X(x + .5), Y(t + .5), shown, COL[kind], kind))
 
+# delay marks (mk1, mk3): a diamond where each first appears
+seen = set()
+for t in range(T):
+    for x in range(n):
+        for tok in layer[t][x].split(','):
+            if tok in ('!mk1', '!mk3') and x not in seen:
+                seen.add(x)
+                cx, cy = X(x + .5), Y(t + .5)
+                o.append(f'<path d="M{cx:.1f},{cy - 6:.1f} L{cx + 6:.1f},{cy:.1f} L{cx:.1f},{cy + 6:.1f} L{cx - 6:.1f},{cy:.1f} Z" fill="#191919"/>')
+                labels.append((cx - 3, cy, '印', '#191919', 'L'))
+
 # labels last, with a white halo so they stay readable over lines
 for lx, ly, s, col, kind in labels:
-    dx = 5 if kind in ('R', 'T') else -5
+    dx = 5 if kind in ('R', 'T', 'W') else -5
     anchor = 'start' if dx > 0 else 'end'
     o.append(f'<text x="{lx + dx:.1f}" y="{ly + 4:.1f}" text-anchor="{anchor}" fill="{col}" font-style="italic" '
              f'stroke="#ffffff" stroke-width="3" paint-order="stroke">{s}</text>')
 
 # axes
 o.append(f'<text x="{LM - 8}" y="{TM - 8}" text-anchor="end" fill="#666666">t</text>')
-for t in range(0, T, 5):
-    o.append(f'<text x="{LM - 8}" y="{Y(t + .5) + 4:.1f}" text-anchor="end" fill="#666666">{t}</text>')
-for x in range(0, n, 5):
-    o.append(f'<text x="{X(x + .5):.1f}" y="{TM - 8}" text-anchor="middle" fill="#666666">{x + 1}</text>')
+for t in range(0, T, 5 if not a.win else 2):
+    o.append(f'<text x="{LM - 8}" y="{Y(t + .5) + 4:.1f}" text-anchor="end" fill="#666666">{t + TO}</text>')
+for x in range(0, n, 5 if not a.win else 1):
+    o.append(f'<text x="{X(x + .5):.1f}" y="{TM - 8}" text-anchor="middle" fill="#666666">{x + 1 + XO}</text>')
 
 # legend
 ly = TM + T * CT + 24
 items = [('line', BLUE, '', '右行き 1/1'), ('line', ORANGE, '', '左行き 1/1'),
-         ('line', AQUA, ' stroke-dasharray="5 3"', '1/3'), ('line', PURPLE, ' stroke-dasharray="5 3"', '1/5'),
+         ('line', AQUA, ' stroke-dasharray="5 3"', '1/3'), ('line', PURPLE, ' stroke-dasharray="5 3"', '1/5'), ('line', PINK, ' stroke-dasharray="5 3"', '右行き 1/3 (w)'),
          ('box', '#f8e7a6', '', '凍結'), ('line', '#c99a00', '', '凍結の波'),
          ('line', '#c99a00', ' stroke-dasharray="4 2"', '解凍の波'), ('box', 'url(#hatch)', '', '故障'),
          ('fire', '#191919', '', '発火')]
