@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>層方式による耐故障一斉射撃問題の実装と検証</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  chtml: { scale: 1.0 } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: "Yu Mincho", "Hiragino Mincho ProN", serif; max-width: 46em;
+  margin: 3em auto; padding: 0 1.5em; line-height: 1.85; color: #222; font-size: 16px; }
+h1 { font-size: 1.6em; text-align: center; margin-bottom: .3em; line-height: 1.4; }
+h1 + p { text-align: center; font-size: 1.1em; margin-top: 0; }
+h1 + p + p { text-align: center; color: #555; }
+h2 { font-family: "Yu Gothic", "Hiragino Sans", sans-serif; font-size: 1.3em;
+  border-bottom: 1px solid #999; padding-bottom: .2em; margin-top: 2.2em; }
+h3 { font-family: "Yu Gothic", "Hiragino Sans", sans-serif; font-size: 1.1em; margin-top: 1.8em; }
+table { border-collapse: collapse; margin: 1.2em auto; font-size: .95em; }
+th, td { border-top: 1px solid #bbb; border-bottom: 1px solid #bbb; padding: .35em .9em; }
+thead th { border-top: 2px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 2px solid #333; }
+code { font-family: Consolas, monospace; font-size: .9em; background: #f3f3f3; padding: 0 .25em; border-radius: 3px; }
+pre { background: #f6f6f6; padding: .8em 1em; overflow-x: auto; font-size: .85em; line-height: 1.5; border-radius: 4px; }
+pre code { background: none; padding: 0; }
+.disp { margin: 1em 0; overflow-x: auto; }
+p:has(> img) { text-align: center; margin-bottom: .2em; }
+img { max-width: 100%; vertical-align: top; margin: 0 .6em; }
+.footnote { font-size: .9em; color: #444; }
+</style></head><body>
+<h1>層方式による耐故障一斉射撃問題の実装と検証</h1>
+<p>Umeo の A3 の証明と、卒業論文のアルゴリズム $A_2$ の検証</p>
+<p>著者：（未記入）
+日付：2026 年 12 月 20 日</p>
+<h2>概要</h2>
+<p>故障セルを含む 1 次元セルオートマトンの一斉射撃問題（耐故障 FSSP）を扱う。
+故障の扱いを、素の FSSP の規則表とは別の <strong>層</strong> に分ける実装方式を作った。
+この方式では、素の規則表には手を加えない。
+凍結と解凍はセル自身の機能とし、故障区間を越える信号は層の規則（24〜75 行）で書く。
+これにより、以前の方式で 725 万規則に膨らんでいた規則表が不要になった。</p>
+<p>この方式で次の 2 つを行った。</p>
+<ol>
+<li>Umeo の A3（$p$ 個の故障区間を持つ長さ $n$ の配列を時刻 $2n-2+p$ で同期する）を、外部からの注入なしで実装した。全ての $n$ と全ての配置について時刻を追う証明を与え、3 種類の規則表で全数検査とランダム検査を行った。</li>
+<li>先行する卒業論文が提案したアルゴリズム $A_2$（最適時間 $2n-2$ のまま、故障区間の条件を Umeo より緩める）を実装し、全配置で検査した。$p=1$ では主張が成り立つが、論文の条件 $n_2 \ge m_1 - n_1$ は足りず、$\lceil n_2/2 \rceil \ge \lceil (m_1-n_1)/2 \rceil + 2$ が必要だった。$p \ge 2$ では、解凍信号に区間の識別子を持たせれば主張が成り立つ。識別子なしでは、他の区間の解凍信号で早く解凍してしまい、$p=4$ では全配置が失敗した。識別子を持たせると状態数が $p$ に依存し、Umeo の A2 と同じ立場になる。</li>
+</ol>
+<h2>1. はじめに</h2>
+<p><strong>一斉射撃問題</strong>（FSSP）は、1 次元に並んだ有限オートマトンの列で、左端の将軍の合図から全セルを同じ時刻に初めて発火状態にする問題である。
+長さ $n$ の列では時刻 $2n-2$ が下限で、この時刻で同期するアルゴリズムが知られている [1, 11, 17]。</p>
+<p>セルの一部が故障している場合を考える。
+故障セルは状態遷移をしないが、信号を両方向にそのまま通す [9, 10]。
+故障セルは連続した区間（<strong>故障区間</strong>）を作り、その間に正常なセルの区間（<strong>正常区間</strong>）が並ぶ。
+課題は、全ての正常区間を同じ時刻に発火させることである。</p>
+<p>Umeo [16, 19] は、この問題を <strong>凍結と解凍</strong> の技法で解いた。
+各正常区間は、自分の将軍が生まれてから素の FSSP を始める。
+左の区間ほど早く始まるので、そのままでは早く発火してしまう。
+そこで、区間の途中で計算を止め（凍結）、決まった時間だけ待ってから再開する（解凍）。
+待つ時間を区間ごとに合わせれば、全ての区間が同じ時刻に発火する。
+Umeo は 3 つのアルゴリズムを示した [19]。</p>
+<ul>
+<li><strong>A1</strong>：$p=1$ で、時刻 $2n-2$。</li>
+<li><strong>A2</strong>：$p$ を固定して、時刻 $2n-2$。状態数が $p$ に依存する。</li>
+<li><strong>A3</strong>：任意の $p$ で、時刻 $2n-2+p$。状態数は $p$ によらない。</li>
+</ul>
+<p>Umeo の論文は信号の軌跡を示すが、規則表は与えていない。
+このリポジトリでは、これらを実際に動く規則として書き、正しさを確かめてきた。</p>
+<p>最初の実装は、故障の扱いを素の規則表に直接書き込む方式だった。
+凍結中の状態や、凍結したセルの上を通る信号を、素の状態との組として状態に持たせた。
+その結果、規則表は 279 状態、725 万規則（約 210 MB）まで膨らんだ。
+状態を（素の状態, 通過中の信号）の直積で展開したので、信号の種類が増えるたびに表が掛け算で大きくなったのである。</p>
+<p>本稿では、故障の扱いを素の規則表の外に出した <strong>層方式</strong> を提案する（3 節）。
+この方式で A3 を実装して証明し（4 節）、さらに先行する卒業論文 [20] のアルゴリズム $A_2$ を検証する（5 節）。</p>
+<h2>2. 準備</h2>
+<h3>2.1 配置と記号</h3>
+<p>セルは $1, \dots, n$ で、両端の外は壁である。
+正常区間と故障区間は次の順に交互に並ぶ。</p>
+<div class="disp">$$
+I_1,\ D_1,\ I_2,\ D_2,\ \dots,\ D_p,\ I_{p+1}
+$$</div>
+<ul>
+<li><strong>$n_i$</strong>：正常区間 $I_i$ の長さ。</li>
+<li><strong>$m_i$</strong>：故障区間 $D_i$ の長さ。</li>
+<li><strong>$x_i$</strong>：$I_i$ の左端より左にあるセルの数。$x_1 = 0$、$x_{i+1} = x_i + n_i + m_i$。</li>
+<li><strong>$R_i$</strong>：$I_i$ の右端から配列の右端までの距離。$R_i = n - x_i - n_i$。</li>
+<li><strong>$t_i$</strong>：$I_i$ の左端のセルが将軍になる時刻。$t_1 = 0$。</li>
+</ul>
+<h3>2.2 凍結と解凍の補題</h3>
+<p>区間 $I_i$ を、時刻 $t_i$ から素の FSSP として動かすと、時刻 $t_i + 2n_i - 2$ に発火する。
+目標の時刻 $T$ に合わせるには、どこかで次の $\Delta_i$ だけ計算を止めればよい。</p>
+<div class="disp">$$
+\Delta_i = T - (t_i + 2n_i - 2)
+$$</div>
+<p>止め方には注意が要る。
+凍結の波は右端から左へ 1 ステップに 1 セル進むので、隣どうしで凍結の時刻が 1 ずつずれる。
+凍結したセルの左隣は、まだ 1 ステップ余分に計算を進めている。
+解凍のときにその左隣の値をそのまま読むと、1 ステップ新しい値を読んでしまい、計算がずれる。
+以前の実装では、このずれのために凍結と解凍の検証が全て失敗した。</p>
+<p>そこで、凍結するステップで読んだ左隣の値をセルが保存し、解凍のステップではその値を使うことにした（3.4 節の F1）。
+これで次の補題が成り立つ。</p>
+<p><strong>補題 1</strong>：長さ $N$ の素の実行を考え、時刻 $s$ のセル $x$ の状態を $P_N(x, s)$ と書く。
+セル $x$ をステップ $\varphi(x) = g + (N - x)$ に凍結させ、ステップ $\varphi(x) + \Delta$ に解凍させる（$g \le N-2$、$\Delta \ge 1$）。
+このとき、時刻 $t$ のセル $x$ の状態 $F(x, t)$ は次のようになる。</p>
+<div class="disp">$$
+F(x, t) =
+\begin{cases}
+P_N(x, t) &amp; (t \le \varphi(x)) \\
+P_N(x, \varphi(x)) &amp; (\varphi(x) \le t \le \varphi(x) + \Delta) \\
+P_N(x, t - \Delta) &amp; (t \ge \varphi(x) + \Delta)
+\end{cases}
+$$</div>
+<p>全セルは時刻 $2N - 2 + \Delta$ に初めて、そろって発火する。</p>
+<p>証明は $t$ についての帰納法で、<code>LAYER-PROOF.md</code> の 4.3 節に書いた。
+balzer、mazoyer、waksman-slim の 3 つの規則表で、凍結の時刻と $\Delta$ の全ての組を素の実行と行ごとに照合し、全て一致した（<code>--lemma1</code>）。
+保存した値を使わない版では、$n = 11$ の 120 組が全て失敗する。</p>
+<h2>3. 層方式</h2>
+<h3>3.1 考え方</h3>
+<p>1 つのセルの状態を、次の 2 つに分ける。</p>
+<ul>
+<li><strong>基底</strong>：素の FSSP の状態。素の規則表だけで遷移する。</li>
+<li><strong>層</strong>：故障の扱いのための信号。層の規則だけで遷移する。</li>
+</ul>
+<p>層の規則は基底の状態を読まない。
+したがって、層は基底から独立に動く閉じた系であり、基底は層から 3 種類の指令（凍結、解凍、将軍にする）だけを受け取る。
+基底の規則表を差し替えても、層の規則はそのまま使える。
+実際、3 つの規則表（balzer、mazoyer、waksman-slim）に同じ層の規則を使っている。</p>
+<p>状態を（基底, 層）の組と見れば、これは 1 つのセルオートマトンと同じである。
+違いは規則の書き方だけで、直積を展開した巨大な表を作らずに、2 つの規則と合成の手続きで同じ遷移を表す。</p>
+<h3>3.2 層の信号と規則</h3>
+<p>層の信号は 4 つのレーンに分かれる。</p>
+<ul>
+<li><strong>R</strong>：右へ 1 ステップに 1 セル進む信号。</li>
+<li><strong>L</strong>：左へ 1 ステップに 1 セル進む信号。</li>
+<li><strong>T</strong>：右へ 3 ステップに 1 セル進む 1/3 信号。位相 0〜2 を持つ。</li>
+<li><strong>M</strong>：その場にとどまる印。</li>
+</ul>
+<p>各レーンは信号の集合で、1 つのセルに同時に複数の信号を持てる。
+規則は「条件 -&gt; 動作」の形で書く。
+条件は自分と両隣のレーンの中身と、隣が故障セルか壁かである。
+動作は信号を足す、消す、1 歩とどめる、と、基底への指令である。</p>
+<pre><code>rule c.R:S, rf -&gt; L+Q M+id
+rule l.T:2, r.L:Q -&gt; freeze M+fzl M+fzr M+st
+</code></pre>
+<p>1 行目は「自分に右行きの <code>S</code> があり、右隣が故障セルなら、左行きの <code>Q</code> と印 <code>id</code> を出す」と読む。
+故障セルは判断をせず、R と L の信号をそのまま写す。
+T と M は故障セルを越えられない。
+以下、信号の名前は <code>S</code> のように等幅で書き、数式の変数と区別する。</p>
+<h3>3.3 近傍半径 1 の検査</h3>
+<p>移動する信号があるので、規則の書き方によっては近傍が半径 2 になってしまう。
+たとえば左隣を読んで右へ進む信号を出すと、左隣の情報が 1 ステップで 2 セル先に届く。
+最初の A3 の規則には、この形が 3 つあった。
+時空図のビューアで、ある信号が 1 ステップに 2 セル進んでいるのを見つけたことで分かった。</p>
+<p>そこで、規則ファイルを読み込むときに次を検査する。
+右へ動く出力を出す規則は左隣を読んではならず、左へ動く出力を出す規則は右隣を読んではならない。
+ただし、信号をその場にとどめる出力（<code>R+X R=X</code>）は、左隣を読んでよい。
+本稿の全ての規則は、この検査を通る。</p>
+<h3>3.4 セル機能</h3>
+<p>層の規則とは別に、全てのセルが共通に持つ機能を 5 つ決めた。
+どれも基底の規則表の中身によらない。</p>
+<ul>
+<li><strong>F1（凍結と解凍）</strong>：凍結の指令を受けたステップでは値を変えず、まだ凍結していない側の隣の値を保存する。解凍の指令を受けたステップでは、保存した値があればそれを使って基底の規則を引く。凍結と解凍が同じステップに来たら、普通に遷移する。</li>
+<li><strong>F2（故障セルは壁）</strong>：故障している隣は、基底に対して壁として読む。</li>
+<li><strong>F3（静止の保存）</strong>：静止状態で両隣が静止状態か壁なら、静止のまま。素の規則表は「左隣が壁の静止状態」を想定していないので、これがないと起動前の区間の左端が勝手に動き出す。</li>
+<li><strong>F4（長さ 1 の区間）</strong>：将軍にする指令を受けたセルの両隣が区間の端なら、発火状態にする。</li>
+<li><strong>F5（発火は層を吸収する）</strong>：基底が発火状態になるステップで、そのセルの層を空にする。FSSP の発火状態は全セルで同じ 1 つの状態でなければならないが、これがないと発火の時刻に層の印や 1/3 信号が残る。</li>
+</ul>
+<p>F1 の「まだ凍結していない側」は、A3 では常に左隣である（凍結の波が右から左へ進むため）。
+$A_2$ では凍結が区間の中点から両方向に広がるので、左右どちらの隣も保存の対象になる（5.1 節）。</p>
+<h2>4. A3 の実装と証明</h2>
+<h3>4.1 仕組み</h3>
+<p>A3 は Umeo の論文 [19] の信号の軌跡に従う。
+規則ファイル <code>layer-a3.lay.txt</code> は 24 行である。</p>
+<ol>
+<li>将軍は右行きの 1/1 信号 <code>S</code> と 1/3 信号 <code>T</code> を出す。</li>
+<li><code>S</code> が区間の右端に着くと、区間の右端から左へ凍結の波が出る。</li>
+<li><code>S</code> は故障区間を越えて次の区間の左端で反射し、<code>R2</code> として戻る。<code>R2</code> と <code>T</code> が区間の中で出会うと、<code>NG</code> が出て次の区間の将軍を起こす。</li>
+<li>解凍には、1 ステップずれた信号の組 <code>a</code> と <code>b</code> を使う。<code>b</code> は正常区間の左端ごとに、反射した <code>a</code> は故障区間の左端ごとに 1 ステップ止まる。配列の右端で反射した <code>a</code> と <code>b</code> は、自分を出した区間の右端でだけ出会い、そこで解凍が始まる。</li>
+</ol>
+<p>4 の組が、区間を識別子なしで見分ける仕組みである。
+止まる回数の差で、他の区間の組とは出会う場所がずれる。
+その代わり、区間ごとに 1 ステップずつ遅れが加わり、同期時刻は $2n-2+p$ になる。</p>
+<p><img alt="A3 の時空図" src="figs/a3.svg" /></p>
+<p><strong>図 1</strong>：A3 の時空図（$n = 20$、$p = 2$、故障セル 6 と 12〜13、balzer の規則表）。
+縦が時刻、横がセルである。
+各区間は右端から凍結し（黄色）、全ての正常セルが $t = 40 = 2n-2+p$ に発火する（黒）。</p>
+<h3>4.2 定理</h3>
+<p><strong>定理 1</strong>：基底の規則表が素の FSSP として正しく、静止の規則を持つとする。
+配置が次の条件を満たすとき、全ての正常セルは時刻 $2n-2+p$ に初めて、そろって発火する。
+このとき、各セルの状態は層を含めて全セルで同一である。</p>
+<div class="disp">$$
+\begin{aligned}
+&amp;\textbf{C1:}\quad n_i &gt; m_i \ge 1 &amp;&amp; (1 \le i \le p) \\
+&amp;\textbf{C2:}\quad n_i + m_i \ge p - i &amp;&amp; (1 \le i \le p) \\
+&amp;\textbf{C3:}\quad n_{p+1} \ge 1
+\end{aligned}
+$$</div>
+<p>証明は <code>LAYER-PROOF.md</code> に書いた。
+層は基底を読まないので、先に層の信号の軌跡を全ての $n$ で計算する。
+次に、各区間の基底が補題 1 の凍結と解凍を受けることを示し、発火の時刻を代入して $2n-2+p$ を得る。</p>
+<p>C2 は、<code>a</code> と <code>b</code> の組が自分の区間でだけ出会うために使う。
+証明から、C2 だけを破る配置 <code>-s 16 -f 3,6,9,12,15</code> で、別の区間の <code>a</code> と <code>b</code> がセル 14 のステップ 21 に出会うと予言できる。
+実行すると予言どおりに出会い、$t = 35$ で一部の区間だけが発火した。</p>
+<p>Umeo の定理は $n_i \ge m_i$ だが、本稿の定理は $n_i &gt; m_i$ である。
+等号のとき、<code>R2</code> と <code>T</code> の出会う場所が故障区間に落ち、判断をしない故障セルでは <code>NG</code> を出せないからである<sup id="fnref:eq"><a class="footnote-ref" href="#fn:eq">1</a></sup>。</p>
+<h3>4.3 実験</h3>
+<p>注入（外部から信号を与えること）なしで、次の配置を全て確かめた。
+どれも時刻 $2n-2+p$ にちょうど同期した。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">$p$</th>
+<th style="text-align: right;">$n$ の上限</th>
+<th style="text-align: right;">配置の数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">40300</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">143412</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">283504</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">404690</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">336895</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">59273</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">4230</td>
+</tr>
+</tbody>
+</table>
+<p>ほかに、$p = 5, \dots, 30$、$n \le 400$ の境界に近い配置をランダムに 8500 個作って確かめた。
+以前の実装で失敗した $n = 100$、$p = 10$ の配置も同期した。
+balzer での全数検査（$p = 1$、$n \le 60$、16675 配置）は 0.9 秒で終わる。</p>
+<h2>5. 卒業論文の $A_2$ の検証</h2>
+<h3>5.1 $A_2$ の考え方</h3>
+<p>Umeo の A1 では、$I_1$ の中で <code>R2</code> と <code>T</code> が出会うことが、次の区間の将軍を起こす条件である。
+$n_1 \le m_1$ では出会う場所が故障区間に落ちるので、A1 は使えない。
+Yunès [18] はこの場合を扱ったが、同期時刻は最適時間より遅い。</p>
+<p>卒業論文 [20] の $A_2$ は、$n_1 \le m_1$ の場合に次のようにする。</p>
+<ol>
+<li><code>T</code> が $I_1$ の右端に着いたら、信号 <code>E</code> を出して $I_2$ の将軍をすぐに起こす。$I_2$ は Umeo の時刻より $\delta = m_1 - n_1$ だけ早く生まれる。</li>
+<li>$I_2$ は中点から両方向に凍結し、$\delta$ だけ長く凍結する。</li>
+<li>凍結の長さ $\delta$ は、<code>R2</code> が $I_1$ の右端で反射した信号 <code>U</code> と、$I_2$ の右端から出る左行きの 1/3 信号 <code>V</code> の会合で測る。会合から出る信号 <code>W</code> が凍結の起点に着いたら解凍する。</li>
+</ol>
+<p>将軍を早く起こした分だけ長く凍結するので、同期時刻は $2n-2$ のまま保てる。
+論文は、この $A_2$ が最適時間で、Umeo の条件より緩い条件で動くと主張する。
+ただし、規則表やシミュレーションによる確認は論文にない。</p>
+<h3>5.2 $p = 1$ の結果</h3>
+<p>$A_2$ を層の規則（<code>layer-a2.lay.txt</code>）として書き、$n \le 60$ の全配置（32509 通り）を走らせた。
+3 つの規則表で結果は同じだった。</p>
+<table>
+<thead>
+<tr>
+<th>範囲</th>
+<th style="text-align: right;">成功</th>
+<th style="text-align: right;">失敗</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$n_1 &gt; m_1$</td>
+<td style="text-align: right;">16675</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>$n_1 \le m_1$ かつ $n_2 \ge m_1 - n_1$（論文の条件）</td>
+<td style="text-align: right;">7154</td>
+<td style="text-align: right;">1372</td>
+</tr>
+<tr>
+<td>$n_1 \le m_1$ かつ $n_2 &lt; m_1 - n_1$</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7308</td>
+</tr>
+</tbody>
+</table>
+<p>成功した配置は全て時刻 $2n-2$ に同期した。
+$n_1 &gt; m_1$ は Umeo の A1 と同じ動きで、全て成功した。
+$n_1 \le m_1$ で成功したのは、$d = m_1 - n_1$ として次の条件を満たす配置だけだった。</p>
+<div class="disp">$$
+\left\lceil \frac{n_2}{2} \right\rceil \ge \left\lceil \frac{d}{2} \right\rceil + 2
+$$</div>
+<p>例外は $n_2 = 1$ かつ $m_1 = n_1$ の 28 配置で、$I_2$ が生まれた時刻がちょうど $2n-2$ になる。
+この条件は実装の前に計算で予想したもので、全配置で一致した。</p>
+<p><img alt="A_2 の p = 1 の時空図" src="figs/a2-p1.svg" /></p>
+<p><strong>図 2</strong>：$A_2$ の $p = 1$、$n_1 \le m_1$ の例（$n = 20$、故障セル 4〜7、$n_1 = 3$、$m_1 = 4$、$n_2 = 13$）。
+<code>R2</code> と <code>T</code> は $I_1$ の中で出会わず、<code>T</code> が $I_1$ の右端に着いたところで <code>E</code> が $I_2$ の将軍を起こす。
+$I_2$ は中点から両方向に凍結し、$t = 38 = 2n-2$ に $I_1$ とそろって発火する。</p>
+<p>論文の条件 $n_2 \ge d$ は足りない。
+反例は <code>-s 15 -f 4-10</code>（$n_1 = 3$、$m_1 = 7$、$n_2 = 5$）で、論文の条件を満たすが、$t = 28$ に $I_1$ だけが発火する。</p>
+<p>条件が厳しくなる理由は、凍結の起点の位置にある。
+論文は中点からの凍結を、連続の近似で時刻 $\lceil 3n_i/2 \rceil$ に始めるとして計算している。
+実際には、凍結の波が発火より前に区間の両端に届くように、起点を約 1.5 ステップ早く決める必要があった。
+起点が早いと、解凍の信号 <code>W</code> もそれだけ早く起点に着かなければならない。
+ところが、<code>W</code> を作る <code>U</code> は $\delta$ を知らせる一番早い信号で、それより早くはできない。
+そのため会合の場所が約 2 セル左にずれ、「会合の場所が起点より右にある」という条件が論文の条件より厳しくなる。</p>
+<p>それでも、この条件は Umeo の範囲（$n_1 &gt; m_1$）を全て含み、さらに $n_1 \le m_1$ の配置の一部を扱う。
+$n \le 60$ では、Umeo の A1 が扱える 16675 配置に対し、$A_2$ は 23829 配置を扱う。
+$p = 1$ では、論文の 2 つの目的（最適時間と、Umeo より緩い条件）は、条件の定数を直せば達成されている。</p>
+<h3>5.3 $p \ge 2$ で埋めた部分</h3>
+<p>$p \ge 2$ の $A_2$ について、論文は各区間の将軍の時刻と凍結の長さを式で与えている。
+場合分けの誤記を直すと、$\delta_j = \max(m_j - n_j,\ 0)$ として、区間の間隔は次のようになる。</p>
+<div class="disp">$$
+S_j = 2(n_j + m_j) - \delta_j + \delta_{j-1}
+$$</div>
+<p>和をとると $\delta$ が隣どうしで打ち消し合い、全区間の発火が $2n-2$ にそろう。
+式としては閉じている。</p>
+<p>しかし、実装するには論文に書かれていない仕組みが 3 つ要った。</p>
+<p><strong>解凍信号の区別</strong>：
+区間 $I_i$ を解凍するのは、$I_i$ の将軍の 1/1 信号が配列の右端で反射して戻ったもの（<code>PR</code>）である。
+ところが、$I_1$ から $I_{i-1}$ の <code>PR</code> も $I_i$ を通り、しかもそれらのほうが先に着く。
+論文は、どの <code>PR</code> で解凍するかを書いていない。</p>
+<p><strong>早まりの打ち消し</strong>：
+論文の式では、$I_k$ の将軍の時刻は $2x_k - \delta_{k-1}$ である。
+ところが、<code>E</code> で早く生まれた区間では <code>T</code> も早く出るので、そこから起こす次の区間はさらに早く生まれてしまう。
+論文の式に合わせるには早まりを打ち消す必要があるが、その仕組みは本文にない。</p>
+<p><strong>途中の区間の解凍</strong>：
+$p = 1$ では、<code>E</code> で生まれる区間は最後の区間だけだった。
+$p \ge 2$ では途中の区間も <code>E</code> で生まれ、凍結の長さは $\delta$ に加えて、配列の右端までの往復 $2R_k$ が要る。
+$p = 1$ の <code>U</code> と <code>V</code> の会合は、そのままでは使えない。</p>
+<p>本稿では次のように埋めた。</p>
+<ul>
+<li><strong>区別</strong>：区間をまたぐ信号（<code>PR</code>、<code>W</code>、凍結の起点の印など）に区間の番号を付けた版を作った。番号の付いた信号は、同じ番号の起点だけを解凍する。比較のため、番号を付けない版（論文の記述どおり）も同じ雛形から作った（<code>gen-layer-a2.py</code>）。</li>
+<li><strong>早まり</strong>：<code>E</code> で生まれた $I_k$ の将軍は時刻 $2x_k - D_k$ に、<code>U</code> は時刻 $2x_k + D_k$ に左端を通る。2 つは Umeo の時刻 $2x_k$ をはさんで対称なので、次の区間の起動には <code>U</code> の反射と早い <code>T</code> を使う。<code>R2</code> と <code>T</code> が出会えば、次の将軍はちょうど時刻 $2x_{k+1}$ に生まれる。出会わなければ <code>E</code> で生まれ、次の $D_{k+1}$ だけ早い。この方法では、早まりは打ち消されずに足し合わされる（論文の式では $D_k = \delta_{k-1}$）。</li>
+</ul>
+<div class="disp">$$
+D_1 = 0, \qquad
+D_{k+1} =
+\begin{cases}
+0 &amp; (m_k + D_k &lt; n_k) \\
+D_k + m_k - n_k &amp; (m_k + D_k \ge n_k)
+\end{cases}
+$$</div>
+<ul>
+<li><strong>途中の区間</strong>：<code>V</code> を、その区間の 1/1 信号が配列の右端に着いたときに右端から出す。<code>U</code> と <code>V</code> の会合は「時刻 $2x_k$ に $I_k$ の左端を出て、配列の右端で反射する仮想の 1/1 信号」の位置に一致し、そこから出る <code>W</code> が起点に着く時刻が、ちょうど必要な凍結の長さ $2R_k + D_k$ を与える。</li>
+</ul>
+<p>実装の途中で、$D_k &gt; 0$ のときにだけ現れるすれ違いがあった。
+<code>T</code> と <code>R2</code> の時刻がずれるので、位相 2 の <code>T</code> と <code>R2</code> が隣り合ってすれ違う形が起こり、従来の会合の規則では出会いを検出できなかった。
+この形の規則を足し、<code>U</code> が反射させる <code>R2</code> を 1 ステップ早めて、対称の時刻に合わせた。</p>
+<h3>5.4 $p \ge 2$ の結果</h3>
+<p>識別子あり（<code>layer-a2-id.lay.txt</code>、区間 1〜6 まで）と識別子なし（<code>layer-a2.lay.txt</code>）で、全配置を走らせた（$i \le p$ で $n_i \ge 2$）。</p>
+<table>
+<thead>
+<tr>
+<th>$p$（$n$ の上限）</th>
+<th style="text-align: right;">全配置</th>
+<th style="text-align: right;">Umeo の範囲（全て $n_i &gt; m_i$）</th>
+<th style="text-align: right;">識別子ありの成功</th>
+<th style="text-align: right;">識別子なしの成功</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2（30）</td>
+<td style="text-align: right;">98280</td>
+<td style="text-align: right;">29484</td>
+<td style="text-align: right;">54440</td>
+<td style="text-align: right;">24867</td>
+</tr>
+<tr>
+<td>3（24）</td>
+<td style="text-align: right;">116280</td>
+<td style="text-align: right;">24552</td>
+<td style="text-align: right;">52044</td>
+<td style="text-align: right;">4415</td>
+</tr>
+<tr>
+<td>4（22）</td>
+<td style="text-align: right;">48620</td>
+<td style="text-align: right;">9020</td>
+<td style="text-align: right;">19155</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>識別子ありでは、Umeo の範囲の配置が全て $2n-2$ で同期した。
+さらに、$n_i \le m_i$ を含む配置もほぼ同じ数だけ同期した。
+成功する配置は、次の条件で正確に予想できた。</p>
+<ul>
+<li><code>E</code> で生まれた途中の区間 $k$（$2 \le k \le p$）ごとに、次が成り立つ。</li>
+</ul>
+<div class="disp">$$
+n_{p+1} \ge \left\lceil \frac{D_k}{2} \right\rceil + 2
+$$</div>
+<ul>
+<li>最後の区間が <code>E</code> で生まれたら、次が成り立つ（または $n_{p+1} = 1$ かつ $D_{p+1} = 0$）。</li>
+</ul>
+<div class="disp">$$
+\left\lceil \frac{n_{p+1}}{2} \right\rceil \ge \left\lceil \frac{D_{p+1}}{2} \right\rceil + 2
+$$</div>
+<p>$p = 2, \dots, 5$ の全配置で、この予想と結果は 1 つも食い違わなかった。
+$p = 2, \dots, 4$ は 3 つの規則表のどれでも同じ結果だった。</p>
+<p>途中の区間の条件が最後の区間の長さで決まるのは、本稿の構成による。
+<code>V</code> は故障区間を越えられないので、<code>U</code> と <code>V</code> の会合は最後の区間の中で起きなければならない。
+したがって、この条件は $A_2$ の考え方そのものの限界ではなく、本稿の補い方での条件である。
+論文の条件（$n_{i-1} \le m_{i-1}$ なら $n_i \ge m_{i-1} - n_{i-1}$）とは食い違いがあった。
+論文の条件を満たしても失敗する配置と、破っても成功する配置の両方がある。</p>
+<p>識別子なしでは、Umeo の範囲の配置でさえ、$p = 2$ で 64%、$p = 3$ で 99%、$p = 4$ で全てが失敗した。
+識別子なしで成功し、識別子ありで失敗した配置は 1 つもない。
+つまり、識別子なしの失敗は全て解凍信号の取り違えによる。</p>
+<p><code>-s 22 -f 7-8,14</code>（$n_1 = 6$、$n_2 = 5$、$n_3 = 8$）で、取り違えを直接見た。
+識別子なしでは、$I_2$ はセル 11 でステップ 21 に凍結し、ステップ 31 に $I_1$ の <code>PR</code> で解凍される。
+本来の解凍はステップ 39 で、差の 8 は $I_2$ の左端の位置 $x_2$ に等しい。
+$I_2$ は $t = 34$ に早く発火し、同期しない。
+識別子ありでは、ステップ 31 に通る <code>PR1</code> には反応せず、自分の <code>PR2</code> が来るステップ 39 に解凍して、$t = 42 = 2n-2$ で全体が同期する。</p>
+<p><img alt="識別子なし" src="figs/a2-noid.svg" /> <img alt="識別子あり" src="figs/a2-id.svg" /></p>
+<p><strong>図 3</strong>：<code>-s 22 -f 7-8,14</code> の時空図。
+左が識別子なし、右が識別子ありである。
+左では $I_2$（セル 9〜13）が $I_1$ の <code>PR</code> で早く解凍され、$t = 34$ に $I_2$ だけが発火する。
+右では $I_2$ が自分の <code>PR2</code> まで凍結を続け、$t = 42$ に全体が発火する。</p>
+<h2>6. 考察</h2>
+<h3>6.1 識別子と状態数</h3>
+<p>識別子を付けると、信号の種類が区間の数だけ増える。
+扱える区間の数を $K$ とすると、層の信号は $20K + 6$ 種類になる（$K = 6$ で 126 種類、規則は 391 行）。
+これは状態数が $p$ に依存することを意味し、Umeo の A2 と同じ立場である。
+Umeo 自身も、A2 の方式では右端から戻る $p$ 本の信号を区別できないので、状態数を一定にできないと書いている [19]。
+Umeo は A3 で、<code>a</code> と <code>b</code> の組の止まる回数の差で区間を見分けて状態数を一定にし、その代わりに $p$ ステップの遅れを受け入れた。</p>
+<p>各方式の位置づけを次の表にまとめる。
+故障区間の条件は、故障セルが判断しない本稿の模型での条件である（Umeo の論文の条件は、$n_i &gt; m_i$ の不等号に等号を含む）。</p>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>同期時刻</th>
+<th>状態数</th>
+<th>故障区間の条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Umeo A1</td>
+<td>$2n-2$</td>
+<td>一定</td>
+<td>$p = 1$、$n_1 &gt; m_1$</td>
+</tr>
+<tr>
+<td>Umeo A2</td>
+<td>$2n-2$</td>
+<td>$p$ に依存</td>
+<td>$n_i &gt; m_i$</td>
+</tr>
+<tr>
+<td>Umeo A3</td>
+<td>$2n-2+p$</td>
+<td>一定</td>
+<td>$n_i &gt; m_i$、$n_i + m_i \ge p - i$</td>
+</tr>
+<tr>
+<td>$A_2$（識別子あり、本稿の補い方）</td>
+<td>$2n-2$</td>
+<td>$p$ に依存</td>
+<td>5.4 節の条件。Umeo A2 の範囲を含む</td>
+</tr>
+<tr>
+<td>$A_2$（識別子なし）</td>
+<td>同期しない配置が多い</td>
+<td>一定</td>
+<td>$p = 1$ なら 5.2 節の条件</td>
+</tr>
+</tbody>
+</table>
+<p>同じく状態数が $p$ に依存する Umeo の A2 と比べれば、$A_2$ は最適時間のまま扱える配置を増やしている。
+$n \le 30$ の $p = 2$ では、Umeo の範囲の 29484 配置に対し、$A_2$ は 54440 配置を扱う。</p>
+<p>ここで言えるのは、Umeo の論文が「A2 の方式では状態数を一定にできない」と述べていることまでである。
+状態数一定のまま $2n-2$ で同期することが不可能だという証明は、本稿でも Umeo の論文でも与えていない。</p>
+<h3>6.2 今後の方向</h3>
+<p>$A_2$ の考え方（将軍を早く起こし、その分だけ長く凍結する）は、解凍信号の区別の方法とは別の部分である。
+そのため、A3 の <code>a</code> と <code>b</code> の組と組み合わせられる見込みがある。
+組み合わせれば、状態数は一定、同期時刻は $2n-2+p$ のまま、A3 より緩い条件（$n_i \le m_i$ の配置の一部を含む）が狙える。</p>
+<p>ほかに残っている課題は次のとおりである。</p>
+<ul>
+<li>$A_2$ の結果は全数検査によるもので、A3 のような全ての $n$ についての証明はまだない。</li>
+<li>5.3 節の早まりの扱いは、論文の式（$D_k = \delta_{k-1}$）とは違う。論文の式どおりに早まりを打ち消す仕組みがあれば、条件はさらに緩む可能性がある。</li>
+<li>本稿の模型では、故障セルは信号を写すだけで判断をしない。Kutrib と Vollmar の模型 [9, 10] と同じかどうかは確かめていない。</li>
+</ul>
+<h2>7. まとめ</h2>
+<p>故障の扱いを素の規則表の外の層に分けることで、725 万規則の表を、数十行の層の規則と 5 つのセル機能に置き換えた。
+凍結のときに隣の値を保存するセル機能が、凍結と解凍で計算がずれる問題を解いた。</p>
+<p>この方式で、Umeo の A3 を注入なしで実装し、全ての $n$ と配置について証明した。
+卒業論文の $A_2$ は、$p = 1$ では条件の定数を直せば主張どおりに動く。
+$p \ge 2$ では、解凍信号に区間の識別子を持たせれば動くが、状態数が $p$ に依存する。
+識別子なしで状態数を一定に保ったまま最適時間を達成する方法は、まだ見つかっていない。</p>
+<h2>付録 A. 再現の手順</h2>
+<p><code>rust/</code> で <code>cargo build --release</code> したあと、リポジトリの直下で次を実行する。</p>
+<pre><code># A3 の全数検査とランダム検査
+rust/target/release/fssp.exe -r balzer.rul.txt --layer --lrule layer-a3.lay.txt --layer-sweep 3,26
+rust/target/release/fssp.exe -r balzer.rul.txt --layer --lrule layer-a3.lay.txt --layer-random 5,15,1500,200,7
+
+# 補題 1
+rust/target/release/fssp.exe -r balzer.rul.txt -s 37 --lemma1
+
+# A_2 の p = 1
+rust/target/release/fssp.exe -r balzer.rul.txt --layer --lrule layer-a2.lay.txt --layer-a2 60
+
+# A_2 の p &gt;= 2(識別子あり、なし)
+python gen-layer-a2.py &amp;&amp; python gen-layer-a2.py --id 6
+rust/target/release/fssp.exe -r balzer.rul.txt --layer --lrule layer-a2-id.lay.txt --layer-a2p 2,30,out.csv
+rust/target/release/fssp.exe -r balzer.rul.txt --layer --lrule layer-a2.lay.txt --layer-a2p 2,30,out.csv
+
+# 時空図(ビューアで見る)
+rust/target/release/fssp.exe -r balzer.rul.txt -s 22 -f 7-8,14 --layer --lrule layer-a2.lay.txt -t 50 --html noid.html
+
+# 本稿の図(図 3 の左の場合)と、HTML 版の生成
+rust/target/release/fssp.exe -r balzer.rul.txt -s 22 -f 7-8,14 --layer --lrule layer-a2.lay.txt -t 45 --json noid.json
+python fig-spacetime.py noid.json figs/a2-noid.svg
+python md2html.py PAPER.md PAPER.html
+</code></pre>
+<p>図 1 は <code>-s 20 -f 6,12-13 --lrule layer-a3.lay.txt</code>、図 2 は <code>-s 20 -f 4-7 --lrule layer-a2.lay.txt</code>、図 3 の右は <code>--lrule layer-a2-id.lay.txt</code> で、ほかは同じ手順である。</p>
+<h2>参考文献</h2>
+<p>[1] R. Balzer, "An 8-state minimal time solution to the firing squad synchronization problem," Inf. Control, vol.10, pp.22–42, 1967.</p>
+<p>[9] M. Kutrib and R. Vollmar, "Minimal time synchronization in restricted defective cellular automata," J. Inf. Process. Cybern., EIK 27, pp.179–196, 1991.</p>
+<p>[10] M. Kutrib and R. Vollmar, "The firing squad synchronization problem in defective cellular automata," IEICE Trans. Inf. &amp; Syst., vol.E78-D, no.7, pp.895–900, 1995.</p>
+<p>[11] J. Mazoyer, "A six-state minimal time solution to the firing squad synchronization problem," Theor. Comput. Sci., vol.50, pp.183–238, 1987.</p>
+<p>[16] H. Umeo, "A fault-tolerant scheme for optimum-time firing squad synchronization," Proc. ParCo93, pp.223–230, North-Holland, 1994.</p>
+<p>[17] A. Waksman, "An optimum solution to the firing squad synchronization problem," Inf. Control, vol.9, pp.66–78, 1966.</p>
+<p>[18] J.-B. Yunès, "Fault tolerant solutions to the firing squad synchronization problem," Technical Report LITP 96/06, pp.1–14, 1996.</p>
+<p>[19] H. Umeo, "A simple design of time-efficient firing squad synchronization algorithms with fault-tolerance," IEICE Trans. Inf. &amp; Syst., vol.E87-D, no.3, pp.733–739, 2004.</p>
+<p>[20] 大阪電気通信大学 梅尾研究室の卒業論文（題名と書誌は未記入）。</p>
+<p>文献番号は Umeo [19] の文献リストの番号に合わせ、[19] と [20] を足した。</p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:eq">
+<p>以前の実装では、故障区間の端のセルに判断をさせる模型（Kutrib と Vollmar の模型 [9, 10] の一つの読み方）で等号の場合も扱えた。故障セルが信号を写すだけの模型では、この構成のままでは扱えない。&#160;<a class="footnote-backref" href="#fnref:eq" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+</body></html>
