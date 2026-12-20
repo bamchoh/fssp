@@ -18,7 +18,7 @@ Usage: python gen-layer-a2e.py [--hold C.K.X:H,...] [--phase P] [-o layer-a2e.la
   K: phase of w. X: s (gm and w in one cell), c (they cross) or u (w waits at the right end
   when Ua arrives). H: steps to wait before rhoR leaves; -1: rhoR leaves (or the right end
   thaws) at once. The values used for layer-a2e.lay.txt were measured on p=2 layouts:
-    --hold 1.0.s:1,1.2.s:0,3.2.s:1,3.0.s:2,9.0.s:-1,1.2.u:-1,3.1.u:-1,9.0.u:-1,9.1.u:-1,3.0.u:1
+    --hold 1.0.s:1,1.2.s:0,3.2.s:1,3.0.s:2,9.0.s:-1,1.2.u:-1,3.1.u:-1,9.0.u:-1,9.1.u:-1,3.0.u:1,1.1.u:1
 """
 import argparse
 
@@ -27,6 +27,7 @@ ap.add_argument('--hold', default='')
 ap.add_argument('--default', type=int, default=0)
 ap.add_argument('--phase', type=int, default=2, help='phase of w when it starts after a catch from the right')
 ap.add_argument('-o', default='layer-a2e.lay.txt')
+ap.add_argument('--no-frozen-gate', action='store_true', help='recognise the own pair also at a right end that is not frozen (as in layer-a2c)')
 ap.add_argument('--src', default='layer-a2c.lay.txt')
 a = ap.parse_args()
 
@@ -42,6 +43,10 @@ ZMAX = max([0] + [hold(c, k, x) for c in CATS for k in range(WP) for x in 'scu']
 
 src = open(a.src, encoding='utf-8').read()
 head, tail = src.split('# ════ 最後の区間', 1)
+if not a.no_frozen_gate:
+    # recognise the own pair only at an interval that is frozen and waiting (a passing pair of
+    # other intervals can look the same at a right end that is not frozen yet)
+    head = head.replace('rule c.L:aR, rf, !c.M:ha, r.L:bR', 'rule c.L:aR, rf, frozen, !c.M:ha, r.L:bR')
 decl = [f'signal M w{c}{k}' for c in CATS for k in range(WP)] + [f'signal M h{i}' for i in range(ZMAX + 1)]
 head = head.replace('signal M st2', '\n'.join(decl) + '\nsignal M st2', 1)
 
@@ -62,6 +67,10 @@ g.append(f'rule r.M:y{YP - 1}, r.L:rho -> M-y0')
 g.append('# rho が右隣にいるステップに gm が y1 と会うとき: 印を作らず、印を読んだときと同じ時刻に折り返す')
 g.append('rule c.L:rho, l.L:gm, l.M:y1 -> L-rho R+rhoR R=rhoR')
 g.append('rule c.L:gm, c.M:y1, r.L:rho -> M-mk1')
+g.append('# rho と gm が同じセルを並んで進むとき: gm が y と会う所で、印を作らずにその場で折り返す')
+g.append('rule c.L:rho, c.L:gm, c.M:y3 -> L-rho R+rhoR')
+g.append('rule c.L:gm, c.M:y3, c.L:rho -> M-mk3')
+g.append('rule c.L:rho, c.L:gm, l.M:y1 -> L-rho R+rhoR R=rhoR')
 for c in CATS:
     g.append(f'rule c.M:w{c}0 -> M-w{c}0 M+w{c}1')
     g.append(f'rule c.M:w{c}1 -> M-w{c}1 M+w{c}2')
@@ -90,7 +99,7 @@ for i in range(ZMAX, 0, -1):
 g.append('rule c.M:h0, rf -> M-h0 thaw M+thw')
 g.append('rule c.M:h0, !rf -> M-h0 R+rhoR')
 
-head = head.replace('# 層の規則(A_2c:', '# 層の規則(A_2e: A_2c に、対が印より先に戻ったときの道(w)を足したもの。gen-layer-a2e.py で生成。元の説明は A_2c:', 1)
+head = head.replace('# 層の規則(A_2c:', '# 層の規則(A_2e: A_2c に、対が印より先に戻ったときの道(w)を足し、自分の対を凍結中の区間でだけ認めるようにしたもの。gen-layer-a2e.py で生成。元の説明は A_2c:', 1)
 out = head + '\n'.join(g) + '\n\n# ════ 最後の区間' + tail
 open(a.o, 'w', encoding='utf-8').write(out)
 print(f'{a.o}: holds={H} default={a.default} zmax={ZMAX}')

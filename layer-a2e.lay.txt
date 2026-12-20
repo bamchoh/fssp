@@ -1,4 +1,4 @@
-# 層の規則(A_2e: A_2c に、対が印より先に戻ったときの道(w)を足したもの。gen-layer-a2e.py で生成。元の説明は A_2c: 卒論の A_2 を、区間の識別なしで一般の p に広げたもの。試作)。
+# 層の規則(A_2e: A_2c に、対が印より先に戻ったときの道(w)を足し、自分の対を凍結中の区間でだけ認めるようにしたもの。gen-layer-a2e.py で生成。元の説明は A_2c: 卒論の A_2 を、区間の識別なしで一般の p に広げたもの。試作)。
 # 土台は A3(layer-a3.lay.txt)。区間の見分けは A3 の往復対 a/b(状態数は p によらない)。
 # そこに A_2 の「n_k ≤ m_k なら次の区間の将軍を E で早く起こし、その分だけ長く凍結する」を足す。
 #   - 途中の区間(早く生まれた区間): A3 と同じく右端から凍結し、往復対で解凍の時刻を決める。
@@ -112,11 +112,11 @@ rule c.R:b, rw, c.M:hb -> R-b L+bR
 rule c.L:aR, rf, !c.M:ha -> L=aR M+ha
 rule c.L:aR, c.M:ha -> M-ha
 #   Umeo の時刻に生まれた区間: そのまま解凍
-rule c.L:aR, rf, !c.M:ha, r.L:bR, !c.M:ex -> thaw M+thw M+kb
+rule c.L:aR, rf, frozen, !c.M:ha, r.L:bR, !c.M:ex -> thaw M+thw M+kb
 #   早く生まれた区間: 解凍せずに rho を左へ出す(右隣を読むので 1 歩とどめる)
-rule c.L:aR, rf, !c.M:ha, r.L:bR, c.M:ex, !c.M:mk1 -> M+kb L+rho L=rho M+ex2
+rule c.L:aR, rf, frozen, !c.M:ha, r.L:bR, c.M:ex, !c.M:mk1 -> M+kb L+rho L=rho M+ex2
 #   遅れが 0(印 mk1 が右端にある)なら、そのまま解凍
-rule c.L:aR, rf, !c.M:ha, r.L:bR, c.M:ex, c.M:mk1 -> thaw M+thw M+kb M-mk1
+rule c.L:aR, rf, frozen, !c.M:ha, r.L:bR, c.M:ex, c.M:mk1 -> thaw M+thw M+kb M-mk1
 rule c.L:aR, c.M:kb -> L-aR
 rule c.L:bR, c.M:kb -> L-bR M-kb
 rule r.M:thw -> thaw M+thw
@@ -180,6 +180,10 @@ rule r.M:y4, r.L:rho -> M-y0
 # rho が右隣にいるステップに gm が y1 と会うとき: 印を作らず、印を読んだときと同じ時刻に折り返す
 rule c.L:rho, l.L:gm, l.M:y1 -> L-rho R+rhoR R=rhoR
 rule c.L:gm, c.M:y1, r.L:rho -> M-mk1
+# rho と gm が同じセルを並んで進むとき: gm が y と会う所で、印を作らずにその場で折り返す
+rule c.L:rho, c.L:gm, c.M:y3 -> L-rho R+rhoR
+rule c.L:gm, c.M:y3, c.L:rho -> M-mk3
+rule c.L:rho, c.L:gm, l.M:y1 -> L-rho R+rhoR R=rhoR
 rule c.M:w00 -> M-w00 M+w01
 rule c.M:w01 -> M-w01 M+w02
 rule c.M:w02 -> M-w02
@@ -276,7 +280,7 @@ rule c.R:Ua, rf, c.M:w00 -> L-gm M-w00 M-w01 M+h0
 rule c.R:Ua, rf, c.M:w01 -> L-gm M-w01 M-w02 M+h0
 rule c.R:Ua, rf, c.M:w02 -> L-gm M-w02 M-w00 M+h0
 rule c.R:Ua, rf, c.M:w10 -> L-gm M-w10 M-w11 M+h0
-rule c.R:Ua, rf, c.M:w11 -> L-gm M-w11 M-w12 M+h0
+rule c.R:Ua, rf, c.M:w11 -> L-gm M-w11 M-w12 M+h1
 rule c.R:Ua, rf, c.M:w12 -> L-gm M-w12 M-w10 thaw M+thw
 rule c.R:Ua, rf, c.M:w20 -> L-gm M-w20 M-w21 M+h0
 rule c.R:Ua, rf, c.M:w21 -> L-gm M-w21 M-w22 M+h0
