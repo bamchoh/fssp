@@ -771,6 +771,8 @@ const HELP: &str = concat!(
     "  --inject <k@c@t>      凍結/解凍の制御信号(freeze|thaw@セル@時刻、--layer、検証用)\n",
     "  --layer-sweep p,nmax  A3 の条件を満たす全配置を調べる\n",
     "  --layer-random pmin,pmax,count,nmax,seed  ランダム配置を調べる\n",
+    "  --layer-a2 nmax       p=1 の全配置(n_1>=2)を 2n-2 で判定し、領域ごとに集計(卒論 A_2 の検証)\n",
+    "  --layer-a2p p,nmax[,csv]  一般の p の全配置(n_i>=2, i<=p)を 2n-2 で判定(csv に配置ごとの結果)\n",
     "  --lemma1              Lemma 1(凍結・解凍の遅延同期)を全行照合する\n",
 );
 
@@ -788,6 +790,8 @@ fn main() {
     let mut dump_mode = false;
     let mut color_mode = false;
     let mut layer_mode = false;
+    let mut la2_arg: Option<String> = None;
+    let mut la2p_arg: Option<String> = None;
     let mut lemma1_mode = false;
     let mut size_arg: Option<usize> = None;
     let mut rule_arg: Option<String> = None;
@@ -816,7 +820,7 @@ fn main() {
                 std::process::exit(0);
             }
             "-r" | "--rule" | "-s" | "--size" | "-f" | "--fault" | "-t" | "--steps" | "--html" | "--json"
-            | "--lrule" | "--layer-sweep" | "--layer-random" | "--inject" => {
+            | "--lrule" | "--layer-sweep" | "--layer-random" | "--layer-a2" | "--layer-a2p" | "--inject" => {
                 i += 1;
                 let value = match args.get(i) {
                     Some(v) => v.clone(),
@@ -838,6 +842,8 @@ fn main() {
                     "--lrule" => lrule_arg = Some(value),
                     "--layer-sweep" => lsweep_arg = Some(value),
                     "--layer-random" => lrandom_arg = Some(value),
+                    "--layer-a2" => la2_arg = Some(value),
+                    "--layer-a2p" => la2p_arg = Some(value),
                     _ => {
                         // --inject kind@cell@time
                         let parts: Vec<&str> = value.split('@').collect();
@@ -937,6 +943,100 @@ fn main() {
                 v[0], v[1], v[3], v[4], total, total - fails.len(), fails.len(), start.elapsed().as_secs_f64()
             );
             std::process::exit(if fails.is_empty() { 0 } else { 1 });
+        }
+        if let Some(spec) = la2p_arg.as_ref() {
+            let v: Vec<&str> = spec.split(',').collect();
+            if v.len() < 2 {
+                usage_exit(&format!("--layer-a2p: expect p,nmax[,csv]: {}", spec));
+            }
+            let p: usize = v[0].trim().parse().unwrap_or_else(|_| usage_exit("--layer-a2p: bad p"));
+            let nmax: usize = v[1].trim().parse().unwrap_or_else(|_| usage_exit("--layer-a2p: bad nmax"));
+            let start = Instant::now();
+            let res = layer::sweep_a2p(&config, &lr, p, nmax);
+            // 領域 U: 全ての i <= p で n_i > m_i(Umeo の範囲)、それ以外を E とする
+            let mut cnt = std::collections::BTreeMap::new();
+            let mut csv = String::from("layout,n,result\n");
+            let mut shown = 0;
+            for (lay, r) in &res {
+                let n: usize = lay.iter().sum();
+                let ok = matches!(r, Ok(t) if *t == 2 * n - 2);
+                let umeo = (0..p).all(|i| lay[2 * i] > lay[2 * i + 1]);
+                let region = if umeo { "U" } else { "E" };
+                let e = cnt.entry(region).or_insert((0usize, 0usize));
+                if ok { e.0 += 1 } else { e.1 += 1 }
+                let rs = match r {
+                    Ok(t) if *t == 2 * n - 2 => "ok".to_string(),
+                    Ok(t) => format!("late t={}", t),
+                    Err(e) => e.clone(),
+                };
+                csv.push_str(&format!("{},{},{}\n", lay.iter().map(|x| x.to_string()).collect::<Vec<_>>().join(" "), n, rs));
+                if !ok && umeo && shown < 10 {
+                    shown += 1;
+                    println!("FAIL {:?} region U: {} (want {})", lay, rs, 2 * n - 2);
+                }
+            }
+            for (k, (ok, ng)) in &cnt {
+                println!("region {}: ok={} fail={}", k, ok, ng);
+            }
+            if v.len() >= 3 {
+                std::fs::write(v[2].trim(), csv).unwrap_or_else(|e| usage_exit(&format!("--layer-a2p: write csv: {}", e)));
+            }
+            println!("layer-a2p: p={} n<={} layouts={} ({:.1}s)", p, nmax, res.len(), start.elapsed().as_secs_f64());
+            std::process::exit(0);
+        }
+        if let Some(spec) = la2_arg.as_ref() {
+            let nmax: usize = spec.trim().parse().unwrap_or_else(|_| usage_exit(&format!("--layer-a2: expect nmax: {}", spec)));
+            let start = Instant::now();
+            let res = layer::sweep_a2(&config, &lr, nmax);
+            // 領域: U = n_1 > m_1(Umeo A1 の範囲)、T = n_1 <= m_1 かつ n_2 >= m_1 − n_1(卒論の条件)、
+            // X = それ以外(n_1 <= m_1 かつ n_2 < m_1 − n_1)
+            let mut cnt = std::collections::BTreeMap::new();
+            // Δ = m_1 − n_1 ごとに、失敗した n_2 の最大値(これより大きい n_2 は全て成功か)
+            let mut worst: std::collections::BTreeMap<usize, (usize, usize)> = std::collections::BTreeMap::new();
+            let mut shown = 0;
+            for (n1, m1, n2, r) in &res {
+                let n = n1 + m1 + n2;
+                let ok = matches!(r, Ok(t) if *t == 2 * n - 2);
+                let region = if n1 > m1 { "U" } else if *n2 + n1 >= *m1 { "T" } else { "X" };
+                let e = cnt.entry(region).or_insert((0usize, 0usize));
+                if ok { e.0 += 1 } else { e.1 += 1 }
+                if n1 <= m1 {
+                    let d = m1 - n1;
+                    let w = worst.entry(d).or_insert((0, 0));
+                    if !ok { w.0 = w.0.max(*n2) } else { w.1 += 1 }
+                }
+                if !ok && region != "X" && shown < 15 {
+                    shown += 1;
+                    println!("FAIL [{} {} {}] region {}: {:?} (want {})", n1, m1, n2, region, r, 2 * n - 2);
+                }
+            }
+            // n_1 <= m_1 の配置を、予想した条件 ceil(n_2/2) >= ceil(d/2) + 2 で分けて照合する
+            let mut pred = [[0usize; 2]; 2]; // [予想 成功/失敗][実際 成功/失敗]
+            for (n1, m1, n2, r) in &res {
+                if n1 > m1 {
+                    continue;
+                }
+                let n = n1 + m1 + n2;
+                let ok = matches!(r, Ok(t) if *t == 2 * n - 2);
+                let d = m1 - n1;
+                let p_ok = (n2 + 1) / 2 >= (d + 1) / 2 + 2;
+                pred[if p_ok { 0 } else { 1 }][if ok { 0 } else { 1 }] += 1;
+            }
+            println!(
+                "n1<=m1 vs predicted ceil(n2/2)>=ceil(d/2)+2: predicted pass -> ok={} fail={}; predicted fail -> ok={} fail={}",
+                pred[0][0], pred[0][1], pred[1][0], pred[1][1]
+            );
+            for (k, (ok, ng)) in &cnt {
+                println!("region {}: ok={} fail={}", k, ok, ng);
+            }
+            println!("n1<=m1, by d=m1-n1: largest failing n2 (all larger n2 pass up to nmax)");
+            for (d, (w, _)) in &worst {
+                if *d <= 12 {
+                    println!("  d={:2}: largest failing n2 = {}", d, w);
+                }
+            }
+            println!("layer-a2: n<={} layouts={} ({:.1}s)", nmax, res.len(), start.elapsed().as_secs_f64());
+            std::process::exit(0);
         }
         if let Some(spec) = lsweep_arg.as_ref() {
             let v: Vec<usize> = spec.split(',').filter_map(|x| x.trim().parse().ok()).collect();

@@ -32,7 +32,7 @@ fn rule(config: &Config, l: St, c: St, r: St) -> St {
 
 // ── 層の規則ファイル ────────────────────────────────────────────────
 //
-//   signal R S          # レーン R に信号 S を宣言(R/L/M、各 32 個まで)
+//   signal R S          # レーン R に信号 S を宣言(R/L/M、各 64 個まで)
 //   init R+S T+         # 初期配置の将軍セル(セル 1)の層
 //   rule <条件>, <条件> -> <動作> <動作>
 //
@@ -68,7 +68,7 @@ enum Who {
 
 #[derive(Clone, Debug)]
 enum Cond {
-    Has(Who, Lane, u32, bool),      // (誰, レーン, ビット, 否定でないか)
+    Has(Who, Lane, u64, bool),      // (誰, レーン, ビット, 否定でないか)
     Slow(Who, Option<u8>, bool),    // 1/3 信号(位相)
     Lb(bool),
     Rb(bool),
@@ -82,9 +82,9 @@ enum Cond {
 
 #[derive(Clone, Debug)]
 enum Act {
-    Add(Lane, u32),
-    Del(Lane, u32),
-    Hold(Lane, u32),
+    Add(Lane, u64),
+    Del(Lane, u64),
+    Hold(Lane, u64),
     SlowAdd,
     SlowDel,
     General,
@@ -113,8 +113,8 @@ fn locality(conds: &[Cond], acts: &[Act]) -> Result<(), String> {
     }
     let reads_l = conds.iter().any(|c| matches!(who(c), Some(Who::Lft)));
     let reads_r = conds.iter().any(|c| matches!(who(c), Some(Who::Rgt)));
-    let held = |lane: Lane, b: u32| acts.iter().any(|a| matches!(a, Act::Hold(l, h) if *l == lane && h & b == b));
-    let added = |lane: Lane, b: u32| acts.iter().any(|a| matches!(a, Act::Add(l, h) if *l == lane && h & b == b));
+    let held = |lane: Lane, b: u64| acts.iter().any(|a| matches!(a, Act::Hold(l, h) if *l == lane && h & b == b));
+    let added = |lane: Lane, b: u64| acts.iter().any(|a| matches!(a, Act::Add(l, h) if *l == lane && h & b == b));
     for a in acts {
         let bad = match *a {
             Act::Add(Lane::R, b) => reads_l && !held(Lane::R, b),
@@ -135,13 +135,13 @@ fn locality(conds: &[Cond], acts: &[Act]) -> Result<(), String> {
 
 pub struct LayerRules {
     names: [Vec<String>; 3], // R, L, M の信号名(ビット順)
-    init_r: u32,
-    init_l: u32,
-    init_m: u32,
+    init_r: u64,
+    init_l: u64,
+    init_m: u64,
     init_t: bool,
     rules: Vec<LRule>,
-    frz: u32, // L レーンの frz / thw のビット(無ければ 0)
-    thw: u32,
+    frz: u64, // L レーンの frz / thw のビット(無ければ 0)
+    thw: u64,
 }
 
 fn lane_of(s: &str) -> Option<Lane> {
@@ -166,7 +166,7 @@ impl LayerRules {
         LayerRules { names: [vec![], vec![], vec![]], init_r: 0, init_l: 0, init_m: 0, init_t: false, rules: vec![], frz: 0, thw: 0 }
     }
 
-    fn bit(&self, lane: Lane, name: &str) -> Result<u32, String> {
+    fn bit(&self, lane: Lane, name: &str) -> Result<u64, String> {
         match self.names[lane_ix(lane)].iter().position(|n| n == name) {
             Some(i) => Ok(1 << i),
             None => Err(format!("undeclared signal {:?}:{}", lane, name)),
@@ -174,7 +174,7 @@ impl LayerRules {
     }
 
     // "R+S" "R-S" "R=S" の形を (レーン, ビット) に
-    fn lane_sig(&self, s: &str, op: char) -> Result<(Lane, u32), String> {
+    fn lane_sig(&self, s: &str, op: char) -> Result<(Lane, u64), String> {
         let (l, name) = s.split_once(op).ok_or_else(|| format!("bad term: {}", s))?;
         let lane = lane_of(l).ok_or_else(|| format!("bad lane: {}", s))?;
         Ok((lane, self.bit(lane, name)?))
@@ -194,7 +194,7 @@ impl LayerRules {
                     let lane = words.next().and_then(lane_of).ok_or_else(|| err("bad lane".into()))?;
                     let name = words.next().ok_or_else(|| err("missing name".into()))?;
                     let v = &mut lr.names[lane_ix(lane)];
-                    if v.len() >= 32 {
+                    if v.len() >= 64 {
                         return Err(err("too many signals".into()));
                     }
                     v.push(name.to_string());
@@ -296,7 +296,7 @@ impl LayerRules {
         Ok(lr)
     }
 
-    fn names_of(&self, lane: Lane, bits: u32) -> Vec<&str> {
+    fn names_of(&self, lane: Lane, bits: u64) -> Vec<&str> {
         let v = &self.names[lane_ix(lane)];
         (0..v.len()).filter(|i| bits & (1 << i) != 0).map(|i| v[i].as_str()).collect()
     }
@@ -308,10 +308,11 @@ pub struct LayerCells {
     pub base: Vec<St>,       // 基底の状態(0 と n+1 は壁)
     pub frozen: Vec<bool>,   // 凍結フラグ
     pub saved_left: Vec<St>, // 凍結した瞬間の左隣の値
+    pub saved_right: Vec<St>, // 凍結した瞬間の右隣の値(右へ進む凍結波、中点からの凍結)
     pub ctrl: Vec<Ctrl>,     // --inject の凍結/解凍信号(左へ 1/1)
-    r: Vec<u32>,
-    l: Vec<u32>,
-    m: Vec<u32>,
+    r: Vec<u64>,
+    l: Vec<u64>,
+    m: Vec<u64>,
     t: Vec<u8>, // 1/3 信号の位相のビット集合(bit k = 位相 k)
     mask: Vec<bool>,
 }
@@ -332,6 +333,7 @@ impl LayerCells {
             base,
             frozen: vec![false; n + 2],
             saved_left: vec![ext; n + 2],
+            saved_right: vec![ext; n + 2],
             ctrl: vec![Ctrl::None; n + 2],
             r: vec![0; n + 2],
             l: vec![0; n + 2],
@@ -361,7 +363,7 @@ impl LayerCells {
         c == 0 || c == self.n() + 1 || self.mask[c]
     }
 
-    fn lane(&self, lane: Lane, c: usize) -> u32 {
+    fn lane(&self, lane: Lane, c: usize) -> u64 {
         match lane {
             Lane::R => self.r[c],
             Lane::L => self.l[c],
@@ -410,16 +412,18 @@ impl LayerCells {
         let ext = config.external as St;
         let mut nb = self.base.clone();
         // 各セルの出力: (右へ動く R, とどまる R, 左へ動く L, とどまる L, M, T の追加/削除, 将軍)
-        let mut r_mv = vec![0u32; n + 2];
-        let mut r_hd = vec![0u32; n + 2];
-        let mut l_mv = vec![0u32; n + 2];
-        let mut l_hd = vec![0u32; n + 2];
-        let mut m_nx = vec![0u32; n + 2];
+        let mut r_mv = vec![0u64; n + 2];
+        let mut r_hd = vec![0u64; n + 2];
+        let mut l_mv = vec![0u64; n + 2];
+        let mut l_hd = vec![0u64; n + 2];
+        let mut m_nx = vec![0u64; n + 2];
         let mut t_add = vec![false; n + 2];
         let mut t_del = vec![false; n + 2];
         let mut gen = vec![false; n + 2];
         let mut cmd_frz = vec![false; n + 2];
         let mut cmd_thw = vec![false; n + 2];
+        // このステップ開始時の凍結フラグ(ループの中で自分のフラグを書き換えるので、隣はこれで見る)
+        let fr0 = self.frozen.clone();
 
         for c in 1..=n {
             if self.mask[c] {
@@ -429,7 +433,7 @@ impl LayerCells {
                 continue;
             }
             let (mut r, mut l, mut m) = (self.r[c], self.l[c], self.m[c]);
-            let (mut rh, mut lh) = (0u32, 0u32);
+            let (mut rh, mut lh) = (0u64, 0u64);
             for ru in &lr.rules {
                 if ru.conds.iter().all(|cd| self.cond(cd, c)) {
                     if let Some(tr) = trace.as_deref_mut() {
@@ -467,17 +471,31 @@ impl LayerCells {
             let me = self.base[c];
             let freeze = cmd_frz[c] || self.ctrl[c] == Ctrl::Freeze || self.l[c] & lr.frz != 0;
             let thaw = cmd_thw[c] || self.ctrl[c] == Ctrl::Thaw || self.l[c] & lr.thw != 0;
-            nb[c] = if freeze && !self.frozen[c] {
+            nb[c] = if freeze && thaw && !self.frozen[c] {
+                // 凍結と解凍が同じステップ(凍結時間 0): 何もしない(普通に進む)
+                rule(config, left, me, right)
+            } else if freeze && !self.frozen[c] {
                 self.frozen[c] = true;
-                self.saved_left[c] = left;
+                // 凍結波の後ろ側の隣(このステップでまだ凍結していない隣)は、自分より 1 ステップ
+                // 進んでから凍結するので、今の値を保存しておく。前側の隣(もう凍結している隣)は
+                // 自分より先に解凍するので保存しない(ext のまま = 解凍時に今の値を使う)。
+                // 右から左への凍結波では左隣だけ、中点から両方向の波では起点の両隣を保存する。
+                self.saved_left[c] = if fr0[c - 1] { ext } else { left };
+                self.saved_right[c] = if fr0[c + 1] { ext } else { right };
                 me
             } else if thaw && self.frozen[c] {
                 self.frozen[c] = false;
-                // FSSP_LAYER_NAIVE=1: 比較実験用(保存した左隣を使わず、今の左隣で再開)
-                let lft = if std::env::var("FSSP_LAYER_NAIVE").is_ok() { left } else { self.saved_left[c] };
+                // 保存した隣(凍結波の後ろ側)は自分より 1 ステップ進んだ値を持っているので、
+                // 凍結した瞬間に保存した値を使う。保存していない隣(前側、もう解凍した)は今の値。
+                // 正常セルの基底が ext になることはないので、ext を「保存なし」の印に使う。
+                // FSSP_LAYER_NAIVE=1: 比較実験用(保存した値を使わず、今の値で再開)
+                let naive = std::env::var("FSSP_LAYER_NAIVE").is_ok();
+                let lft = if !naive && self.saved_left[c] != ext { self.saved_left[c] } else { left };
+                let rgt = if !naive && self.saved_right[c] != ext { self.saved_right[c] } else { right };
                 // 保存した値は解凍で使い終わるので初期値(ext)に戻す(状態の一部なので、発火時にそろえる)
                 self.saved_left[c] = ext;
-                rule(config, lft, me, right)
+                self.saved_right[c] = ext;
+                rule(config, lft, me, rgt)
             } else if self.frozen[c] {
                 me
             } else if me == config.soldier as St
@@ -503,8 +521,8 @@ impl LayerCells {
         }
 
         // 移動
-        let mut r2 = vec![0u32; n + 2];
-        let mut l2 = vec![0u32; n + 2];
+        let mut r2 = vec![0u64; n + 2];
+        let mut l2 = vec![0u64; n + 2];
         let mut t2 = vec![0u8; n + 2];
         for c in 1..=n {
             r2[c] = r_hd[c] | r_mv[c - 1];
@@ -639,7 +657,7 @@ pub fn run(
             // 発火状態はセルの状態全体(基底、凍結、保存した左隣、層)で同一でなければならない
             let ext = config.external as St;
             for c in 1..=n {
-                if !mask[c] && (lc.frozen[c] || lc.saved_left[c] != ext || lc.r[c] | lc.l[c] | lc.m[c] != 0 || lc.t[c] != 0) {
+                if !mask[c] && (lc.frozen[c] || lc.saved_left[c] != ext || lc.saved_right[c] != ext || lc.r[c] | lc.l[c] | lc.m[c] != 0 || lc.t[c] != 0) {
                     return Err(format!("non-uniform firing state at t={} (cell {})", t, c));
                 }
             }
@@ -836,4 +854,82 @@ pub fn random(config: &Config, lr: &LayerRules, pmin: usize, pmax: usize, count:
         })
         .collect();
     (layouts.len(), fails)
+}
+
+// ── A_2(卒論の条件緩和アルゴリズム)の p=1 全配置(--layer-a2 nmax)──────────
+// n_1 >= 2、m_1 >= 1、n_2 >= 1、全長 n <= nmax の全配置を走らせ、
+// (n_1, m_1, n_2, 結果) を返す。目標の時刻は 2n−2(判定は呼び出し側)。
+// n_1 = 1 は I_1 が即発火する(セル機能 4)ので対象外。
+pub fn sweep_a2(config: &Config, lr: &LayerRules, nmax: usize) -> Vec<(usize, usize, usize, Result<usize, String>)> {
+    use rayon::prelude::*;
+    let mut lays = vec![];
+    for n1 in 2..nmax {
+        for m1 in 1..nmax {
+            for n2 in 1..nmax {
+                if n1 + m1 + n2 <= nmax {
+                    lays.push((n1, m1, n2));
+                }
+            }
+        }
+    }
+    lays.par_iter()
+        .map(|&(n1, m1, n2)| {
+            let n = n1 + m1 + n2;
+            let mut mask = vec![false; n + 2];
+            for c in n1 + 1..=n1 + m1 {
+                mask[c] = true;
+            }
+            (n1, m1, n2, run(config, lr, n, &mask, &[], 2 * n + 2, false, None))
+        })
+        .collect()
+}
+
+// ── A_2 の一般の p(--layer-a2p p,nmax[,csv])──────────────────────────
+// n_i >= 2(i <= p)、m_i >= 1、n_{p+1} >= 1、全長 n <= nmax の全配置を走らせ、
+// (配置, 結果) を返す。目標の時刻は 2n−2(判定は呼び出し側)。
+pub fn sweep_a2p(config: &Config, lr: &LayerRules, p: usize, nmax: usize) -> Vec<(Vec<usize>, Result<usize, String>)> {
+    use rayon::prelude::*;
+    let mut layouts: Vec<Vec<usize>> = vec![];
+    fn rec(p: usize, i: usize, used: usize, nmax: usize, cur: &mut Vec<usize>, out: &mut Vec<Vec<usize>>) {
+        if i == p {
+            for last in 1..=(nmax.saturating_sub(used)) {
+                cur.push(last);
+                out.push(cur.clone());
+                cur.pop();
+            }
+            return;
+        }
+        let rest_min = 3 * (p - i - 1) + 1;
+        for n in 2..=nmax {
+            for m in 1..=nmax {
+                if used + n + m + rest_min > nmax {
+                    break;
+                }
+                cur.push(n);
+                cur.push(m);
+                rec(p, i + 1, used + n + m, nmax, cur, out);
+                cur.pop();
+                cur.pop();
+            }
+        }
+    }
+    rec(p, 0, 0, nmax, &mut vec![], &mut layouts);
+    layouts
+        .into_par_iter()
+        .map(|lay| {
+            let n: usize = lay.iter().sum();
+            let mut mask = vec![false; n + 2];
+            let mut pos = 0;
+            for (k, &len) in lay.iter().enumerate() {
+                if k % 2 == 1 {
+                    for c in pos + 1..=pos + len {
+                        mask[c] = true;
+                    }
+                }
+                pos += len;
+            }
+            let r = run(config, lr, n, &mask, &[], 2 * n + 2, false, None);
+            (lay, r)
+        })
+        .collect()
 }

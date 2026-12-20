@@ -1,0 +1,124 @@
+# 層の規則(卒論の A_2、一般の p)。gen-layer-a2.py が作る。手で直さないこと。
+# 区間の識別なし(卒論の記述どおり、状態数は p によらない)。
+# 書式は rust/src/layer.rs の先頭のコメント。仕組みは gen-layer-a2.py の先頭のコメント。
+
+signal R S
+signal R Sx
+signal R NG
+signal R E
+signal R P
+signal R Px
+signal R U
+signal R Ua
+signal R Ub
+signal L R2
+signal L Q
+signal L Qx
+signal L PR
+signal L W
+signal M id
+signal M st
+signal M st2
+signal M v0
+signal M v1
+signal M v2
+signal M g
+signal M se
+signal M fzl
+signal M fzr
+signal M twl
+signal M twr
+
+init R+S T+
+
+# 凍結波と解凍波(故障セルで止まる)
+rule r.M:fzl -> freeze M+fzl
+rule l.M:fzr -> freeze M+fzr
+rule c.M:fzl -> M-fzl
+rule c.M:fzr -> M-fzr
+rule r.M:twl -> thaw M+twl
+rule l.M:twr -> thaw M+twr
+rule c.M:twl -> M-twl
+rule c.M:twr -> M-twr
+rule c.M:g -> M-g
+
+# ════ 区間 (識別なし) ════
+# 1/1 信号が自区間の右端で反射(中点を求める Q/Qx)、右端に印 id
+rule c.R:S, rf -> L+Q M+id
+rule c.R:Sx, rf -> L+Qx M+id
+rule c.R:Sx, rw -> L+Qx
+rule c.L:Q, lb -> L-Q
+rule c.L:Qx, lb -> L-Qx
+# 中点からの凍結(偶奇で規則を分ける)。D=0 の区間は st、D>0 の区間は st2
+rule l.T:2, r.L:Q -> freeze M+fzl M+fzr M+st
+rule l.T:0, r.L:Q -> freeze M+fzl M+fzr M+st
+rule l.T:2, r.R:S, r.rf -> freeze M+fzl M+fzr M+st
+rule l.T:0, r.R:S, r.rf -> freeze M+fzl M+fzr M+st
+rule l.T:0, l.R:S, rf -> freeze M+fzl M+fzr M+st
+rule l.T:2, r.L:Qx -> freeze M+fzl M+fzr M+st2
+rule l.T:0, r.L:Qx -> freeze M+fzl M+fzr M+st2
+rule l.T:2, r.R:Sx, r.rf -> freeze M+fzl M+fzr M+st2
+rule l.T:0, r.R:Sx, r.rf -> freeze M+fzl M+fzr M+st2
+rule l.T:0, l.R:Sx, rf -> freeze M+fzl M+fzr M+st2
+rule l.T:2, r.R:Sx, r.rw -> freeze M+fzl M+fzr M+st2
+rule l.T:0, r.R:Sx, r.rw -> freeze M+fzl M+fzr M+st2
+rule l.T:0, l.R:Sx, rw -> freeze M+fzl M+fzr M+st2
+# D=0 の区間の解凍: 自分の 1/1 信号が配列の右端で反射した PR
+rule c.M:st, r.L:PR -> thaw M+twl M+twr M-st
+# 1/1 信号が次の区間の左端に着いたら: S は左へ R2、右へ P。Sx は右へ Px だけ
+rule c.R:S, lf, !c.M:g, !rw -> R-S L+R2 R+P
+rule c.R:S, lf, !c.M:g, rw -> R-S L+R2 L+PR
+rule c.R:Sx, lf, !c.M:g, !rw -> R-Sx R+Px
+rule c.R:Sx, lf, !c.M:g, rw -> R-Sx
+rule c.R:P, rw -> R-P L+PR
+rule c.R:Px, rw -> R-Px
+# U は自区間の左端で Ua、次の区間の左端で Ub になり、そこで左へ R2 を出す
+rule c.R:U, lf -> R-U R+Ua
+#   U は将軍より 1 歩遅い(2x_k + D_k + 1)ので、R2 は Ua が左隣(故障セル)にいるステップに出す
+rule c.R:Ua, lf, !rw -> R-Ua R+Ub
+rule c.R:Ua, lf, rw -> R-Ua
+rule l.R:Ua, lf -> L+R2
+rule c.L:R2, lb -> L-R2
+# R2 と 1/3 信号の会合: 次の区間の将軍を 2x_{k+1} に起こす NG
+rule l.T:2, r.L:R2 -> R+NG R=NG
+rule c.T:0, c.L:R2 -> L-R2 T-
+rule l.T:1, c.L:R2 -> R+NG R=NG L-R2
+rule c.T:1, r.L:R2 -> T-
+rule c.T:1, r.L:R2, rf -> R+NG
+#   D > 0 では 1/3 信号と R2 の時刻がずれ、位相 2 の 1/3 信号と R2 が隣り合ってすれ違う形も起こる
+rule c.T:2, r.L:R2, !rf -> T- R+NG
+rule l.T:2, c.L:R2 -> L-R2
+rule l.R:NG, lf -> general R+S R=S T+ M+g
+rule c.R:NG, lf -> R-NG
+# 1/3 信号が右端に着いたら E(次の区間の将軍を早く起こす)と静止信号 se
+rule c.T:2, rf, c.M:id -> R+E M+se
+rule l.R:E, lf -> general R+Sx R=Sx T+ M+g
+rule c.R:E, lf -> R-E
+# R2 が静止信号で右へ反射して U(次の区間の解凍と、その次の起動に使う)
+rule c.M:se, r.L:R2 -> R+U
+rule c.M:se, c.L:R2 -> L-R2 M-se
+# 左行き 1/3 信号 V: Sx か Px が配列の右端の 1 つ手前に来たとき、その位置に位相 0
+rule c.R:Sx, r.rw -> M+v0
+rule c.R:Px, r.rw -> M+v0
+rule c.M:v0 -> M-v0 M+v1
+rule c.M:v1 -> M-v1 M+v2
+rule c.M:v2 -> M-v2
+rule r.M:v2 -> M+v0
+# U(Ua か Ub)と V の会合から W、W が起点 st2 に着いたら解凍
+rule c.R:Ua, c.M:v0 -> L+W
+rule c.R:Ua, r.M:v1 -> L+W L=W
+rule c.R:Ub, c.M:v0 -> L+W
+rule c.R:Ub, r.M:v1 -> L+W L=W
+rule c.M:st2, c.L:W -> thaw M+twl M+twr M-st2 L-W
+rule c.M:st2, c.R:Ua, c.M:v0 -> thaw M+twl M+twr M-st2
+# 凍結時間 0(最後の区間で D=0 のとき): 凍結と同じステップに解凍、印も取り消す
+rule l.T:2, r.L:Qx, c.L:W -> thaw M-fzl M-fzr M-st2
+rule l.T:2, r.L:Qx, c.R:Ua, c.M:v0 -> thaw M-fzl M-fzr M-st2
+rule l.T:0, r.L:Qx, c.L:W -> thaw M-fzl M-fzr M-st2
+rule l.T:0, r.L:Qx, c.R:Ua, c.M:v0 -> thaw M-fzl M-fzr M-st2
+rule l.T:2, r.R:Sx, r.rw, c.L:W -> thaw M-fzl M-fzr M-st2
+rule l.T:2, r.R:Sx, r.rw, c.R:Ua, c.M:v0 -> thaw M-fzl M-fzr M-st2
+rule l.T:0, r.R:Sx, r.rw, c.L:W -> thaw M-fzl M-fzr M-st2
+rule l.T:0, r.R:Sx, r.rw, c.R:Ua, c.M:v0 -> thaw M-fzl M-fzr M-st2
+rule l.T:0, l.R:Sx, rw, c.L:W -> thaw M-fzl M-fzr M-st2
+rule l.T:0, l.R:Sx, rw, c.R:Ua, c.M:v0 -> thaw M-fzl M-fzr M-st2
