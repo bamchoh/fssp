@@ -13,12 +13,18 @@ Two small additions make both paths meet at radius 1: if gm meets y1 while rho i
 cell, that cell reflects rho at once (no mark is made); if w is waiting at the right end when
 Ua arrives, the right end decides there without sending gm.
 
-Usage: python gen-layer-a2e.py [--hold C.K.X:H,...] [--phase P] [-o layer-a2e.lay.txt]
+If w is already waiting at the right end when Ua comes, the right end counts the steps w waited
+(q in the L lane) and decides when Ua is in its left neighbour, one step before it arrives.
+
+Usage: python gen-layer-a2e.py [--hold C.K.X:H,...] [--wait C.K.W:D,...] [--phase P] [-o layer-a2e.lay.txt]
   C: how rho took y (0-3: from the next cell, y phase C; 5-9: in the same cell, y phase C-5).
   K: phase of w. X: s (gm and w in one cell), c (they cross) or u (w waits at the right end
   when Ua arrives). H: steps to wait before rhoR leaves; -1: rhoR leaves (or the right end
   thaws) at once. The values used for layer-a2e.lay.txt were measured on p=2 layouts:
     --hold 1.0.s:1,1.2.s:0,3.2.s:1,3.0.s:2,9.0.s:-1,1.2.u:-1,3.1.u:-1,9.0.u:-1,9.1.u:-1,3.0.u:1,1.1.u:1
+  --wait C.K.W:D: w of kind C waited W steps and has phase K when Ua arrives; the thaw is due D
+  steps after Ua arrives (D = 0: in that very step). The values used, measured on p=2 layouts:
+    --wait 1.0.1:2,1.0.3:2,1.1.1:3,1.1.5:0,1.1.7:0,1.2.3:1,1.2.5:1,3.0.1:3,3.0.3:3,3.0.7:0,3.0.9:0,3.1.1:4,3.1.5:1,3.1.7:1,3.2.3:2,3.2.5:2,9.0.3:0,9.1.1:1
 """
 import argparse
 import re
@@ -28,6 +34,8 @@ ap.add_argument('--hold', default='')
 ap.add_argument('--default', type=int, default=0)
 ap.add_argument('--phase', type=int, default=2, help='phase of w when it starts after a catch from the right')
 ap.add_argument('-o', default='layer-a2e.lay.txt')
+ap.add_argument('--wait', default='', help='C.K.W:D,... steps D from Ua at the right end to the thaw, when w of kind C waited W steps and has phase K when Ua arrives')
+ap.add_argument('--no-count', action='store_true', help='do not count the wait of w at the right end (decide by its phase when Ua arrives)')
 ap.add_argument('--no-fold', action='store_true', help='do not fold the mark path at the left end of the interval')
 ap.add_argument('--no-colour', action='store_true', help='do not colour the round-trip pairs')
 ap.add_argument('--no-frozen-gate', action='store_true', help='recognise the own pair also at a right end that is not frozen (as in layer-a2c)')
@@ -42,7 +50,13 @@ for item in filter(None, a.hold.split(',')):
     k, v = item.split(':')
     H[k] = int(v)
 hold = lambda c, k, x: H.get(f'{c}.{k}.{x}', a.default)
-ZMAX = max([0] + [hold(c, k, x) for c in CATS for k in range(WP) for x in 'scu'])
+WAIT = {}
+for item in filter(None, a.wait.split(',')):
+    k, v = item.split(':')
+    WAIT[tuple(map(int, k.split('.')))] = int(v)
+if a.no_count:
+    WAIT = {}
+ZMAX = max([0] + [hold(c, k, x) for c in CATS for k in range(WP) for x in 'scu'] + [D - 1 for D in WAIT.values()])
 
 src = open(a.src, encoding='utf-8').read()
 head, tail = src.split('# ════ 最後の区間', 1)
@@ -52,6 +66,8 @@ if not a.no_frozen_gate:
     head = head.replace('rule c.L:aR, rf, !c.M:ha, r.L:bR', 'rule c.L:aR, rf, frozen, !c.M:ha, r.L:bR')
 decl = [f'signal M w{c}{k}' for c in CATS for k in range(WP)] + [f'signal M h{i}' for i in range(ZMAX + 1)]
 head = head.replace('signal M st2', '\n'.join(decl) + '\nsignal M st2', 1)
+if not a.no_count:
+    head = head.replace('signal L rho ', '\n'.join(f'signal L q{j}' + ('     # w が右端で待った歩数' if j == 0 else '') for j in range(9)) + '\nsignal L rho ', 1)
 
 def meet(c, k, x):
     h = hold(c, k, x)
@@ -97,6 +113,31 @@ for c in CATS:
         h = hold(c, k, 'u')
         nxt = f' M-w{c}{(k + 1) % WP}'
         g.append(f'rule c.R:Ua, rf, c.M:w{c}{k} -> L-gm M-w{c}{k}{nxt} ' + ('thaw M+thw' if h < 0 else f'M+h{h}'))
+if not a.no_count:
+    # count the steps w waits at the right end (q in the L lane, held there) and decide one step
+    # before Ua arrives, when Ua is in the left neighbour: the phase alone cannot tell waits that
+    # differ by 3 or more, and a thaw due in the very step Ua arrives must be decided before it
+    QN = 9  # q_j: w has waited j+2 steps at the time it is read; q8 also stands for longer waits
+    qs = [f'q{j}' for j in range(QN)]
+    noq = ', '.join(f'!c.L:{q}' for q in qs)
+    g.append('# w が右端で待った歩数を L レーンの q で数え、Ua が左隣に来たステップに解凍の時刻を決める')
+    g.append('# (位相だけでは 3 歩以上違う待ち方を区別できず、Ua が着くステップの解凍は 1 歩前に決める必要がある)')
+    for c in CATS:
+        for k in range(WP):
+            g.append(f'rule c.M:w{c}{k}, rf, !l.R:Ua, {noq} -> L+q0 L=q0')
+    for j in range(QN):
+        nj = min(j + 1, QN - 1)
+        g.append(f'rule c.L:q{j}, rf, !l.R:Ua -> L-q{j} L+q{nj} L=q{nj}')
+    for (c, k, W), D in sorted(WAIT.items()):
+        k2 = (k - 1) % WP  # the phase one step before Ua arrives
+        cond = f'l.R:Ua, rf, c.M:w{c}{k2}, ' + (f'c.L:q{W - 2}' if W >= 2 else noq)
+        act = f'M-w{c}{k2} M-w{c}{(k2 + 1) % WP}' + (f' L-q{W - 2}' if W >= 2 else '')
+        g.append(f'rule {cond} -> {act} ' + ('thaw M+thw' if D == 0 else f'M+h{D - 1}'))
+    for j in range(QN):
+        g.append(f'rule c.L:q{j}, rf, l.R:Ua -> L-q{j}')
+    g.append('rule c.R:Ua, rf, c.M:thw -> L-gm')
+    for i in range(ZMAX + 1):
+        g.append(f'rule c.R:Ua, rf, c.M:h{i} -> L-gm')
 for i in range(ZMAX, 0, -1):
     g.append(f'rule c.M:h{i} -> M-h{i} M+h{i - 1}')
 g.append('rule c.M:h0, rf -> M-h0 thaw M+thw')
