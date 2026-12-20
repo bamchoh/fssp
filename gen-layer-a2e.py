@@ -28,6 +28,7 @@ ap.add_argument('--hold', default='')
 ap.add_argument('--default', type=int, default=0)
 ap.add_argument('--phase', type=int, default=2, help='phase of w when it starts after a catch from the right')
 ap.add_argument('-o', default='layer-a2e.lay.txt')
+ap.add_argument('--no-fold', action='store_true', help='do not fold the mark path at the left end of the interval')
 ap.add_argument('--no-colour', action='store_true', help='do not colour the round-trip pairs')
 ap.add_argument('--no-frozen-gate', action='store_true', help='recognise the own pair also at a right end that is not frozen (as in layer-a2c)')
 ap.add_argument('--src', default='layer-a2c.lay.txt')
@@ -112,6 +113,40 @@ out += '''
 rule c.M:st2, c.M:v1, l.R:Ua -> thaw M+twl M+twr M-st2
 rule c.M:st2, c.M:v1, l.R:U -> thaw M+twl M+twr M-st2
 '''
+if not a.no_fold:
+    # fold the mark path at the left end of the interval: when the mark would lie beyond the left end
+    # (a = floor(e/2) > n-1), y, gm and rho reflect at a mirror between the left end cell and the
+    # faulty cell beyond it (each waits one step at the left end), so the mark lands at 2(n-1)+1-a
+    out += '''
+# ════ 印が区間の左端より先になるとき: 左端で折り返す(生成: gen-layer-a2e.py) ════
+# 左端のセルと左の故障セルの間に鏡を置いたのと同じになるよう、y、gm、rho は左端で 1 歩とどまって向きを変える。
+# 折り返した 1/5 信号 z は R レーンに載せ、4 歩とどめて 1 歩進む(位相は y と同じ)。
+rule c.M:y4, lb -> R+z0 R=z0
+rule c.R:z0 -> R-z0 R+z1 R=z1
+rule c.R:z1, !c.R:gmr -> R-z1 R+z2 R=z2
+rule c.R:z2 -> R-z2 R+z3 R=z3
+rule c.R:z3, !c.R:gmr -> R-z3 R+z4 R=z4
+rule c.R:z4 -> R-z4 R+z0
+rule c.L:gm, lb, !c.M:y1, !c.M:y3 -> R+gmr R=gmr
+rule c.R:gmr, c.R:z1 -> R-gmr R-z1 M+mkr1
+rule c.R:gmr, c.R:z3 -> R-gmr R-z3 M+mkr3
+rule c.L:rho, lb, !c.L:gm, !c.M:y0, !c.M:y1, !c.M:y2, !c.M:y3, !c.M:y4, !c.M:mk3, !c.M:mkr1 -> R+rhor R=rhor
+#   印が左端のセルにあるとき(折り返す前の位置で左端の 1 つ先): 左端で向きを変える
+rule c.L:rho, lb, c.M:mkr1 -> L-rho M-mkr1 R+rhoR R=rhoR
+rule c.R:rhor, c.M:mkr3, lb -> R-rhor M-mkr3 R+rhoR R=rhoR
+rule c.R:rhor, c.M:mkr3, !lb -> R-rhor L+rhoRr M-mkr3
+rule c.R:rhor, r.M:mkr1 -> R-rhor L+rhoRr L=rhoRr
+rule c.M:mkr1, l.R:rhor -> M-mkr1
+rule c.L:rhoRr, lb -> L-rhoRr R+rhoR R=rhoR
+#   右端に着いた折り返しの信号は、故障区間へ出ないように消す
+rule c.R:z0, rf -> R-z0
+rule c.R:z4, rf -> R-z0
+rule c.R:gmr, rf -> R-gmr
+rule c.R:rhor, rf -> R-rhor
+'''
+    out = out.replace('signal M st2', 'signal M mkr1   # 折り返した遅れの印\nsignal M mkr3\nsignal M st2', 1)
+    out = out.replace('signal L rho ', 'signal R z0     # 左端で折り返した 1/5 信号(位相 0〜4)\nsignal R z1\nsignal R z2\nsignal R z3\nsignal R z4\n'
+                      'signal R gmr    # 左端で折り返した gm\nsignal R rhor   # 左端で折り返した rho\nsignal L rhoRr  # 折り返した印で向きを変えた rho\nsignal L rho ', 1)
 if not a.no_colour:
     # colour the round-trip pairs (0/1) so that adjacent intervals differ: a pair takes the opposite
     # colour of the last `a` that passed its right end (always the left neighbour's, which passes before

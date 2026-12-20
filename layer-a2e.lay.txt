@@ -25,6 +25,14 @@ signal L bR1
 signal L Qx
 signal L W
 signal L gm     # 遅れを測る 1/1 信号(U が右端を通るときに出る)
+signal R z0     # 左端で折り返した 1/5 信号(位相 0〜4)
+signal R z1
+signal R z2
+signal R z3
+signal R z4
+signal R gmr    # 左端で折り返した gm
+signal R rhor   # 左端で折り返した rho
+signal L rhoRr  # 折り返した印で向きを変えた rho
 signal L rho    # 遅れを足す往復の行き
 signal M g
 signal M bb0
@@ -76,6 +84,8 @@ signal M w92
 signal M h0
 signal M h1
 signal M h2
+signal M mkr1   # 折り返した遅れの印
+signal M mkr3
 signal M st2
 signal M fzl
 signal M fzr
@@ -372,6 +382,32 @@ rule l.T:0, l.R:Sx, rw, c.R:Ua, c.M:v0 -> thaw M-fzl M-fzr M-st2
 # Ua と v の会合が起点より左になり、W が起点に戻れない場合(因果の限界ちょうど)。
 rule c.M:st2, c.M:v1, l.R:Ua -> thaw M+twl M+twr M-st2
 rule c.M:st2, c.M:v1, l.R:U -> thaw M+twl M+twr M-st2
+
+# ════ 印が区間の左端より先になるとき: 左端で折り返す(生成: gen-layer-a2e.py) ════
+# 左端のセルと左の故障セルの間に鏡を置いたのと同じになるよう、y、gm、rho は左端で 1 歩とどまって向きを変える。
+# 折り返した 1/5 信号 z は R レーンに載せ、4 歩とどめて 1 歩進む(位相は y と同じ)。
+rule c.M:y4, lb -> R+z0 R=z0
+rule c.R:z0 -> R-z0 R+z1 R=z1
+rule c.R:z1, !c.R:gmr -> R-z1 R+z2 R=z2
+rule c.R:z2 -> R-z2 R+z3 R=z3
+rule c.R:z3, !c.R:gmr -> R-z3 R+z4 R=z4
+rule c.R:z4 -> R-z4 R+z0
+rule c.L:gm, lb, !c.M:y1, !c.M:y3 -> R+gmr R=gmr
+rule c.R:gmr, c.R:z1 -> R-gmr R-z1 M+mkr1
+rule c.R:gmr, c.R:z3 -> R-gmr R-z3 M+mkr3
+rule c.L:rho, lb, !c.L:gm, !c.M:y0, !c.M:y1, !c.M:y2, !c.M:y3, !c.M:y4, !c.M:mk3, !c.M:mkr1 -> R+rhor R=rhor
+#   印が左端のセルにあるとき(折り返す前の位置で左端の 1 つ先): 左端で向きを変える
+rule c.L:rho, lb, c.M:mkr1 -> L-rho M-mkr1 R+rhoR R=rhoR
+rule c.R:rhor, c.M:mkr3, lb -> R-rhor M-mkr3 R+rhoR R=rhoR
+rule c.R:rhor, c.M:mkr3, !lb -> R-rhor L+rhoRr M-mkr3
+rule c.R:rhor, r.M:mkr1 -> R-rhor L+rhoRr L=rhoRr
+rule c.M:mkr1, l.R:rhor -> M-mkr1
+rule c.L:rhoRr, lb -> L-rhoRr R+rhoR R=rhoR
+#   右端に着いた折り返しの信号は、故障区間へ出ないように消す
+rule c.R:z0, rf -> R-z0
+rule c.R:z4, rf -> R-z0
+rule c.R:gmr, rf -> R-gmr
+rule c.R:rhor, rf -> R-rhor
 
 # 対の色: 右端(rf)を通る a の色を覚える
 rule c.R:a1, rf -> M+pc
