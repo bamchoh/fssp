@@ -11,22 +11,29 @@ signal R NG
 signal R E
 signal R U
 signal R Ua
-signal R a
-signal R b
+signal R a0
+signal R a1
+signal R b0
+signal R b1
 signal R rhoR   # 遅れを足す往復の帰り
 signal L R2
 signal L frz
-signal L aR
-signal L bR
+signal L aR0
+signal L aR1
+signal L bR0
+signal L bR1
 signal L Qx
 signal L W
 signal L gm     # 遅れを測る 1/1 信号(U が右端を通るときに出る)
 signal L rho    # 遅れを足す往復の行き
 signal M g
-signal M bb
+signal M bb0
+signal M bb1
 signal M hb
 signal M ha
-signal M kb
+signal M kb0
+signal M kb1
+signal M pc     # 右端を最後に通った a の色が 1
 signal M thw
 signal M id
 signal M se
@@ -82,11 +89,16 @@ init R+S T+
 
 # ════ A3 の部分 ════
 # 凍結の起動(右端から)。S でも Sx でも同じ
-rule l.R:S, rf, !l.lf -> freeze L+frz R+a R=a M+bb
-rule l.R:S, rf, l.M:g -> freeze L+frz R+a R=a M+bb
-rule l.R:Sx, rf, !l.lf -> freeze L+frz R+a R=a M+bb
-rule l.R:Sx, rf, l.M:g -> freeze L+frz R+a R=a M+bb
-rule c.M:bb -> M-bb R+b
+rule l.R:S, rf, !l.lf, c.M:pc -> freeze L+frz R+a0 R=a0 M+bb0
+rule l.R:S, rf, !l.lf, !c.M:pc -> freeze L+frz R+a1 R=a1 M+bb1
+rule l.R:S, rf, l.M:g, c.M:pc -> freeze L+frz R+a0 R=a0 M+bb0
+rule l.R:S, rf, l.M:g, !c.M:pc -> freeze L+frz R+a1 R=a1 M+bb1
+rule l.R:Sx, rf, !l.lf, c.M:pc -> freeze L+frz R+a0 R=a0 M+bb0
+rule l.R:Sx, rf, !l.lf, !c.M:pc -> freeze L+frz R+a1 R=a1 M+bb1
+rule l.R:Sx, rf, l.M:g, c.M:pc -> freeze L+frz R+a0 R=a0 M+bb0
+rule l.R:Sx, rf, l.M:g, !c.M:pc -> freeze L+frz R+a1 R=a1 M+bb1
+rule c.M:bb0 -> M-bb0 R+b0
+rule c.M:bb1 -> M-bb1 R+b1
 rule c.L:frz, lb -> L-frz
 rule c.L:R2, lb -> L-R2
 # 第 2 反射
@@ -104,21 +116,33 @@ rule c.T:2, r.L:R2, !rf -> T- R+NG
 rule l.T:2, c.L:R2 -> L-R2
 rule c.R:NG, lf -> R-NG general R+S R=S T+ M+g
 # 往復対
-rule c.R:b, lf, !c.M:hb -> R=b M+hb
-rule c.R:b, c.M:hb -> M-hb
-rule c.R:a, rw -> R-a L+aR
-rule c.R:b, rw, !lf -> R-b L+bR
-rule c.R:b, rw, c.M:hb -> R-b L+bR
-rule c.L:aR, rf, !c.M:ha -> L=aR M+ha
-rule c.L:aR, c.M:ha -> M-ha
+rule c.R:b0, lf, !c.M:hb -> R=b0 M+hb
+rule c.R:b1, lf, !c.M:hb -> R=b1 M+hb
+rule c.R:b0, c.M:hb -> M-hb
+rule c.R:b1, c.M:hb -> M-hb
+rule c.R:a0, rw -> R-a0 L+aR0
+rule c.R:a1, rw -> R-a1 L+aR1
+rule c.R:b0, rw, !lf -> R-b0 L+bR0
+rule c.R:b1, rw, !lf -> R-b1 L+bR1
+rule c.R:b0, rw, c.M:hb -> R-b0 L+bR0
+rule c.R:b1, rw, c.M:hb -> R-b1 L+bR1
+rule c.L:aR0, rf, !c.M:ha -> L=aR0 M+ha
+rule c.L:aR1, rf, !c.M:ha -> L=aR1 M+ha
+rule c.L:aR0, c.M:ha -> M-ha
+rule c.L:aR1, c.M:ha -> M-ha
 #   Umeo の時刻に生まれた区間: そのまま解凍
-rule c.L:aR, rf, frozen, !c.M:ha, r.L:bR, !c.M:ex -> thaw M+thw M+kb
+rule c.L:aR0, rf, frozen, !c.M:ha, r.L:bR0, !c.M:ex -> thaw M+thw M+kb0
+rule c.L:aR1, rf, frozen, !c.M:ha, r.L:bR1, !c.M:ex -> thaw M+thw M+kb1
 #   早く生まれた区間: 解凍せずに rho を左へ出す(右隣を読むので 1 歩とどめる)
-rule c.L:aR, rf, frozen, !c.M:ha, r.L:bR, c.M:ex, !c.M:mk1 -> M+kb L+rho L=rho M+ex2
+rule c.L:aR0, rf, frozen, !c.M:ha, r.L:bR0, c.M:ex, !c.M:mk1 -> M+kb0 L+rho L=rho M+ex2
+rule c.L:aR1, rf, frozen, !c.M:ha, r.L:bR1, c.M:ex, !c.M:mk1 -> M+kb1 L+rho L=rho M+ex2
 #   遅れが 0(印 mk1 が右端にある)なら、そのまま解凍
-rule c.L:aR, rf, frozen, !c.M:ha, r.L:bR, c.M:ex, c.M:mk1 -> thaw M+thw M+kb M-mk1
-rule c.L:aR, c.M:kb -> L-aR
-rule c.L:bR, c.M:kb -> L-bR M-kb
+rule c.L:aR0, rf, frozen, !c.M:ha, r.L:bR0, c.M:ex, c.M:mk1 -> thaw M+thw M+kb0 M-mk1
+rule c.L:aR1, rf, frozen, !c.M:ha, r.L:bR1, c.M:ex, c.M:mk1 -> thaw M+thw M+kb1 M-mk1
+rule c.L:aR0, c.M:kb0 -> L-aR0
+rule c.L:aR1, c.M:kb1 -> L-aR1
+rule c.L:bR0, c.M:kb0 -> L-bR0 M-kb0
+rule c.L:bR1, c.M:kb1 -> L-bR1 M-kb1
 rule r.M:thw -> thaw M+thw
 rule c.M:thw -> M-thw
 
@@ -348,3 +372,7 @@ rule l.T:0, l.R:Sx, rw, c.R:Ua, c.M:v0 -> thaw M-fzl M-fzr M-st2
 # Ua と v の会合が起点より左になり、W が起点に戻れない場合(因果の限界ちょうど)。
 rule c.M:st2, c.M:v1, l.R:Ua -> thaw M+twl M+twr M-st2
 rule c.M:st2, c.M:v1, l.R:U -> thaw M+twl M+twr M-st2
+
+# 対の色: 右端(rf)を通る a の色を覚える
+rule c.R:a1, rf -> M+pc
+rule c.R:a0, rf -> M-pc

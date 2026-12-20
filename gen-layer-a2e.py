@@ -21,12 +21,14 @@ Usage: python gen-layer-a2e.py [--hold C.K.X:H,...] [--phase P] [-o layer-a2e.la
     --hold 1.0.s:1,1.2.s:0,3.2.s:1,3.0.s:2,9.0.s:-1,1.2.u:-1,3.1.u:-1,9.0.u:-1,9.1.u:-1,3.0.u:1,1.1.u:1
 """
 import argparse
+import re
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--hold', default='')
 ap.add_argument('--default', type=int, default=0)
 ap.add_argument('--phase', type=int, default=2, help='phase of w when it starts after a catch from the right')
 ap.add_argument('-o', default='layer-a2e.lay.txt')
+ap.add_argument('--no-colour', action='store_true', help='do not colour the round-trip pairs')
 ap.add_argument('--no-frozen-gate', action='store_true', help='recognise the own pair also at a right end that is not frozen (as in layer-a2c)')
 ap.add_argument('--src', default='layer-a2c.lay.txt')
 a = ap.parse_args()
@@ -110,5 +112,32 @@ out += '''
 rule c.M:st2, c.M:v1, l.R:Ua -> thaw M+twl M+twr M-st2
 rule c.M:st2, c.M:v1, l.R:U -> thaw M+twl M+twr M-st2
 '''
+if not a.no_colour:
+    # colour the round-trip pairs (0/1) so that adjacent intervals differ: a pair takes the opposite
+    # colour of the last `a` that passed its right end (always the left neighbour's, which passes before
+    # the birth). A frozen right end then never takes the left neighbour's bR for its own pair's.
+    PAIR = re.compile(r'(?<=[:+=!-])(aR|bR|bb|kb|a|b)\b')
+    lines = []
+    for ln in out.split('\n'):
+        m = re.match(r'signal ([RLM]) (aR|bR|bb|kb|a|b)\b(.*)$', ln)
+        if m:
+            lines += [f'signal {m.group(1)} {m.group(2)}{c}{m.group(3) if c == 0 else ""}' for c in (0, 1)]
+            if m.group(2) == 'kb':
+                lines.append('signal M pc     # 右端を最後に通った a の色が 1')
+            continue
+        if ln.startswith('rule ') and PAIR.search(ln):
+            creates = ' R+a ' in ln + ' '
+            for c in (0, 1):
+                x = PAIR.sub(lambda mm: mm.group(1) + str(c), ln)
+                if creates:
+                    x = x.replace(' -> ', (', c.M:pc' if c == 0 else ', !c.M:pc') + ' -> ', 1)
+                lines.append(x)
+            continue
+        lines.append(ln)
+    out = '\n'.join(lines) + """
+# 対の色: 右端(rf)を通る a の色を覚える
+rule c.R:a1, rf -> M+pc
+rule c.R:a0, rf -> M-pc
+"""
 open(a.o, 'w', encoding='utf-8').write(out)
 print(f'{a.o}: holds={H} default={a.default} zmax={ZMAX}')
