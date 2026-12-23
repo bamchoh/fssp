@@ -1,12 +1,16 @@
 """Draw a schematic signal diagram (SVG), in the style of Umeo's time-space figures,
 from the simulator's --json output.
 
-Usage: python fig-signals.py run.json out.svg [--cx 16] [--ct 9] [--hide a,b] [--title TEXT]
+Usage: python fig-signals.py run.json out.svg [--cx 16] [--ct 9] [--hide a,b] [--title TEXT] [--colours] [--win x0,x1,t0,t1] [--cells]
 
 No cell grid is drawn. Time runs downward, cells run to the right.
-Each layer signal is followed from step to step and drawn as one continuous line,
-labelled with its name. Frozen cells are shaded, the freezing and thawing waves are
-drawn as the edges of the shading, faulty segments are hatched bands, and the firing
+Each layer signal is followed from step to step and drawn as one line, labelled with its
+name. The signals slower than 1/1 move by holding and stepping; they are drawn as the
+straight line between their ends, which stays within one cell of the actual movement
+(--cells draws the actual movement, over a faint grid). A line starts where the signal
+that caused it ended; an open circle marks such a reflection or meeting, and a dot marks
+a 1/1 signal held in place on its way. Frozen cells are shaded, the freezing and thawing
+waves are the edges of the shading, faulty segments are hatched bands, and the firing
 time is a thick black line across the intact cells.
 """
 import json, argparse, re
@@ -19,12 +23,14 @@ ap.add_argument('--hide', default='', help='comma-separated signal names not to 
 ap.add_argument('--title', default='')
 ap.add_argument('--colours', action='store_true', help='keep the colour digit of the round-trip pairs (a1, bR2, ...)')
 ap.add_argument('--win', default='', help='x0,x1,t0,t1: draw only cells x0..x1 (1-based) and steps t0..t1')
+ap.add_argument('--cells', action='store_true', help='draw the actual cell-by-cell movement over a faint grid (for enlargements)')
 a = ap.parse_args()
 hide = set(s for s in a.hide.split(',') if s)
 
 d = json.load(open(a.src, encoding='utf-8'))
 rows, mask, frozen, layer = d['rows'], d['mask'], d['frozen'], d['layer']
 kinds = [s['k'] for s in d['states']]
+all_mask, all_frozen = mask, frozen      # the frozen shading is found on the whole run, then clipped to --win
 XO = TO = 0
 if a.win:
     x0, x1, t0, t1 = map(int, a.win.split(','))
@@ -103,15 +109,56 @@ for (name, kind), byt in pts.items():
                 line.append(nxt); used.add(nxt); t, x = nxt
             tracks.append((name, kind, line))
 
-def simplify(line):
+def corners(line):
+    """the points where a path changes direction, with its two ends"""
     out = [line[0]]
     for i in range(1, len(line) - 1):
-        (t0, x0), (t1, x1), (t2, x2) = out[-1], line[i], line[i + 1]
-        if (x1 - x0) * (t2 - t1) != (x2 - x1) * (t1 - t0):
+        (t0, x0), (t1, x1), (t2, x2) = line[i - 1], line[i], line[i + 1]
+        if x1 - x0 != x2 - x1:
             out.append(line[i])
-    if len(line) > 1:
-        out.append(line[-1])
-    return out
+    return out + line[-1:] if len(line) > 1 else out
+
+def chord(line):
+    """Straight segments for a signal slower than 1/1. A periodic signal stays within one cell of the
+    straight line between its ends, so only a real change of speed or a longer hold adds a corner."""
+    (t0, x0), (t1, x1) = line[0], line[-1]
+    if len(line) < 3:
+        return list(line)
+    dev = [abs(x - (x0 + (x1 - x0) * (t - t0) / (t1 - t0))) for t, x in line]
+    k = max(range(len(line)), key=dev.__getitem__)
+    if dev[k] < 1:
+        return [line[0], line[-1]]
+    return chord(line[:k + 1])[:-1] + chord(line[k:])
+
+SLOW = ('T', 'Y', 'V', 'W', 'Z')
+def path(kind, line):
+    return chord(line) if kind in SLOW and not a.cells else corners(line)
+
+tracks = [k for k in tracks if k[0] not in hide and SHOW.get(k[0], k[0]) not in hide]
+
+# A signal that is born where another one ended (a reflection or a meeting) starts one step later, up to
+# one cell away. Start its line at that end, so that the lines join.
+def cut(p):
+    """is this point on a side of --win where the run goes on? A line that starts or ends there is only cut off"""
+    t, x = p
+    return (x == 0 and XO > 0 or x == n - 1 and XO + n < len(all_mask)
+            or t == 0 and TO > 0 or t == T - 1 and TO + T < len(all_frozen))
+
+ends = {}          # end point -> kinds of the signals that end there
+for _, kind, line in tracks:
+    if len(line) > 1 and not cut(line[-1]):
+        ends.setdefault(line[-1], []).append(kind)
+turns = set()      # the reflections and meetings; a signal that only changes its name is not one
+if not a.cells:
+    for i, (name, kind, line) in enumerate(tracks):
+        t, x = line[0]
+        back = {'R': -1, 'L': 1}.get(kind, 0)
+        for p in ((t, x), (t - 1, x + back), (t - 1, x)):
+            if p in ends and len(line) > 1 and not cut(line[0]):
+                tracks[i] = (name, kind, line if p == line[0] else [p] + line)
+                if len(ends[p]) > 1 or ends[p] != [kind]:
+                    turns.add(p)
+                break
 
 CX, CT = a.cx, a.ct
 LM, TM = 46, 40 + (18 if a.title else 0)
@@ -140,35 +187,57 @@ while x < n:
     else:
         x += 1
 
-# frozen periods: shading, plus the freezing and thawing waves as its upper and lower edges
-fz_top, fz_bot = [], []
-for x in range(n):
-    if mask[x]:
-        continue
+# frozen periods: one polygon per interval, whose upper and lower edges are the freezing and thawing waves
+fz_top = []
+waves = []
+o.append(f'<clipPath id="plot"><rect x="{X(0):.1f}" y="{Y(0):.1f}" width="{n * CX:.1f}" height="{T * CT:.1f}"/></clipPath>')
+o.append('<g clip-path="url(#plot)">')
+runs = {}          # cell -> [(first frozen step, first step after)]
+for x in range(len(all_mask)):
     t = 0
-    while t < T:
-        if frozen[t][x]:
+    while t < len(all_frozen) and not all_mask[x]:
+        if all_frozen[t][x]:
             t1 = t
-            while t1 < T and frozen[t1][x]:
+            while t1 < len(all_frozen) and all_frozen[t1][x]:
                 t1 += 1
-            o.append(f'<rect x="{X(x):.1f}" y="{Y(t):.1f}" width="{CX:.1f}" height="{(t1 - t) * CT:.1f}" fill="#f8e7a6"/>')
-            fz_top.append((x, t)); fz_bot.append((x, t1))
-            t = t1
+            runs.setdefault(x, []).append((t, t1)); t = t1
         else:
             t += 1
-
-def wave(points, col, dash=''):
-    # join the per-cell edges of neighbouring cells into lines
-    pset = sorted(points)
-    for i, (x0, t0) in enumerate(pset):
-        for x1, t1 in pset[i + 1:]:
-            if x1 == x0 + 1 and abs(t1 - t0) <= 1:
-                o.append(f'<line x1="{X(x0 + .5):.1f}" y1="{Y(t0):.1f}" x2="{X(x1 + .5):.1f}" y2="{Y(t1):.1f}" '
-                         f'stroke="{col}" stroke-width="1.6"{dash}/>')
-            if x1 > x0 + 1:
+def edge(pts):
+    """corner points of an edge through the cell centres, carried on to the outer sides of the end cells"""
+    slope = lambda p, q: (q[1] - p[1]) if abs(q[0] - p[0]) == 1 else 0
+    c = [(x + .5, t + .5) for x, t in pts]
+    sl = slope(pts[0], pts[1]) if len(pts) > 1 else 0
+    sr = slope(pts[-2], pts[-1]) if len(pts) > 1 else 0
+    c = [(c[0][0] - .5, c[0][1] - sl / 2)] + c + [(c[-1][0] + .5, c[-1][1] + sr / 2)]
+    return [p for i, p in enumerate(c) if i in (0, len(c) - 1)
+            or abs((p[0] - c[i-1][0]) * (c[i+1][1] - p[1]) - (c[i+1][0] - p[0]) * (p[1] - c[i-1][1])) > 1e-9]
+left = {x: list(r) for x, r in runs.items()}
+for x0 in range(len(all_mask)):
+    while left.get(x0):
+        cur = left[x0].pop(0); group = [(x0, *cur)]
+        x = x0 + 1
+        while True:
+            nx = next((r for r in left.get(x, ()) if abs(r[0] - cur[0]) <= 1 and abs(r[1] - cur[1]) <= 1), None)
+            if not nx:
                 break
-wave(fz_top, '#c99a00')
-wave(fz_bot, '#c99a00', ' stroke-dasharray="4 2"')
+            left[x].remove(nx); group.append((x, *nx)); cur = nx; x += 1
+        top, bot = edge([(x, t) for x, t, _ in group]), edge([(x, t) for x, _, t in group])
+        fz_top.append(group)
+        fmt = lambda ps: ' '.join(f'{X(x - XO):.1f},{TM + (min(t, len(all_frozen) - .5) - TO) * CT:.1f}' for x, t in ps)
+        o.append(f'<polygon points="{fmt(top + bot[::-1])}" fill="#fbf0c4"/>')
+        waves.append((fmt(top), ''))
+        if min(t for _, _, t in group) < len(all_frozen):      # not for cells still frozen when the run ends
+            waves.append((fmt(bot), ' stroke-dasharray="4 2"'))
+for ps, dash in waves:
+    o.append(f'<polyline points="{ps}" fill="none" stroke="#c99a00" stroke-width="1.4"{dash}/>')
+o.append('</g>')
+
+if a.cells:
+    for x in range(n + 1):
+        o.append(f'<line x1="{X(x):.1f}" y1="{Y(0):.1f}" x2="{X(x):.1f}" y2="{Y(T):.1f}" stroke="#dddddd" stroke-width="0.6"/>')
+    for t in range(T + 1):
+        o.append(f'<line x1="{X(0):.1f}" y1="{Y(t):.1f}" x2="{X(n):.1f}" y2="{Y(t):.1f}" stroke="#dddddd" stroke-width="0.6"/>')
 
 # array outline and the firing line
 o.append(f'<line x1="{X(0):.1f}" y1="{Y(0):.1f}" x2="{X(n):.1f}" y2="{Y(0):.1f}" stroke="#191919" stroke-width="1"/>')
@@ -181,6 +250,8 @@ for x in fired:
 # signals
 COL = {'R': BLUE, 'L': ORANGE, 'T': AQUA, 'Y': PURPLE, 'V': AQUA, 'W': PINK, 'Z': PURPLE}
 labels = []
+drawn = []         # every signal segment, for keeping the labels clear of them
+holds = set()
 used_kinds = set()
 for name, kind, line in tracks:
     shown = SHOW.get(name, name)
@@ -188,20 +259,33 @@ for name, kind, line in tracks:
         continue
     if len(line) < 2:
         continue
-    pl = simplify(line)
+    pl = path(kind, line)
+    if kind in ('R', 'L'):
+        holds.update(((t0 + t1) / 2, x0) for (t0, x0), (t1, x1) in zip(pl[1:-1], pl[2:-1]) if x0 == x1)
     ptxt = ' '.join(f'{X(x + .5):.1f},{Y(t + .5):.1f}' for t, x in pl)
-    dash = ' stroke-dasharray="5 3"' if kind in ('T', 'Y', 'V', 'W', 'Z') else ''
     used_kinds.add(kind)
+    drawn += [(X(p[1] + .5), Y(p[0] + .5), X(q[1] + .5), Y(q[0] + .5)) for p, q in zip(pl, pl[1:])]
     o.append(f'<polyline points="{ptxt}" fill="none" stroke="{COL[kind]}" stroke-width="1.8" '
-             f'stroke-linejoin="round" stroke-linecap="round"{dash}/>')
+             f'stroke-linejoin="round" stroke-linecap="round"/>')
     if len(line) >= (2 if a.win else 3):
         # candidate label points along the line; the first one clear of the labels placed so far is used
-        cands = [line[min(len(line) - 1, max(1, int(len(line) * f)))] for f in (1 / 3, 1 / 2, 2 / 3, 1 / 5, 4 / 5, 1 / 10, 9 / 10)]
-        labels.append(([(X(x + .5), Y(t + .5)) for t, x in cands], shown, COL[kind], kind))
+        cands = [line[min(len(line) - 1, max(1, int(len(line) * f)))] for f in (1 / 3, 1 / 2, 2 / 3, .42, .58, 1 / 4, 3 / 4, 1 / 6, 5 / 6, 1 / 10, 9 / 10)]
+        def on(t):                      # the point of the drawn line at step t
+            for (t0, x0), (t1, x1) in zip(pl, pl[1:]):
+                if t0 <= t <= t1:
+                    return X(x0 + (x1 - x0) * (t - t0) / (t1 - t0) + .5), Y(t + .5)
+        labels.append(([on(t) for t, _ in cands], shown, COL[kind], kind))
+
+# a 1/1 signal held in place on its way: a small dot. A meeting or reflection: a small open circle.
+for t, x in sorted(holds):
+    o.append(f'<circle cx="{X(x + .5):.1f}" cy="{Y(t + .5):.1f}" r="2.2" fill="#191919"/>')
+for t, x in sorted(turns):
+    o.append(f'<circle cx="{X(x + .5):.1f}" cy="{Y(t + .5):.1f}" r="2.6" fill="#ffffff" stroke="#191919" stroke-width="1"/>')
 
 # delay marks (mk1, mk3, and the folded mkr1, mkr3): a diamond where each first appears
 seen = set()
 has_mark = False
+placed_marks = []
 for t in range(T):
     for x in range(n):
         for tok in layer[t][x].split(','):
@@ -209,22 +293,42 @@ for t in range(T):
                 seen.add(x)
                 cx, cy = X(x + .5), Y(t + .5)
                 o.append(f'<path d="M{cx:.1f},{cy - 6:.1f} L{cx + 6:.1f},{cy:.1f} L{cx:.1f},{cy + 6:.1f} L{cx - 6:.1f},{cy:.1f} Z" fill="#191919"/>')
-                labels.append(([(cx - 3, cy)], '印', '#191919', 'L'))
+                placed_marks.append((cx - 6, cy - 6, 12, 12)); labels.insert(0, ([(cx - 3, cy)], '印', '#191919', 'L'))
                 has_mark = True
 
-# labels last, with a white halo so they stay readable over lines
-placed = []
+# labels last, with a white halo. Each goes to the place, on either side of its line, that is clear of the
+# other labels and the marks and crosses the fewest lines.
+placed = [(X(x + .5) - 4, Y(t + .5) - 4, 8, 8) for t, x in holds | turns] + placed_marks
+def crosses(b, seg):
+    x0, y0, x1, y1 = seg
+    lo, hi = 0.0, 1.0
+    for p, d_, m, M in ((x0, x1 - x0, b[0], b[0] + b[2]), (y0, y1 - y0, b[1], b[1] + b[3])):
+        if abs(d_) < 1e-9:
+            if not m < p < M:
+                return False
+        else:
+            u, v = sorted(((m - p) / d_, (M - p) / d_))
+            lo, hi = max(lo, u), min(hi, v)
+    return lo < hi
 for cands, s, col, kind in labels:
-    dx = 5 if kind in ('R', 'T', 'W', 'Z') else -5
-    anchor = 'start' if dx > 0 else 'end'
-    wd = 6.5 * len(s) + 6
-    def box(lx, ly):
-        return (lx + dx if dx > 0 else lx + dx - wd, ly - 7, wd, 14)
-    def clash(b):
-        return any(b[0] < q[0] + q[2] and q[0] < b[0] + b[2] and b[1] < q[1] + q[3] and q[1] < b[1] + b[3] for q in placed)
-    lx, ly = next(((cx_, cy_) for cx_, cy_ in cands if not clash(box(cx_, cy_))), cands[0])
-    placed.append(box(lx, ly))
-    o.append(f'<text x="{lx + dx:.1f}" y="{ly + 4:.1f}" text-anchor="{anchor}" fill="{col}" font-style="italic" '
+    wd = 6.5 * len(s) + 2
+    # the clear sides of a line falling to the right are upper right and lower left; of one falling to the left, the others
+    sides = ((3, -4), (-3, 13)) if kind in ('R', 'T', 'W', 'Z') else ((-3, -4), (3, 13))
+    if s == '印':
+        wd, sides = 13, ((-6, 4), (9, 4))
+    else:
+        sides += ((9, 4), (-9, 4))
+    best = None
+    for i, (cx_, cy_) in enumerate(cands):
+        for dx, dy in sides:
+            b = (cx_ + dx - (wd if dx < 0 else 0), cy_ + dy - 9, wd, 11)
+            bad = 100 * any(b[0] < q[0] + q[2] and q[0] < b[0] + b[2] and b[1] < q[1] + q[3] and q[1] < b[1] + b[3] for q in placed)
+            bad += 100 * (b[0] < X(0) or b[0] + wd > X(n) + 20) + 3 * sum(crosses(b, g) for g in drawn) + .1 * i
+            if best is None or bad < best[0]:
+                best = (bad, b, cx_ + dx, cy_ + dy, 'start' if dx > 0 else 'end')
+    _, b, lx, ly, anchor = best
+    placed.append(b)
+    o.append(f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="{anchor}" fill="{col}" font-style="italic" '
              f'stroke="#ffffff" stroke-width="3" paint-order="stroke">{s}</text>')
 
 # axes
@@ -238,11 +342,15 @@ for x in range(0, n, 5 if not a.win else 1):
 # legend
 ly = TM + T * CT + 24
 items = [('line', BLUE, '', '右行き 1/1')] * ('R' in used_kinds) + [('line', ORANGE, '', '左行き 1/1')] * ('L' in used_kinds)
-items += [('line', AQUA, ' stroke-dasharray="5 3"', '1/3')] * bool(used_kinds & {'T', 'V'})
-items += [('line', PURPLE, ' stroke-dasharray="5 3"', '1/5')] * bool(used_kinds & {'Y', 'Z'})
-items += [('line', PINK, ' stroke-dasharray="5 3"', '右行き 1/3 (w)')] * ('W' in used_kinds)
+items += [('line', AQUA, '', '1/3')] * bool(used_kinds & {'T', 'V'})
+items += [('line', PURPLE, '', '1/5')] * bool(used_kinds & {'Y', 'Z'})
+items += [('line', PINK, '', '右行き 1/3 (w)')] * ('W' in used_kinds)
 if fz_top:
-    items += [('box', '#f8e7a6', '', '凍結'), ('line', '#c99a00', '', '凍結の波'), ('line', '#c99a00', ' stroke-dasharray="4 2"', '解凍の波')]
+    items += [('box', '#fbf0c4', '', '凍結'), ('line', '#c99a00', '', '凍結の波'), ('line', '#c99a00', ' stroke-dasharray="4 2"', '解凍の波')]
+if holds:
+    items.append(('dot', '#191919', '', '停留'))
+if turns:
+    items.append(('dot', '#ffffff', '', '反射・出会い'))
 if any(mask):
     items.append(('box', 'url(#hatch)', '', '故障'))
 if fired:
@@ -253,6 +361,8 @@ for kind, col, dash, label in items:
         lx, ly = LM, ly + 20
     if kind == 'line':
         o.append(f'<line x1="{lx}" y1="{ly - 4}" x2="{lx + 18}" y2="{ly - 4}" stroke="{col}" stroke-width="2"{dash}/>')
+    elif kind == 'dot':
+        o.append(f'<circle cx="{lx + 9}" cy="{ly - 4}" r="2.6" fill="{col}" stroke="#191919"/>')
     elif kind == 'fire':
         o.append(f'<line x1="{lx}" y1="{ly - 4}" x2="{lx + 18}" y2="{ly - 4}" stroke="{col}" stroke-width="4"/>')
     else:

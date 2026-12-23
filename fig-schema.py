@@ -113,24 +113,19 @@ def mirror():
     b.append(line(XL, Y0, XL, Y0 + T * S, INK, 1.6, '6 3'))
     b.append(text(XL - 4, Y0 - 24, '鏡', INK, 'end', 12))
 
-    def stair(p0, t0, nsteps, col, real):
-        """the 1/5 signal: 5 steps per cell, leftwards (increasing p); folded at the mirror when real"""
-        pts = []
-        for k in range(nsteps + 1):
-            p = p0 + k // 5
-            t = t0 + k
-            q = p if (not real or p <= NC - 1) else 2 * (NC - 1) + 1 - p
-            pts.append((X(q), Y(t)))
-        return pts
     L = NC - 1
     e_t0, tg = 2, 29                      # y leaves at 2; gm leaves at 29 and meets y at p = 6, beyond the left end
     # ghost (unfolded) lines, dotted
-    yp = stair(0, e_t0, 34, PURPLE, False)
-    b.append('<polyline points="' + ' '.join(f'{x:.1f},{y:.1f}' for x, y in yp) + f'" fill="none" stroke="{PURPLE}" stroke-width="1.2" stroke-dasharray="2 3" opacity="0.6"/>')
+    # the 1/5 signal moves one cell in 5 steps; it is drawn as the straight line through its movement
+    # (from the end of its stay in the first cell, so that it passes through the meeting with gm)
+    ys, tm = e_t0 + 3, tg + 6
+    b.append(line(X(0), Y(ys), X(6), Y(tm), PURPLE, 1.2, '2 3'))
     b.append(line(X(0), Y(tg), X(6), Y(tg + 6), ORANGE, 1.2, '2 3'))
     # folded (real) lines
-    zp = stair(0, e_t0, 34, PURPLE, True)
-    b.append('<polyline points="' + ' '.join(f'{x:.1f},{y:.1f}' for x, y in zp) + f'" fill="none" stroke="{PURPLE}" stroke-width="1.8" stroke-dasharray="5 3"/>')
+    q = 2 * L + 1 - 6                     # the mark, one step later than without the mirror
+    tl = tm + 1 - 5 * (L - q)             # z leaves the left end
+    b.append(line(X(0), Y(ys), X(L), Y(ys + 5 * L), PURPLE)); b.append(line(X(L), Y(ys + 5 * L), X(L), Y(tl), PURPLE))
+    b.append(line(X(L), Y(tl), X(q), Y(tm + 1), PURPLE))
     b.append(line(X(0), Y(tg), X(L), Y(tg + L), ORANGE)); b.append(line(X(L), Y(tg + L), X(L), Y(tg + L + 1), ORANGE))
     b.append(line(X(L), Y(tg + L + 1), X(2 * L + 1 - 6), Y(tg + 6 + 1), BLUE))
     mx, my = X(2 * L + 1 - 6), Y(tg + 6 + 1)
@@ -139,7 +134,7 @@ def mirror():
         b.append(f'<path d="M{cx:.1f},{cy - 6:.1f} L{cx + 6:.1f},{cy:.1f} L{cx:.1f},{cy + 6:.1f} L{cx - 6:.1f},{cy:.1f} Z" fill="{fill}" stroke="{INK}" stroke-width="1"/>')
     b.append(text(mx + 10, my + 4, '印', INK, 'start'))
     b.append(text(X0 + 6, gy + 24, '鏡がなければ印ができる位置', GREY, 'start', 11))
-    b.append(text(X(1) + 16, Y(9), 'y', PURPLE, italic=True)); b.append(text(X(2) + 16, Y(27), 'z', PURPLE, italic=True))
+    b.append(text(X(1) + 20, Y(13.5), 'y', PURPLE, italic=True)); b.append(text(X(2) + 16, Y(27), 'z', PURPLE, italic=True))
     b.append(text(X(1) + 2, Y(tg + 1) - 6, 'gm', ORANGE, italic=True)); b.append(text(X(2) - 4, Y(tg + 5.6) + 14, 'gmr', BLUE, italic=True))
     for p in range(NC):
         b.append(text(X(p), Y0 - 8, str(p), GREY, size=11))
