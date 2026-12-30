@@ -1,0 +1,3 @@
+{"germ": 4, "L": 15, "result": "UNSAT", "sec": 166.66, "solver": "cadical195"}
+{"germ": 7, "L": 15, "result": "UNSAT", "sec": 350.73, "solver": "cadical195"}
+{"germ": 0, "L": 15, "result": "UNSAT", "sec": 793.39, "solver": "cadical195"}

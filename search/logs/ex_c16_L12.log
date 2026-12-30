@@ -1,0 +1,154 @@
+  germ 0: UNSAT 0.2s（構築 0.1s、変数 1274、節 39165）
+  germ 2: UNSAT 0.4s（構築 0.1s、変数 1254、節 40502）
+  germ 1: UNSAT 0.6s（構築 0.1s、変数 1138、節 35415）
+  germ 3: UNSAT 0.8s（構築 0.1s、変数 1254、節 40530）
+  germ 4: UNSAT 1.8s（構築 0.1s、変数 1254、節 40046）
+  germ 7: UNSAT 2.4s（構築 0.1s、変数 1346、節 43400）
+  germ 8: UNSAT 2.5s（構築 0.1s、変数 1346、節 43400）
+  germ 11: UNSAT 0.3s（構築 0.1s、変数 1150、節 35580）
+  germ 5: SAT 9.6s（構築 0.1s、変数 1338、節 41783）
+  germ 6: SAT 12.9s（構築 0.1s、変数 1298、節 39484）
+  germ 15: UNSAT 0.1s（構築 0.1s、変数 1155、節 35535）
+  germ 16: UNSAT 0.1s（構築 0.1s、変数 1150、節 35096）
+  germ 9: UNSAT 14.3s（構築 0.1s、変数 1094、節 33407）
+  germ 14: SAT 15.6s（構築 0.1s、変数 1150、節 35144）
+  germ 18: SAT 15.3s（構築 0.1s、変数 1150、節 35160）
+  germ 20: UNSAT 0.4s（構築 0.1s、変数 1090、節 33327）
+  germ 19: SAT 18.0s（構築 0.1s、変数 1206、節 37206）
+  germ 12: UNSAT 52.0s（構築 0.1s、変数 1150、節 35204）
+  germ 21: UNSAT 33.2s（構築 0.1s、変数 1082、節 33613）
+  germ 22: UNSAT 44.2s（構築 0.1s、変数 1082、節 33625）
+  germ 24: UNSAT 43.8s（構築 0.0s、変数 1150、節 35604）
+  germ 26: UNSAT 9.5s（構築 0.1s、変数 1155、節 35635）
+  germ 27: SAT 10.3s（構築 0.1s、変数 1150、節 35684）
+  germ 28: SAT 11.4s（構築 0.1s、変数 1150、節 35696）
+  germ 13: SAT 148.4s（構築 0.1s、変数 1155、節 35539）
+  germ 25: UNSAT 68.1s（構築 0.1s、変数 1155、節 35623）
+  germ 31: SAT 14.6s（構築 0.1s、変数 1150、節 35264）
+  germ 32: SAT 104.1s（構築 0.1s、変数 1150、節 35276）
+  germ 33: SAT 11.6s（構築 0.1s、変数 1150、節 35264）
+  germ 23: UNSAT 315.4s（構築 0.1s、変数 1150、節 35628）
+  germ 34: SAT 159.5s（構築 0.1s、変数 1210、節 38130）
+  germ 36: UNSAT 52.6s（構築 0.1s、変数 1298、節 40252）
+  germ 37: SAT 1.9s（構築 0.1s、変数 1370、節 41706）
+  germ 38: SAT 2.2s（構築 0.1s、変数 1362、節 41684）
+  germ 29: UNSAT 398.6s（構築 0.1s、変数 1150、節 35708）
+  germ 40: SAT 11.4s（構築 0.1s、変数 1155、節 35176）
+  germ 41: SAT 9.0s（構築 0.1s、変数 1306、節 40382）
+  germ 42: SAT 17.0s（構築 0.1s、変数 1154、節 34724）
+  germ 43: SAT 2.9s（構築 0.1s、変数 1362、節 41816）
+  germ 44: SAT 1.8s（構築 0.1s、変数 1250、節 38024）
+  germ 39: SAT 86.3s（構築 0.1s、変数 1314、節 40712）
+  germ 45: SAT 10.7s（構築 0.1s、変数 1215、節 37245）
+  germ 47: SAT 0.7s（構築 0.1s、変数 1406、節 43037）
+  germ 48: SAT 3.4s（構築 0.1s、変数 1407、節 43349）
+  germ 49: UNSAT 0.2s（構築 0.1s、変数 1330、節 40800）
+  germ 50: SAT 86.1s（構築 0.1s、変数 1150、節 35245）
+  germ 51: SAT 11.1s（構築 0.1s、変数 1246、節 38948）
+  germ 46: SAT 116.4s（構築 0.1s、変数 1250、節 38188）
+  germ 53: UNSAT 82.7s（構築 0.1s、変数 1206、節 37702）
+  germ 54: SAT 2.5s（構築 0.1s、変数 1326、節 42744）
+  germ 55: SAT 16.5s（構築 0.1s、変数 1326、節 42720）
+  germ 52: UNSAT 119.3s（構築 0.1s、変数 1206、節 37662）
+  germ 56: SAT 10.0s（構築 0.1s、変数 1326、節 42756）
+  germ 57: SAT 11.1s（構築 0.1s、変数 1326、節 42792）
+  germ 59: SAT 2.1s（構築 0.1s、変数 1326、節 42780）
+  germ 58: UNSAT 13.7s（構築 0.1s、変数 1182、節 38152）
+  germ 61: SAT 2.1s（構築 0.1s、変数 1326、節 42792）
+  germ 60: SAT 10.0s（構築 0.1s、変数 1326、節 42756）
+  germ 62: SAT 9.6s（構築 0.1s、変数 1326、節 42828）
+  germ 63: UNSAT 11.3s（構築 0.1s、変数 1182、節 38108）
+  germ 65: SAT 0.4s（構築 0.0s、変数 1234、節 37859）
+  germ 66: SAT 0.7s（構築 0.0s、変数 1290、節 39601）
+  germ 67: UNSAT 0.1s（構築 0.1s、変数 1342、節 41540）
+  germ 17: SAT 846.7s（構築 0.1s、変数 1150、節 35160）
+  germ 10: UNSAT 900.8s（構築 0.1s、変数 1346、節 43412）
+  germ 70: SAT 21.9s（構築 0.1s、変数 1206、節 37202）
+  germ 69: UNSAT 113.9s（構築 0.0s、変数 1206、節 37170）
+  germ 72: UNSAT 3.7s（構築 0.1s、変数 1206、節 37602）
+  germ 73: UNSAT 2.0s（構築 0.1s、変数 1206、節 37626）
+  germ 74: SAT 15.0s（構築 0.1s、変数 1362、節 43207）
+  germ 75: SAT 15.5s（構築 0.1s、変数 1150、節 35204）
+  germ 76: UNSAT 15.7s（構築 0.1s、変数 1138、節 35487）
+  germ 77: SAT 12.7s（構築 0.1s、変数 1151、節 35608）
+  germ 78: SAT 9.1s（構築 0.1s、変数 1146、節 35153）
+  germ 79: SAT 41.4s（構築 0.1s、変数 1206、節 37222）
+  germ 30: UNSAT 955.4s（構築 0.1s、変数 1150、節 35720）
+  germ 80: SAT 19.8s（構築 0.1s、変数 1370、節 42149）
+  germ 81: SAT 2.1s（構築 0.1s、変数 1398、節 42914）
+  germ 83: SAT 0.6s（構築 0.1s、変数 1246、節 38004）
+  germ 84: UNSAT 0.5s（構築 0.1s、変数 1274、節 39165）
+  germ 82: SAT 1.9s（構築 0.1s、変数 1238、節 37834）
+  germ 86: SAT 11.8s（構築 0.1s、変数 1258、節 39701）
+  germ 87: SAT 9.2s（構築 0.1s、変数 1386、節 43565）
+  germ 85: UNSAT 150.2s（構築 0.1s、変数 1150、節 35356）
+  germ 89: UNSAT 28.9s（構築 0.1s、変数 1254、節 40554）
+  germ 90: SAT 2.0s（構築 0.1s、変数 1398、節 43350）
+  germ 91: SAT 20.1s（構築 0.1s、変数 1370、節 41710）
+  germ 92: SAT 2.4s（構築 0.1s、変数 1367、節 42183）
+  germ 93: UNSAT 1.2s（構築 0.1s、変数 1386、節 42910）
+  germ 94: UNSAT 0.9s（構築 0.1s、変数 1386、節 42910）
+  germ 95: UNSAT 0.1s（構築 0.1s、変数 1346、節 41536）
+  germ 96: UNSAT 0.1s（構築 0.1s、変数 1346、節 41552）
+  germ 97: SAT 10.4s（構築 0.1s、変数 1330、節 40917）
+  germ 68: UNSAT 563.0s（構築 0.1s、変数 1314、節 41155）
+  germ 98: UNSAT 156.0s（構築 0.1s、変数 1154、節 35212）
+  germ 100: UNSAT 0.1s（構築 0.1s、変数 1346、節 42020）
+  germ 101: SAT 3.0s（構築 0.1s、変数 1210、節 37218）
+  germ 102: UNSAT 0.2s（構築 0.1s、変数 1154、節 35124）
+  germ 103: UNSAT 0.3s（構築 0.1s、変数 1154、節 35152）
+  germ 71: SAT 621.5s（構築 0.1s、変数 1246、節 38492）
+  germ 99: SAT 666.4s（構築 0.1s、変数 1154、節 35296）
+  germ 106: SAT 10.7s（構築 0.1s、変数 1370、節 41730）
+  germ 107: SAT 0.7s（構築 0.1s、変数 1362、節 41704）
+  germ 108: SAT 2.3s（構築 0.1s、変数 1314、節 40784）
+  germ 109: SAT 96.9s（構築 0.1s、変数 1210、節 37298）
+  germ 110: SAT 2.1s（構築 0.1s、変数 1406、節 43057）
+  germ 105: SAT 651.3s（構築 0.1s、変数 1210、節 38146）
+  germ 112: UNSAT 0.2s（構築 0.1s、変数 1330、節 40836）
+  germ 111: SAT 10.4s（構築 0.1s、変数 1407、節 43373）
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\spawn.py", line 111, in spawn_main
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\spawn.py", line 111, in spawn_main
+    new_handle = reduction.duplicate(pipe_handle,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\reduction.py", line 79, in duplicate
+    new_handle = reduction.duplicate(pipe_handle,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\reduction.py", line 79, in duplicate
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\spawn.py", line 111, in spawn_main
+    return _winapi.DuplicateHandle(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] �A�N�Z�X�����ۂ���܂����B
+    new_handle = reduction.duplicate(pipe_handle,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\reduction.py", line 79, in duplicate
+    return _winapi.DuplicateHandle(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] �A�N�Z�X�����ۂ���܂����B
+    return _winapi.DuplicateHandle(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] �A�N�Z�X�����ۂ���܂����B
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\spawn.py", line 106, in spawn_main
+    source_process = _winapi.OpenProcess(
+                     ^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 87] �p�����[�^�[���Ԉ���Ă��܂��B
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\spawn.py", line 106, in spawn_main
+    source_process = _winapi.OpenProcess(
+                     ^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 87] �p�����[�^�[���Ԉ���Ă��܂��B
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\spawn.py", line 106, in spawn_main
+    source_process = _winapi.OpenProcess(
+                     ^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 87] �p�����[�^�[���Ԉ���Ă��܂��B

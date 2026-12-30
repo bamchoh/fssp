@@ -1,0 +1,3 @@
+{"sol": "5", "syncs_upto": 9, "status": "UNSAT at 10", "half_transitions": 25}
+{"sol": "3", "syncs_upto": 9, "status": "UNSAT at 10", "half_transitions": 25}
+{"sol": "120", "syncs_upto": 9, "status": "UNSAT at 10", "half_transitions": 25}

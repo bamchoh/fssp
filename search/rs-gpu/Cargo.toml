@@ -1,0 +1,10 @@
+[package]
+name = "fssp-gpu"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+cudarc = { version = "0.12", default-features = false, features = ["std", "driver", "nvrtc", "cuda-12060", "dynamic-linking"] }
+
+[profile.release]
+opt-level = 3

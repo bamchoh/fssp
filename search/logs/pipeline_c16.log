@@ -1,0 +1,100 @@
+[11-25 09:35] é•·ã•2-12: å€™è£œ 113 å€‹ï¼ˆæ¸ˆã¿ 109ã€æ®‹ã‚Š 4ï¼‰
+  germ 104: UNSAT 9.6åˆ†
+  germ 88: UNSAT 17.6åˆ†
+  germ 35: UNSAT 21.6åˆ†
+  germ 64: UNSAT 39.9åˆ†
+[11-25 10:15] é•·ã•2-12 å®Œäº†: æ®‹ã£ãŸ germ 63 å€‹
+[11-25 10:15] é•·ã•2-14: å€™è£œ 63 å€‹ï¼ˆæ¸ˆã¿ 0ã€æ®‹ã‚Š 63ï¼‰
+  germ 18: UNSAT 2.5åˆ†
+  germ 17: UNSAT 5.3åˆ†
+  germ 14: UNSAT 11.4åˆ†
+  germ 13: UNSAT 12.8åˆ†
+  germ 19: UNSAT 13.7åˆ†
+  germ 32: UNSAT 4.6åˆ†
+  germ 34: UNSAT 6.0åˆ†
+  germ 28: UNSAT 18.9åˆ†
+  germ 38: SAT 2.1åˆ†
+  germ 40: UNSAT 1.7åˆ†
+  germ 27: UNSAT 24.8åˆ†
+  germ 42: UNSAT 0.3åˆ†
+  germ 37: SAT 11.0åˆ†
+  germ 33: UNSAT 14.3åˆ†
+  germ 31: UNSAT 34.0åˆ†
+  germ 44: SAT 14.0åˆ†
+  germ 6: UNSAT 45.2åˆ†
+  germ 48: SAT 2.5åˆ†
+  germ 50: UNSAT 1.7åˆ†
+  germ 47: SAT 11.6åˆ†
+  germ 45: UNSAT 128.8åˆ†
+  germ 43: UNSAT 135.2åˆ†
+  germ 51: SAT 117.3åˆ†
+  germ 56: SAT 612.0åˆ†
+  germ 59: SAT 87.1åˆ†
+  germ 60: SAT 2.0åˆ†
+  germ 61: SAT 14.5åˆ†
+  germ 55: SAT 730.2åˆ†
+  germ 65: SAT 1.6åˆ†
+  germ 62: SAT 12.3åˆ†
+  germ 70: UNSAT 0.7åˆ†
+  germ 71: UNSAT 17.7åˆ†
+  germ 46: UNSAT 916.8åˆ†
+  germ 75: UNSAT 2.4åˆ†
+  germ 77: UNSAT 9.5åˆ†
+  germ 78: UNSAT 2.1åˆ†
+  germ 66: UNSAT 128.3åˆ†
+  germ 80: UNSAT 0.0åˆ†
+  germ 79: UNSAT 158.7åˆ†
+  germ 82: SAT 3.5åˆ†
+  germ 81: UNSAT 116.8åˆ†
+  germ 57: SAT 1036.7åˆ†
+  germ 86: UNSAT 75.6åˆ†
+  germ 90: SAT 11.7åˆ†
+  germ 54: SAT 1213.3åˆ†
+  germ 92: SAT 0.3åˆ†
+  germ 83: UNSAT 205.3åˆ†
+  germ 99: UNSAT 6.3åˆ†
+  germ 101: UNSAT 1.8åˆ†
+  germ 97: SAT 86.3åˆ†
+  germ 105: UNSAT 11.0åˆ†
+  germ 107: SAT 11.0åˆ†
+  germ 106: SAT 23.5åˆ†
+  germ 87: SAT 181.8åˆ†
+  germ 110: SAT 0.4åˆ†
+  germ 111: SAT 14.2åˆ†
+  germ 108: SAT 94.7åˆ†
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "<string>", line 1, in <module>
+  File "<string>", line 1, in <module>
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\spawn.py", line 106, in spawn_main
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\spawn.py", line 106, in spawn_main
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\spawn.py", line 106, in spawn_main
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\spawn.py", line 106, in spawn_main
+    source_process = _winapi.OpenProcess(
+                     ^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 87] ƒpƒ‰ƒ[ƒ^[‚ªŠÔˆá‚Á‚Ä‚¢‚Ü‚·B
+    source_process = _winapi.OpenProcess(
+                     ^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 87] ƒpƒ‰ƒ[ƒ^[‚ªŠÔˆá‚Á‚Ä‚¢‚Ü‚·B
+    source_process = _winapi.OpenProcess(
+                     ^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 87] ƒpƒ‰ƒ[ƒ^[‚ªŠÔˆá‚Á‚Ä‚¢‚Ü‚·B
+    source_process = _winapi.OpenProcess(
+                     ^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 87] ƒpƒ‰ƒ[ƒ^[‚ªŠÔˆá‚Á‚Ä‚¢‚Ü‚·B
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\spawn.py", line 106, in spawn_main
+    source_process = _winapi.OpenProcess(
+                     ^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 87] ƒpƒ‰ƒ[ƒ^[‚ªŠÔˆá‚Á‚Ä‚¢‚Ü‚·B
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\spawn.py", line 106, in spawn_main
+    source_process = _winapi.OpenProcess(
+                     ^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 87] ƒpƒ‰ƒ[ƒ^[‚ªŠÔˆá‚Á‚Ä‚¢‚Ü‚·B

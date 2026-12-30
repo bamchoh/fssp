@@ -1,0 +1,19 @@
+# build output and caches
+target/
+target2/
+__pycache__/
+*.exe
+# regenerable, large
+search/cnf/
+search/logs/germs_c17.txt
+search/logs/germsB0_c17_18.txt
+search/logs/germsB0_c18.txt
+# third-party material, not redistributed here (see README.md)
+docs/paper/
+docs/ccvf/solutions_CVF/
+docs/ccvf/solutions_CVF.zip
+docs/ccvf/__MACOSX/
+docs/ccvf/json/
+docs/ccvf/cvf_all.json
+docs/mazoyer_coq/autom.v
+docs/gerken/fig6_*.png

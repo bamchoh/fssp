@@ -1,0 +1,1 @@
+{"germ": 4, "L": 15, "result": "UNSAT", "sec": 407.5, "workers": 4, "budget": 20000, "stats": {"UNSAT": 79, "SPLIT": 101, "SAT": 0, "LEAF": 0, "failed": 326}}

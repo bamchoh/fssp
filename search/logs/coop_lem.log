@@ -1,0 +1,7 @@
+  germ 4: ��� 87 ��ǉ�
+  germ 0: ��� 57 ��ǉ�
+  germ 7: ��� 79 ��ǉ�
+  germ 4: UNSAT 166.7s（構築 0.2s、変数 1819、節 71793）
+  germ 7: UNSAT 350.7s（構築 0.2s、変数 1815、節 72709）
+  germ 0: UNSAT 793.4s（構築 0.2s、変数 1819、節 72570）
+logs/surv_c15_cl.txt: L=15 germ 3 個 → UNSAT 3、SAT 0（794秒）

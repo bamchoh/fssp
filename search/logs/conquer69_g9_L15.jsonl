@@ -1,0 +1,288 @@
+{"round": 1, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "Q"}, "res": "UNSAT", "sec": 0.0}
+{"round": 1, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "G"}, "res": "UNSAT", "sec": 0.0}
+{"round": 1, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "G", "BG#": "Q"}, "res": "UNSAT", "sec": 0.0}
+{"round": 1, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "G", "BG#": "G"}, "res": "UNSAT", "sec": 0.0}
+{"round": 1, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "G", "BG#": "A"}, "res": "UNSAT", "sec": 0.0}
+{"round": 1, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "G", "BG#": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 1, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "G"}, "res": "UNSAT", "sec": 0.0}
+{"round": 1, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A"}, "res": "budget", "sec": 614.87}
+{"round": 1, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A"}, "res": "budget", "sec": 625.63}
+{"round": 1, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "A", "BA#": "Q", "#AA": "F"}, "res": "UNSAT", "sec": 0.07}
+{"round": 1, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "A", "BA#": "G", "#AA": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 1, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "A", "BA#": "A", "#AA": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 1, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "A", "BA#": "B", "#AA": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 1, "cube": {"GQ#": "G", "#AG": "F", "AG#": "F", "BQ#": "G", "ABG": "Q", "BG#": "Q"}, "res": "UNSAT", "sec": 0.0}
+{"round": 1, "cube": {"GQ#": "G", "#AG": "F", "AG#": "F", "BQ#": "G", "ABG": "Q", "BG#": "G"}, "res": "UNSAT", "sec": 0.0}
+{"round": 1, "cube": {"GQ#": "G", "#AG": "F", "AG#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A"}, "res": "UNSAT", "sec": 0.0}
+{"round": 1, "cube": {"GQ#": "G", "#AG": "F", "AG#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B"}, "res": "UNSAT", "sec": 0.06}
+{"round": 1, "cube": {"GQ#": "G", "#AG": "F", "AG#": "F", "BQ#": "G", "ABG": "G", "BG#": "Q"}, "res": "UNSAT", "sec": 0.0}
+{"round": 1, "cube": {"GQ#": "G", "#AG": "F", "AG#": "F", "BQ#": "G", "ABG": "G", "BG#": "G"}, "res": "UNSAT", "sec": 0.0}
+{"round": 1, "cube": {"GQ#": "G", "#AG": "F", "AG#": "F", "BQ#": "G", "ABG": "G", "BG#": "A"}, "res": "UNSAT", "sec": 0.0}
+{"round": 1, "cube": {"GQ#": "G", "#AG": "F", "AG#": "F", "BQ#": "G", "ABG": "G", "BG#": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 1, "cube": {"GQ#": "G", "#AG": "F", "AG#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q"}, "res": "UNSAT", "sec": 0.06}
+{"round": 1, "cube": {"GQ#": "G", "#AG": "F", "AG#": "F", "BQ#": "G", "ABG": "A", "BG#": "G"}, "res": "UNSAT", "sec": 0.0}
+{"round": 1, "cube": {"GQ#": "G", "#AG": "F", "AG#": "F", "BQ#": "G", "ABG": "A", "BG#": "A"}, "res": "UNSAT", "sec": 0.0}
+{"round": 1, "cube": {"GQ#": "G", "#AG": "F", "AG#": "F", "BQ#": "G", "ABG": "A", "BG#": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 1, "cube": {"GQ#": "G", "#AG": "F", "AG#": "F", "BQ#": "A", "BA#": "Q", "#AA": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 1, "cube": {"GQ#": "G", "#AG": "F", "AG#": "F", "BQ#": "A", "BA#": "G", "#AA": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 1, "cube": {"GQ#": "G", "#AG": "F", "AG#": "F", "BQ#": "A", "BA#": "A", "#AA": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 1, "cube": {"GQ#": "G", "#AG": "F", "AG#": "F", "BQ#": "A", "BA#": "B", "#AA": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 1, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "Q", "BG#": "Q"}, "res": "UNSAT", "sec": 0.06}
+{"round": 1, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "Q", "BG#": "G"}, "res": "UNSAT", "sec": 0.0}
+{"round": 1, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B"}, "res": "budget", "sec": 634.46}
+{"round": 1, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q"}, "res": "budget", "sec": 648.78}
+{"round": 1, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "G", "BG#": "Q"}, "res": "UNSAT", "sec": 0.07}
+{"round": 1, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "G", "BG#": "G"}, "res": "UNSAT", "sec": 0.0}
+{"round": 1, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "G", "BG#": "A"}, "res": "UNSAT", "sec": 0.05}
+{"round": 1, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "G", "BG#": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 1, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "B"}, "res": "budget", "sec": 1080.42}
+{"round": 1, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "G"}, "res": "UNSAT", "sec": 0.07}
+{"round": 1, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B"}, "res": "budget", "sec": 1071.38}
+{"round": 1, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A"}, "res": "budget", "sec": 1091.3}
+{"round": 1, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "A", "BA#": "Q", "AAQ": "F"}, "res": "UNSAT", "sec": 0.09}
+{"round": 1, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "A", "BA#": "G", "AAG": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 1, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "A", "BA#": "A", "AAA": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 1, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "A", "BA#": "B", "AAB": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 1, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q"}, "res": "budget", "sec": 1085.74}
+{"round": 1, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A"}, "res": "budget", "sec": 941.83}
+{"round": 1, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "B"}, "res": "budget", "sec": 934.21}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "Q"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "A"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "Q", "QG#": "A"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "Q", "QG#": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "A"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "B"}, "res": "budget", "sec": 591.09}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "A", "QG#": "Q"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "A", "QG#": "G"}, "res": "UNSAT", "sec": 0.05}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "A", "QG#": "A"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "A", "QG#": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "B", "QG#": "G"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "B", "QG#": "A"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "B", "QG#": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "Q", "QG#": "A"}, "res": "UNSAT", "sec": 0.06}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "G"}, "res": "budget", "sec": 602.25}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G"}, "res": "budget", "sec": 608.59}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "Q"}, "res": "budget", "sec": 619.56}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "G", "QG#": "B"}, "res": "UNSAT", "sec": 0.08}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "A", "QG#": "Q"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "A", "QG#": "G"}, "res": "UNSAT", "sec": 0.06}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "A", "QG#": "A"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "A", "QG#": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "B", "QG#": "G"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "B", "QG#": "A"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "B", "QG#": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "#AA": "F", "AAQ": "F", "BQG": "Q", "QG#": "A"}, "res": "UNSAT", "sec": 0.05}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "#AA": "F", "AAQ": "F", "BQG": "Q", "QG#": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "#AA": "F", "AAQ": "F", "BQG": "G", "QG#": "Q"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "#AA": "F", "AAQ": "F", "BQG": "G", "QG#": "G"}, "res": "budget", "sec": 1194.3}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "G", "QG#": "Q"}, "res": "budget", "sec": 1267.9}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "G", "QG#": "G"}, "res": "budget", "sec": 1271.58}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "#AA": "F", "AAQ": "F", "BQG": "A", "QG#": "Q"}, "res": "UNSAT", "sec": 0.1}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "#AA": "F", "AAQ": "F", "BQG": "A", "QG#": "G"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "#AA": "F", "AAQ": "F", "BQG": "A", "QG#": "A"}, "res": "UNSAT", "sec": 0.08}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "#AA": "F", "AAQ": "F", "BQG": "A", "QG#": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "#AA": "F", "AAQ": "F", "BQG": "B", "QG#": "G"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "#AA": "F", "AAQ": "F", "BQG": "B", "QG#": "A"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "#AA": "F", "AAQ": "F", "BQG": "B", "QG#": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "B", "#AA": "F", "AAB": "F", "AB#": "F", "BQG": "Q"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "G", "QG#": "A"}, "res": "budget", "sec": 1273.23}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "B", "#AA": "F", "AAB": "F", "AB#": "F", "BQG": "A"}, "res": "UNSAT", "sec": 0.08}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "B", "#AA": "F", "AAB": "F", "AB#": "F", "BQG": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "#AQ": "F", "AQB": "F", "QB#": "F", "BQG": "Q"}, "res": "UNSAT", "sec": 0.09}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "B", "#AA": "F", "AAB": "F", "AB#": "F", "BQG": "G"}, "res": "budget", "sec": 1392.36}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "#AQ": "F", "AQB": "F", "QB#": "F", "BQG": "A"}, "res": "UNSAT", "sec": 0.1}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "#AQ": "F", "AQB": "F", "QB#": "F", "BQG": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "#AQ": "F", "AQA": "F", "QA#": "F", "BQG": "Q"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "#AA": "F", "AAQ": "F", "BQG": "G", "QG#": "A"}, "res": "budget", "sec": 1484.23}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "#AQ": "F", "AQA": "F", "QA#": "F", "BQG": "A"}, "res": "UNSAT", "sec": 0.11}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "#AQ": "F", "AQA": "F", "QA#": "F", "BQG": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "AAQ": "F", "AQ#": "F", "BQG": "Q", "QG#": "A"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "AAQ": "F", "AQ#": "F", "BQG": "Q", "QG#": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "AAQ": "F", "AQ#": "F", "BQG": "G", "QG#": "Q"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "#AQ": "F", "AQB": "F", "QB#": "F", "BQG": "G"}, "res": "budget", "sec": 1425.4}
+{"round": 2, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "#AA": "F", "AAQ": "F", "BQG": "G", "QG#": "B"}, "res": "budget", "sec": 1483.91}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "#AQ": "F", "AQA": "F", "QA#": "F", "BQG": "G"}, "res": "budget", "sec": 1700.26}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "AAQ": "F", "AQ#": "F", "BQG": "A", "QG#": "Q"}, "res": "UNSAT", "sec": 0.13}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "AAQ": "F", "AQ#": "F", "BQG": "A", "QG#": "G"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "AAQ": "F", "AQ#": "F", "BQG": "A", "QG#": "A"}, "res": "UNSAT", "sec": 0.12}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "AAQ": "F", "AQ#": "F", "BQG": "A", "QG#": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "AAQ": "F", "AQ#": "F", "BQG": "B", "QG#": "G"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "AAQ": "F", "AQ#": "F", "BQG": "B", "QG#": "A"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "AAQ": "F", "AQ#": "F", "BQG": "B", "QG#": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "Q", "QG#": "A", "BQA": "Q"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "Q", "QG#": "A", "BQA": "G"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "Q", "QG#": "A", "BQA": "A"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "Q", "QG#": "A", "BQA": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "AAQ": "F", "AQ#": "F", "BQG": "G", "QG#": "B"}, "res": "budget", "sec": 1696.34}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "G", "QG#": "Q", "BGQ": "G"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "AAQ": "F", "AQ#": "F", "BQG": "G", "QG#": "G"}, "res": "budget", "sec": 1802.05}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "G", "QG#": "Q", "BGQ": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "AAQ": "F", "AQ#": "F", "BQG": "G", "QG#": "A"}, "res": "budget", "sec": 1811.57}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "G", "QG#": "G", "BGG": "G"}, "res": "UNSAT", "sec": 29.43}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "G", "QG#": "Q", "BGQ": "A"}, "res": "budget", "sec": 1808.76}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "G", "QG#": "G", "BGG": "B"}, "res": "UNSAT", "sec": 0.15}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "G", "QG#": "A", "BGA": "Q"}, "res": "UNSAT", "sec": 0.01}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "G", "QG#": "A", "BGA": "G"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "G", "QG#": "A", "BGA": "A"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "G", "QG#": "A", "BGA": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "G", "QG#": "G", "BGG": "Q"}, "res": "budget", "sec": 1844.37}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "G", "QG#": "Q", "BGQ": "Q"}, "res": "budget", "sec": 1996.05}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "G", "QG#": "G", "BGG": "A"}, "res": "budget", "sec": 1879.1}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "G", "QG#": "B", "BGB": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "A", "QG#": "Q", "BAQ": "Q"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "A", "QG#": "Q", "BAQ": "G"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "A", "QG#": "Q", "BAQ": "A"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "A", "QG#": "Q", "BAQ": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "A", "QG#": "G", "BAG": "Q"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "A", "QG#": "G", "BAG": "G"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "A", "QG#": "G", "BAG": "A"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "A", "QG#": "G", "BAG": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "A", "QG#": "B", "AB#": "Q"}, "res": "UNSAT", "sec": 0.14}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "A", "QG#": "B", "AB#": "G"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "A", "QG#": "B", "AB#": "A"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "A", "QG#": "B", "AB#": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "B", "AAB": "F", "AB#": "F", "BQG": "Q", "QG#": "A"}, "res": "UNSAT", "sec": 0.13}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "B", "AAB": "F", "AB#": "F", "BQG": "Q", "QG#": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "G", "QG#": "B", "BGB": "G"}, "res": "UNSAT", "sec": 143.13}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "G", "QG#": "B", "BGB": "Q"}, "res": "budget", "sec": 2116.49}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "AAA": "F", "BQG": "G", "QG#": "B", "BGB": "A"}, "res": "budget", "sec": 2075.18}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "B", "AAB": "F", "AB#": "F", "BQG": "G", "QG#": "B"}, "res": "UNSAT", "sec": 0.16}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "B", "AAB": "F", "AB#": "F", "BQG": "A", "QG#": "Q"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "B", "AAB": "F", "AB#": "F", "BQG": "A", "QG#": "G"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "B", "AAB": "F", "AB#": "F", "BQG": "A", "QG#": "A"}, "res": "UNSAT", "sec": 0.15}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "B", "AAB": "F", "AB#": "F", "BQG": "B", "QG#": "G"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "B", "AAB": "F", "AB#": "F", "BQG": "B", "QG#": "A"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "B", "AAB": "F", "AB#": "F", "BQG": "B", "QG#": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "B", "AAB": "F", "AB#": "F", "BQG": "G", "QG#": "Q"}, "res": "budget", "sec": 2183.82}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "B", "AAB": "F", "AB#": "F", "BQG": "G", "QG#": "G"}, "res": "budget", "sec": 2144.34}
+{"round": 2, "cube": {"GQ#": "A", "#AA": "F", "AA#": "F", "BQ#": "G", "ABG": "A", "BG#": "B", "AAB": "F", "AB#": "F", "BQG": "G", "QG#": "A"}, "res": "budget", "sec": 1856.89}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "B", "BGB": "G", "GB#": "A", "AQG": "F", "QGA": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "B", "BGB": "A", "GB#": "Q", "QAQ": "F", "BAG": "Q"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "B", "BGB": "G", "GB#": "G", "AQG": "F", "QGG": "F"}, "res": "UNSAT", "sec": 0.2}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "B", "BGB": "A", "GB#": "Q", "QAQ": "F", "BAG": "A"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "B", "BGB": "A", "GB#": "Q", "QAQ": "F", "BAG": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "B", "BGB": "A", "GB#": "G", "QAG": "F", "AG#": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "B", "BGB": "Q", "GB#": "B", "AQQ": "F", "QQB": "F"}, "res": "UNSAT", "sec": 496.48}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "B", "BGB": "Q", "GB#": "A", "AQQ": "F", "QQA": "F"}, "res": "budget", "sec": 721.25}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "B", "BGB": "A", "GB#": "Q", "QAQ": "F", "BAG": "G"}, "res": "budget", "sec": 740.66}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "B", "BGB": "A", "GB#": "A", "QAA": "F", "AA#": "F"}, "res": "budget", "sec": 785.67}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "G", "BGG": "G", "GG#": "A", "AQG": "F", "QGA": "F"}, "res": "UNSAT", "sec": 0.06}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "G", "BGG": "G", "GG#": "B", "AQG": "F", "QGB": "F"}, "res": "UNSAT", "sec": 0.02}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "G", "BGG": "A", "GG#": "Q", "QAQ": "F", "BAG": "Q"}, "res": "UNSAT", "sec": 0.05}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "B", "BGB": "A", "GB#": "B", "QAB": "F", "AB#": "F"}, "res": "UNSAT", "sec": 834.58}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "G", "BGG": "A", "GG#": "Q", "QAQ": "F", "BAG": "A"}, "res": "UNSAT", "sec": 0.07}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "G", "BGG": "A", "GG#": "Q", "QAQ": "F", "BAG": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "G", "BGG": "A", "GG#": "G", "QAG": "F", "AG#": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "G", "BGG": "Q", "GG#": "B", "AQQ": "F", "QQB": "F"}, "res": "budget", "sec": 1159.59}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "G", "BGG": "Q", "GG#": "A", "AQQ": "F", "QQA": "F"}, "res": "budget", "sec": 1191.8}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "Q", "BGQ": "A", "AAQ": "F", "BAG": "Q"}, "res": "UNSAT", "sec": 0.1}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "G", "BGG": "A", "GG#": "Q", "QAQ": "F", "BAG": "G"}, "res": "budget", "sec": 1168.11}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "Q", "BGQ": "A", "AAQ": "F", "BAG": "A"}, "res": "UNSAT", "sec": 0.1}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "Q", "BGQ": "A", "AAQ": "F", "BAG": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "G", "BGG": "Q", "GG#": "Q", "AAQ": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "G", "BGG": "Q", "GG#": "G", "AAQ": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "G", "BGG": "A", "GG#": "A", "QAA": "F", "AA#": "F"}, "res": "budget", "sec": 1564.44}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "G", "BGG": "A", "GG#": "B", "QAB": "F", "AB#": "F"}, "res": "UNSAT", "sec": 1527.81}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "G", "BGG": "G", "GG#": "Q", "AAG": "F"}, "res": "UNSAT", "sec": 0.12}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "G", "BGG": "G", "GG#": "G", "AAG": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "G", "BGG": "G", "GG#": "A", "AAG": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "G", "BGG": "G", "GG#": "B", "AAG": "F"}, "res": "UNSAT", "sec": 1.62}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "Q", "BGQ": "A", "AAQ": "F", "BAG": "G"}, "res": "budget", "sec": 1704.1}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "G", "BGG": "A", "GG#": "G", "AAG": "F"}, "res": "UNSAT", "sec": 0.12}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "G", "BGG": "A", "GG#": "A", "BAG": "Q"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "G", "BGG": "Q", "GG#": "A", "AAQ": "F"}, "res": "budget", "sec": 1729.91}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "G", "BGG": "A", "GG#": "A", "BAG": "A"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "G", "BGG": "A", "GG#": "A", "BAG": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "G", "BGG": "Q", "GG#": "B", "AAQ": "F"}, "res": "budget", "sec": 1799.72}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "A", "BGA": "Q", "GA#": "Q", "AAQ": "F"}, "res": "UNSAT", "sec": 0.17}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "A", "BGA": "Q", "GA#": "G", "AAQ": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "A", "BGA": "Q", "GA#": "A", "AAQ": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "A", "BGA": "Q", "GA#": "B", "AAQ": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "A", "BGA": "G", "GA#": "Q", "AAG": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "A", "BGA": "G", "GA#": "G", "AAG": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "A", "BGA": "G", "GA#": "A", "AAG": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "A", "BGA": "G", "GA#": "B", "AAG": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "A", "BGA": "A", "GA#": "Q", "AAQ": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "A", "BGA": "A", "GA#": "G", "AAG": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "A", "BGA": "A", "GA#": "A", "BAG": "Q"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "A", "BGA": "A", "GA#": "A", "BAG": "G"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "A", "BGA": "A", "GA#": "A", "BAG": "A"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "A", "BGA": "A", "GA#": "A", "BAG": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "A", "BGA": "A", "GA#": "B", "AAB": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "B", "BGB": "Q", "GB#": "Q", "AAQ": "F"}, "res": "UNSAT", "sec": 0.14}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "B", "BGB": "Q", "GB#": "G", "AAQ": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "G", "BGG": "A", "GG#": "Q", "AAQ": "F"}, "res": "budget", "sec": 1995.37}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "G", "BGG": "A", "GG#": "A", "BAG": "G"}, "res": "budget", "sec": 1939.74}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "B", "BGB": "G", "GB#": "Q", "AAG": "F"}, "res": "UNSAT", "sec": 0.17}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "B", "BGB": "G", "GB#": "G", "AAG": "F"}, "res": "UNSAT", "sec": 17.08}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "B", "BGB": "G", "GB#": "A", "AAG": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "B", "BGB": "G", "GB#": "B", "AAG": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "G", "BGG": "A", "GG#": "B", "AAB": "F"}, "res": "budget", "sec": 1890.76}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "B", "BGB": "A", "GB#": "G", "AAG": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "B", "BGB": "A", "GB#": "A", "BAG": "Q"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "B", "BGB": "Q", "GB#": "A", "AAQ": "F"}, "res": "budget", "sec": 2125.49}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "B", "BGB": "A", "GB#": "A", "BAG": "A"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "B", "BGB": "A", "GB#": "A", "BAG": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "B", "BGB": "Q", "GB#": "B", "AAQ": "F"}, "res": "UNSAT", "sec": 1670.08}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "Q", "BGQ": "A", "QAQ": "F", "BAG": "Q", "AG#": "G"}, "res": "UNSAT", "sec": 0.13}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "Q", "BGQ": "A", "QAQ": "F", "BAG": "Q", "AG#": "A"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "Q", "BGQ": "A", "QAQ": "F", "BAG": "Q", "AG#": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "Q", "BGQ": "A", "QAQ": "F", "BAG": "G", "AG#": "Q"}, "res": "UNSAT", "sec": 0.01}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "B", "BGB": "A", "GB#": "A", "BAG": "G"}, "res": "budget", "sec": 2101.01}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "Q", "BGQ": "A", "QAQ": "F", "BAG": "G", "AG#": "A"}, "res": "UNSAT", "sec": 0.1}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "B", "BGB": "A", "GB#": "Q", "AAQ": "F"}, "res": "budget", "sec": 2296.99}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "Q", "BGQ": "A", "QAQ": "F", "BAG": "A", "AG#": "Q"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "Q", "BGQ": "A", "QAQ": "F", "BAG": "A", "AG#": "G"}, "res": "UNSAT", "sec": 0.13}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "Q", "BGQ": "A", "QAQ": "F", "BAG": "A", "AG#": "A"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "Q", "BGQ": "A", "QAQ": "F", "BAG": "A", "AG#": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "Q", "BGQ": "A", "QAQ": "F", "BAG": "B", "AG#": "G"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "Q", "BGQ": "A", "QAQ": "F", "BAG": "B", "AG#": "A"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "Q", "BGQ": "A", "QAQ": "F", "BAG": "B", "AG#": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "A", "#AA": "F", "AAA": "F", "AA#": "F", "BQG": "G", "QG#": "B", "BGB": "A", "GB#": "B", "AAB": "F"}, "res": "UNSAT", "sec": 1963.26}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "Q", "BGQ": "A", "QAQ": "F", "BAG": "G", "AG#": "G"}, "res": "budget", "sec": 2235.85}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "#AA": "F", "AAQ": "F", "BQG": "G", "QG#": "G", "BGG": "G", "GG#": "A", "AAG": "F", "AGA": "F"}, "res": "UNSAT", "sec": 19.69}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "#AA": "F", "AAQ": "F", "BQG": "G", "QG#": "G", "BGG": "G", "GG#": "B", "AAG": "F", "AGB": "F"}, "res": "UNSAT", "sec": 10.84}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "#AA": "F", "AAQ": "F", "BQG": "G", "QG#": "G", "BGG": "A", "GG#": "Q", "AAA": "F", "BAG": "Q"}, "res": "UNSAT", "sec": 0.18}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "#AA": "F", "AAQ": "F", "BQG": "G", "QG#": "G", "BGG": "A", "GG#": "Q", "AAA": "F", "BAG": "G"}, "res": "UNSAT", "sec": 205.57}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "#AA": "F", "AAQ": "F", "BQG": "G", "QG#": "G", "BGG": "A", "GG#": "Q", "AAA": "F", "BAG": "A"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "#AA": "F", "AAQ": "F", "BQG": "G", "QG#": "G", "BGG": "A", "GG#": "Q", "AAA": "F", "BAG": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "#AA": "F", "AAQ": "F", "BQG": "G", "QG#": "G", "BGG": "A", "GG#": "G", "AAA": "F", "AAG": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "A", "AQA": "F", "QA#": "F", "BQG": "G", "QG#": "Q", "BGQ": "A", "QAQ": "F", "BAG": "G", "AG#": "B"}, "res": "budget", "sec": 2251.88}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "#AA": "F", "AAQ": "F", "BQG": "G", "QG#": "G", "BGG": "Q", "GG#": "B", "AQB": "F", "QB#": "F"}, "res": "UNSAT", "sec": 1222.41}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "G", "QG#": "Q", "BGQ": "A", "AQA": "F", "QAQ": "F", "BAG": "Q"}, "res": "UNSAT", "sec": 0.13}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "#AA": "F", "AAQ": "F", "BQG": "G", "QG#": "G", "BGG": "Q", "GG#": "A", "AQA": "F", "QA#": "F"}, "res": "budget", "sec": 2217.67}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "G", "QG#": "Q", "BGQ": "A", "AQA": "F", "QAQ": "F", "BAG": "A"}, "res": "UNSAT", "sec": 0.18}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "G", "QG#": "Q", "BGQ": "A", "AQA": "F", "QAQ": "F", "BAG": "B"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "#AA": "F", "AAQ": "F", "BQG": "G", "QG#": "G", "BGG": "A", "GG#": "B", "AAA": "F", "AAB": "F"}, "res": "UNSAT", "sec": 729.3}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "G", "QG#": "G", "BGG": "Q", "GG#": "A", "AQQ": "F", "QQA": "F"}, "res": "UNSAT", "sec": 688.53}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "G", "QG#": "G", "BGG": "G", "GG#": "A", "AQG": "F", "QGA": "F"}, "res": "UNSAT", "sec": 4.33}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "G", "QG#": "G", "BGG": "G", "GG#": "B", "AQG": "F", "QGB": "F"}, "res": "UNSAT", "sec": 0.01}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "Q", "#AA": "F", "AAQ": "F", "BQG": "G", "QG#": "G", "BGG": "A", "GG#": "A", "AAA": "F", "AA#": "F"}, "res": "budget", "sec": 2411.05}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "G", "QG#": "G", "BGG": "A", "GG#": "G", "AQA": "F", "QAG": "F"}, "res": "UNSAT", "sec": 0.18}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "G", "QG#": "Q", "BGQ": "A", "AQA": "F", "QAQ": "F", "BAG": "G"}, "res": "budget", "sec": 2340.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "G", "QG#": "G", "BGG": "Q", "GG#": "B", "AQQ": "F", "QQB": "F"}, "res": "budget", "sec": 2348.4}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "G", "QG#": "G", "BGG": "A", "GG#": "B", "AQA": "F", "QAB": "F"}, "res": "UNSAT", "sec": 833.27}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "G", "QG#": "G", "BGG": "A", "GG#": "Q", "AQA": "F", "QAQ": "F"}, "res": "budget", "sec": 2515.47}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "G", "QG#": "A", "BGA": "G", "GA#": "G", "AQG": "F", "QGG": "F"}, "res": "UNSAT", "sec": 0.96}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "G", "QG#": "A", "BGA": "G", "GA#": "B", "AQG": "F", "QGB": "F"}, "res": "UNSAT", "sec": 0.01}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "G", "QG#": "G", "BGG": "A", "GG#": "A", "AQA": "F", "QAA": "F"}, "res": "UNSAT", "sec": 1396.06}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "G", "QG#": "A", "BGA": "A", "GA#": "G", "AQA": "F", "QAG": "F"}, "res": "UNSAT", "sec": 0.01}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "G", "QG#": "A", "BGA": "Q", "GA#": "A", "AQQ": "F", "QQA": "F"}, "res": "UNSAT", "sec": 698.65}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "G", "QG#": "A", "BGA": "A", "GA#": "A", "AQA": "F", "QAA": "F"}, "res": "UNSAT", "sec": 665.6}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "G", "QG#": "A", "BGA": "A", "GA#": "B", "AQA": "F", "QAB": "F"}, "res": "UNSAT", "sec": 695.48}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "B", "#AA": "F", "AAB": "F", "AB#": "F", "BQG": "G", "QG#": "G", "BGG": "Q", "GG#": "Q", "AAQ": "F"}, "res": "UNSAT", "sec": 0.18}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "B", "#AA": "F", "AAB": "F", "AB#": "F", "BQG": "G", "QG#": "G", "BGG": "Q", "GG#": "G", "AAQ": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "G", "QG#": "A", "BGA": "Q", "GA#": "B", "AQQ": "F", "QQB": "F"}, "res": "budget", "sec": 2465.51}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "Q", "BG#": "B", "AQB": "F", "QB#": "F", "BQG": "G", "QG#": "A", "BGA": "A", "GA#": "Q", "AQA": "F", "QAQ": "F"}, "res": "budget", "sec": 2543.9}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "B", "#AA": "F", "AAB": "F", "AB#": "F", "BQG": "G", "QG#": "G", "BGG": "G", "GG#": "Q", "AAG": "F"}, "res": "UNSAT", "sec": 0.17}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "B", "#AA": "F", "AAB": "F", "AB#": "F", "BQG": "G", "QG#": "G", "BGG": "G", "GG#": "G", "AAG": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "B", "#AA": "F", "AAB": "F", "AB#": "F", "BQG": "G", "QG#": "G", "BGG": "G", "GG#": "A", "AAG": "F"}, "res": "UNSAT", "sec": 6.38}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "B", "#AA": "F", "AAB": "F", "AB#": "F", "BQG": "G", "QG#": "G", "BGG": "G", "GG#": "B", "AAG": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "B", "#AA": "F", "AAB": "F", "AB#": "F", "BQG": "G", "QG#": "G", "BGG": "Q", "GG#": "B", "AAQ": "F"}, "res": "UNSAT", "sec": 758.33}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "B", "#AA": "F", "AAB": "F", "AB#": "F", "BQG": "G", "QG#": "G", "BGG": "A", "GG#": "G", "AAA": "F"}, "res": "UNSAT", "sec": 0.0}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "B", "#AA": "F", "AAB": "F", "AB#": "F", "BQG": "G", "QG#": "Q", "BGQ": "A", "AAA": "F", "AAQ": "F"}, "res": "budget", "sec": 2390.8}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "B", "#AA": "F", "AAB": "F", "AB#": "F", "BQG": "G", "QG#": "G", "BGG": "Q", "GG#": "A", "AAQ": "F"}, "res": "budget", "sec": 2190.68}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "B", "#AA": "F", "AAB": "F", "AB#": "F", "BQG": "G", "QG#": "A", "BGA": "Q", "GA#": "Q", "AAQ": "F"}, "res": "UNSAT", "sec": 0.13}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "B", "#AA": "F", "AAB": "F", "AB#": "F", "BQG": "G", "QG#": "A", "BGA": "Q", "GA#": "G", "AAQ": "F"}, "res": "UNSAT", "sec": 0.01}
+{"round": 3, "cube": {"GQ#": "Q", "#AQ": "F", "AQ#": "F", "BQ#": "G", "ABG": "A", "BG#": "B", "#AA": "F", "AAB": "F", "AB#": "F", "BQG": "G", "QG#": "A", "BGA": "Q", "GA#": "A", "AAQ": "F"}, "res": "UNSAT", "sec": 672.56}

@@ -1,0 +1,2 @@
+  germ 0: UNSAT 51109.7s
+logs/surv_c15_cl.txt: L=15 germ 1 個 → UNSAT 1、SAT 0、未決 0（51111秒、最長 51109.7秒）

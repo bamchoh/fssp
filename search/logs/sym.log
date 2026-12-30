@@ -1,0 +1,10 @@
+N=  2 vars=     488 clauses=     1130 -> SAT      0.00s
+N=  3 vars=     516 clauses=     1940 -> SAT      0.00s
+N=  4 vars=     564 clauses=     4224 -> SAT      0.00s
+N=  5 vars=     636 clauses=     8294 -> SAT      0.00s
+N=  6 vars=     736 clauses=    14477 -> SAT      0.00s
+N=  7 vars=     868 clauses=    23100 -> SAT      0.01s
+N=  8 vars=    1036 clauses=    34490 -> SAT      0.14s
+N=  9 vars=    1244 clauses=    48974 -> SAT      2.02s
+N= 10 vars=    1496 clauses=    66879 -> SAT     78.86s
+N= 11 vars=    1796 clauses=    88532 -> SAT    639.30s

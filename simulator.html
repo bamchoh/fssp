@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FSSP Simulator</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --border: #d9d9de;
+    --accent: #3a6df0; --err: #d23b3b; --ok: #1f9d55;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #18181b; --panel: #222226; --text: #ececf0; --muted: #9a9aa3; --border: #3a3a40;
+            --accent: #6d93ff; --err: #ff6b6b; --ok: #4cd18a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 14px/1.5 system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Meiryo", sans-serif; }
+  header { padding: 16px; border-bottom: 1px solid var(--border); }
+  header h1 { margin: 0; font-size: 18px; }
+  header p { margin: 4px 0 0; color: var(--muted); }
+  main { display: grid; grid-template-columns: 320px 1fr; gap: 16px; padding: 16px; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 16px; }
+  .panel h2 { margin: 0 0 10px; font-size: 14px; }
+  label { display: block; margin: 8px 0 4px; color: var(--muted); font-size: 12px; }
+  input[type=number], textarea { width: 100%; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px;
+         background: var(--bg); color: var(--text); font: inherit; }
+  textarea { font-family: ui-monospace, Consolas, monospace; font-size: 12px; height: 140px; resize: vertical; }
+  button { padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg);
+           color: var(--text); font: inherit; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .status { margin-top: 10px; padding: 8px; border-radius: 6px; background: var(--bg); font-weight: 600; }
+  .status.ok { color: var(--ok); } .status.err { color: var(--err); }
+  .legend { display: flex; gap: 10px; flex-wrap: wrap; }
+  .legend span { display: inline-flex; align-items: center; gap: 4px; font-family: ui-monospace, Consolas, monospace; }
+  .legend i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; border: 1px solid var(--border); }
+  #diagramWrap { overflow: auto; max-height: 78vh; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); }
+  canvas { display: block; }
+  #hover { font-family: ui-monospace, Consolas, monospace; min-height: 1.5em; margin-top: 8px; color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; font-size: 12px; }
+  th, td { border-bottom: 1px solid var(--border); padding: 3px 6px; text-align: left; }
+  td.ok { color: var(--ok); } td.err { color: var(--err); }
+  td a { color: var(--accent); cursor: pointer; }
+  .small { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>FSSP（一斉射撃問題）シミュレーター</h1>
+  <p>左端セルを将軍 G、他を兵士 Q として開始し、全セルが同時に F になれば同期成功。境界は <code>#</code>。</p>
+</header>
+<main>
+  <div>
+    <section class="panel">
+      <h2>実行</h2>
+      <label for="n">セル数 n</label>
+      <input type="number" id="n" min="1" max="200" value="16">
+      <div class="row" style="margin-top:10px">
+        <button class="primary" id="play">▶ 再生</button>
+        <button id="step">1ステップ</button>
+        <button id="runAll">一気に実行</button>
+        <button id="reset">リセット</button>
+      </div>
+      <label for="speed">速度（ステップ/秒）: <span id="speedVal">10</span></label>
+      <input type="range" id="speed" min="1" max="60" value="10" style="width:100%">
+      <label for="cellSize">セルサイズ: <span id="cellVal">22</span>px</label>
+      <input type="range" id="cellSize" min="6" max="40" value="22" style="width:100%">
+      <div class="status" id="status">t = 0</div>
+    </section>
+
+    <section class="panel">
+      <h2>一括検証</h2>
+      <div class="row">
+        <label for="vFrom" style="margin:0">n =</label>
+        <input type="number" id="vFrom" value="2" min="1" style="width:64px">
+        <span>〜</span>
+        <input type="number" id="vTo" value="20" min="1" style="width:64px">
+        <button id="verify">検証</button>
+      </div>
+      <div id="verifyOut" style="margin-top:10px"></div>
+    </section>
+
+    <section class="panel">
+      <h2>ルール</h2>
+      <div class="row">
+        <input type="file" id="ruleFile" accept=".txt,.json">
+      </div>
+      <label for="ruleText">JSON（states / rules）。キーは「左・自分・右」の3文字。</label>
+      <textarea id="ruleText" spellcheck="false"></textarea>
+      <div class="row" style="margin-top:6px">
+        <button id="applyRule">適用</button>
+        <span class="small" id="ruleInfo"></span>
+      </div>
+    </section>
+  </div>
+
+  <div>
+    <section class="panel">
+      <h2>時空間図（縦: 時刻 t、横: セル番号）</h2>
+      <div class="legend" id="legend"></div>
+      <div id="hover">セルにマウスを乗せると適用ルールを表示します</div>
+      <div id="diagramWrap" style="margin-top:8px"><canvas id="cv"></canvas></div>
+    </section>
+  </div>
+</main>
+
+<script>
+// ---- 既定ルール（rule.txt の内容） ----
+const DEFAULT_RULE = {
+  "states": ["Q","G","A","B","F"],
+  "rules": {
+    "#GA":"G","#GG":"F","#GQ":"G","AA#":"G","AAA":"Q","AAB":"B","AAG":"Q","AAQ":"Q","AB#":"G","ABA":"G",
+    "ABB":"G","ABG":"Q","ABQ":"Q","AG#":"B","AGA":"Q","AGB":"B","AGG":"B","AGQ":"B","AQ#":"B","AQA":"A",
+    "AQB":"B","AQG":"Q","AQQ":"A","BA#":"B","BAA":"B","BAB":"G","BAG":"Q","BAQ":"G","BB#":"G","BBA":"G",
+    "BBB":"G","BBG":"G","BBQ":"B","BG#":"Q","BGB":"A","BGG":"A","BGQ":"B","BQ#":"B","BQA":"G","BQB":"Q",
+    "BQG":"Q","BQQ":"G","GAA":"A","GAB":"G","GAG":"A","GAQ":"A","GB#":"A","GBA":"A","GBB":"A","GBG":"B",
+    "GG#":"F","GGA":"B","GGB":"B","GGG":"F","GGQ":"B","GQ#":"G","GQA":"Q","GQB":"B","GQG":"B","GQQ":"A",
+    "QAA":"A","QAB":"B","QAG":"A","QAQ":"G","QB#":"B","QBA":"B","QBB":"A","QBG":"B","QBQ":"G","QG#":"Q",
+    "QGA":"Q","QGB":"B","QGG":"G","QGQ":"Q","QQ#":"Q","QQA":"Q","QQB":"Q","QQG":"A","QQQ":"Q"
+  }
+};
+const BOUNDARY = "#", QUIET = "Q", GENERAL = "G", FIRE = "F";
+const PALETTE = { Q:"#e8e8ec", G:"#f2a93b", A:"#5b8def", B:"#46b37b", F:"#e0484f" };
+const EXTRA = ["#a974d8","#d86fb0","#4fb8c7","#8f8f3a","#c7834f"];
+
+let rule = DEFAULT_RULE;
+let colors = {};
+let history = [];      // 各時刻の配置（文字列配列）
+let result = null;     // {kind:'fire'|'partial'|'undefined'|'limit', t, info}
+let timer = null;
+
+const $ = id => document.getElementById(id);
+const cv = $("cv"), ctx = cv.getContext("2d");
+
+function setupColors() {
+  colors = {}; let k = 0;
+  for (const s of rule.states) colors[s] = PALETTE[s] || EXTRA[k++ % EXTRA.length];
+  $("legend").innerHTML = rule.states.map(s => `<span><i style="background:${colors[s]}"></i>${s}</span>`).join("")
+    + `<span><i style="background:#000"></i>未定義</span>`;
+}
+
+// 1ステップ計算。未定義遷移があれば {error} を返す
+function stepConfig(c) {
+  const n = c.length, next = new Array(n), missing = [];
+  for (let i = 0; i < n; i++) {
+    const key = (i ? c[i-1] : BOUNDARY) + c[i] + (i < n-1 ? c[i+1] : BOUNDARY);
+    const v = rule.rules[key];
+    if (v === undefined) { missing.push({ i, key }); next[i] = "?"; } else next[i] = v;
+  }
+  return { next, missing };
+}
+
+function initial(n) { return Array.from({ length: n }, (_, i) => i === 0 ? GENERAL : QUIET); }
+function limitFor(n) { return Math.max(4 * n + 20, 50); }
+
+// 判定: 全F → 成功、一部F → 失敗、未定義 → 失敗
+function judge(c, t, missing) {
+  if (missing.length) return { kind: "undefined", t, info: missing };
+  const f = c.filter(x => x === FIRE).length;
+  if (f === c.length) return { kind: "fire", t };
+  if (f > 0) return { kind: "partial", t, info: f };
+  return null;
+}
+
+function simulate(n) {
+  let c = initial(n), t = 0;
+  if (n === 1) return { kind: "note", t: 0 };
+  while (t < limitFor(n)) {
+    const { next, missing } = stepConfig(c);
+    t++; c = next;
+    const r = judge(c, t, missing);
+    if (r) return r;
+  }
+  return { kind: "limit", t };
+}
+
+function reset() {
+  stop();
+  const n = Math.max(1, Math.min(200, parseInt($("n").value) || 2));
+  $("n").value = n;
+  history = [initial(n)];
+  result = null;
+  render();
+}
+
+function doStep() {
+  if (result) return false;
+  const n = history[0].length;
+  const cur = history[history.length - 1];
+  const { next, missing } = stepConfig(cur);
+  history.push(next);
+  const t = history.length - 1;
+  result = judge(next, t, missing) || (t >= limitFor(n) ? { kind: "limit", t } : null);
+  return !result;
+}
+
+function play() {
+  if (timer) { stop(); return; }
+  if (result) reset();
+  $("play").textContent = "⏸ 一時停止";
+  const tick = () => {
+    const cont = doStep(); render();
+    if (!cont) { stop(); return; }
+    timer = setTimeout(tick, 1000 / parseInt($("speed").value));
+  };
+  timer = setTimeout(tick, 0);
+}
+function stop() { clearTimeout(timer); timer = null; $("play").textContent = "▶ 再生"; }
+
+function statusText() {
+  const t = history.length - 1, n = history[0].length;
+  if (!result) return { text: `t = ${t}`, cls: "" };
+  const opt = 2 * n - 2;
+  switch (result.kind) {
+    case "fire": return { text: `t = ${t}：全 ${n} セルが同時に発火 ✔ ${t === opt ? "（最小時間 2n−2）" : `（最小時間 ${opt}）`}`, cls: "ok" };
+    case "partial": return { text: `t = ${t}：一部のセル（${result.info}/${n}）だけが発火 ✘`, cls: "err" };
+    case "undefined": return { text: `t = ${t}：未定義の遷移 ${[...new Set(result.info.map(m => m.key))].join(", ")} ✘`, cls: "err" };
+    case "limit": return { text: `t = ${t}：上限ステップまでに発火せず ✘`, cls: "err" };
+  }
+}
+
+function render() {
+  const cs = parseInt($("cellSize").value);
+  const n = history[0].length, rows = history.length;
+  const pad = 30, top = 18;
+  const dpr = window.devicePixelRatio || 1;
+  const w = pad + n * cs + 4, h = top + rows * cs + 4;
+  cv.width = w * dpr; cv.height = h * dpr; cv.style.width = w + "px"; cv.style.height = h + "px";
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const css = getComputedStyle(document.documentElement);
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = css.getPropertyValue("--muted");
+  ctx.font = `${Math.min(11, cs)}px ui-monospace, Consolas, monospace`;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  const labelEvery = cs < 12 ? 5 : 1;
+  for (let i = 0; i < n; i++) if ((i + 1) % labelEvery === 0 || i === 0)
+    ctx.fillText(i + 1, pad + i * cs + cs / 2, top / 2);
+  ctx.textAlign = "right";
+  const rowEvery = cs < 12 ? 5 : 1;
+  for (let t = 0; t < rows; t++) if (t % rowEvery === 0) ctx.fillText(t, pad - 4, top + t * cs + cs / 2);
+
+  const showText = cs >= 14;
+  ctx.textAlign = "center";
+  ctx.font = `bold ${Math.floor(cs * 0.55)}px ui-monospace, Consolas, monospace`;
+  for (let t = 0; t < rows; t++) {
+    const c = history[t];
+    for (let i = 0; i < n; i++) {
+      const s = c[i], x = pad + i * cs, y = top + t * cs;
+      ctx.fillStyle = s === "?" ? "#000" : (colors[s] || "#888");
+      ctx.fillRect(x, y, cs - (cs > 8 ? 1 : 0), cs - (cs > 8 ? 1 : 0));
+      if (showText) {
+        ctx.fillStyle = s === "Q" ? "#555" : "#fff";
+        ctx.fillText(s, x + cs / 2, y + cs / 2 + 1);
+      }
+    }
+  }
+  const st = statusText();
+  $("status").textContent = st.text;
+  $("status").className = "status " + st.cls;
+  cv._geom = { pad, top, cs, n, rows };
+  // 最新行が見えるようにスクロール
+  const wrap = $("diagramWrap");
+  if (timer) wrap.scrollTop = wrap.scrollHeight;
+}
+
+cv.addEventListener("mousemove", e => {
+  const g = cv._geom; if (!g) return;
+  const r = cv.getBoundingClientRect();
+  const i = Math.floor((e.clientX - r.left - g.pad) / g.cs);
+  const t = Math.floor((e.clientY - r.top - g.top) / g.cs);
+  if (i < 0 || i >= g.n || t < 0 || t >= g.rows) { $("hover").textContent = ""; return; }
+  let msg = `t=${t}, セル${i + 1}: ${history[t][i]}`;
+  if (t > 0) {
+    const p = history[t - 1];
+    const key = (i ? p[i-1] : BOUNDARY) + p[i] + (i < g.n - 1 ? p[i+1] : BOUNDARY);
+    msg += `　← ルール ${key} → ${rule.rules[key] ?? "（未定義）"}`;
+  }
+  $("hover").textContent = msg;
+});
+cv.addEventListener("mouseleave", () => $("hover").textContent = "");
+
+function verify() {
+  const a = parseInt($("vFrom").value), b = parseInt($("vTo").value);
+  const rows = [];
+  for (let n = Math.max(1, a); n <= Math.min(b, 500); n++) {
+    const r = simulate(n);
+    let txt, cls;
+    if (r.kind === "fire") { txt = `成功 t=${r.t}` + (r.t === 2 * n - 2 ? "（最小）" : ""); cls = "ok"; }
+    else if (r.kind === "partial") { txt = `一部発火 t=${r.t}`; cls = "err"; }
+    else if (r.kind === "undefined") { txt = `未定義 ${r.info[0].key} t=${r.t}`; cls = "err"; }
+    else if (r.kind === "note") { txt = "n=1 は対象外"; cls = ""; }
+    else { txt = `発火せず（t≤${r.t}）`; cls = "err"; }
+    rows.push(`<tr><td><a data-n="${n}">${n}</a></td><td class="${cls}">${txt}</td></tr>`);
+  }
+  $("verifyOut").innerHTML = `<table><tr><th>n</th><th>結果</th></tr>${rows.join("")}</table>`;
+}
+$("verifyOut").addEventListener("click", e => {
+  const n = e.target.dataset && e.target.dataset.n;
+  if (n) { $("n").value = n; reset(); runAll(); }
+});
+
+function runAll() { stop(); if (result) reset(); while (doStep()); render(); }
+
+function loadRuleText(text) {
+  try {
+    const obj = JSON.parse(text);
+    if (!obj.rules || typeof obj.rules !== "object") throw new Error("rules がありません");
+    for (const k of Object.keys(obj.rules)) if (k.length !== 3) throw new Error(`キー長が3でない: ${k}`);
+    if (!Array.isArray(obj.states)) {
+      obj.states = [...new Set(Object.keys(obj.rules).join("").replace(/#/g, "") + Object.values(obj.rules).join(""))];
+    }
+    rule = obj;
+    $("ruleInfo").textContent = `状態数 ${rule.states.length}、ルール数 ${Object.keys(rule.rules).length}`;
+    $("ruleInfo").style.color = "";
+    setupColors(); reset(); $("verifyOut").innerHTML = "";
+  } catch (err) {
+    $("ruleInfo").textContent = "読込エラー: " + err.message;
+    $("ruleInfo").style.color = "var(--err)";
+  }
+}
+
+$("ruleFile").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const text = await f.text();
+  $("ruleText").value = text; loadRuleText(text);
+});
+$("applyRule").onclick = () => loadRuleText($("ruleText").value);
+$("play").onclick = play;
+$("step").onclick = () => { stop(); if (result) return; doStep(); render(); };
+$("runAll").onclick = runAll;
+$("reset").onclick = reset;
+$("verify").onclick = verify;
+$("n").addEventListener("change", reset);
+$("speed").addEventListener("input", e => $("speedVal").textContent = e.target.value);
+$("cellSize").addEventListener("input", e => { $("cellVal").textContent = e.target.value; render(); });
+
+$("ruleText").value = JSON.stringify(DEFAULT_RULE, null, 2);
+loadRuleText($("ruleText").value);
+verify();
+</script>
+</body>
+</html>
