@@ -31,3 +31,10 @@
 {"cube": {"#GQ": "G", "GQQ": "G", "#GG": "Q"}, "結果": "UNSAT", "秒": 546.2}
 {"cube": {"#GQ": "G", "GQQ": "G", "#GG": "B"}, "結果": "TIMEOUT", "秒": 600.0}
 {"cube": {"#GQ": "G", "GQQ": "G", "#GG": "B", "GGQ": "G"}, "結果": "UNSAT", "秒": 0.3}
+{"cube": {"#GQ": "G", "GQQ": "G", "#GG": "B", "GGQ": "A"}, "結果": "UNSAT", "秒": 339.3}
+{"cube": {"#GQ": "G", "GQQ": "G", "#GG": "B", "GGQ": "Q"}, "結果": "TIMEOUT", "秒": 600.0}
+{"cube": {"#GQ": "G", "GQQ": "G", "#GG": "B", "GGQ": "B"}, "結果": "TIMEOUT", "秒": 600.0}
+{"cube": {"#GQ": "G", "GQQ": "G", "#GG": "B", "GGQ": "Q", "#BQ": "G"}, "結果": "UNSAT", "秒": 217.4}
+{"cube": {"#GQ": "G", "GQQ": "G", "#GG": "B", "GGQ": "Q", "#BQ": "B"}, "結果": "TIMEOUT", "秒": 600.0}
+{"cube": {"#GQ": "G", "GQQ": "G", "#GG": "B", "GGQ": "B", "#BB": "B"}, "結果": "TIMEOUT", "秒": 600.0}
+{"cube": {"#GQ": "G", "GQQ": "G", "#GG": "B", "GGQ": "Q", "#BQ": "A"}, "結果": "TIMEOUT", "秒": 600.0}
