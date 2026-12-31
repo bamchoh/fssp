@@ -2,7 +2,7 @@
 
 CNF は selfcopy_free.py と同じ（扇の配置、長さ 2..L の同期、長さ n0 以上の写し（幅3）、長さ M まで）。
 枝は、半直線を計算して最初に出会う未定義の遷移の値（Q・G・A・B）で分ける。必ず使われる遷移なので、F の場合は考えなくてよい。
-使い方: python fan_cubes.py run 扇 w 印の状態 n0 L M KISSAT workers 1件の秒 全体の秒 名前 [--first 枝の数]
+使い方: python fan_cubes.py run 扇 w 印の状態 n0 L M KISSAT workers 1件の秒 全体の秒 名前 [--first 枝の数] [--from 同期を課す最短の長さ]
         python fan_cubes.py est 扇 w 印の状態 n0 L M KISSAT workers 1件の秒 全体の秒 名前
   run: 名前.jsonl に1件ずつ結果を追記し、同じ名前で再実行すると続きから始める。SAT が出たら止めずに記録する。
   est: 無作為に枝をたどり、run にかかる計算時間（1コア）を見積もる。
@@ -14,8 +14,8 @@ from selfcopy_free import Enc, PFUN, ST
 NM = 'QGAB'
 
 
-def setup(fan, w, marks, n0, L, M):
-    e = Enc(4, PFUN['half'], 3, n0, L, M, chain=False, sym='-' not in marks)
+def setup(fan, w, marks, n0, L, M, first=2):
+    e = Enc(4, PFUN['half'], 3, n0, L, M, chain=False, sym='-' not in marks, first=first)
     e.fan(fan, w, marks)
     return e
 
@@ -64,7 +64,8 @@ def split(cube, D):
 def main():
     mode, fan, w, marks, n0, L, M, kissat, workers, T, total, name = sys.argv[1:13]
     w, n0, L, M, workers, T, total = map(int, (w, n0, L, M, workers, T, total))
-    job = Job(setup(fan, w, marks, n0, L, M), kissat)
+    f2 = int(sys.argv[sys.argv.index('--from') + 1]) if '--from' in sys.argv else 2
+    job = Job(setup(fan, w, marks, n0, L, M, f2), kissat)
     t0 = time.time()
     if mode == 'est':
         def probe(seed):
@@ -125,7 +126,7 @@ def main():
                 cube = busy.pop(x); s, t, rule = x.result()
                 f.write(json.dumps({'cube': cube, '結果': s, '秒': round(t, 1), **({'rule': rule} if rule else {})}, ensure_ascii=False) + '\n'); f.flush()
                 finish(cube, s)
-    print('全部解いた' if not todo else f'途中（残り {len(todo)} 枝以上）', ' '.join(sys.argv[2:8]), cnt, f'{time.time() - t0:.0f}s', flush=True)
+    print('全部解いた' if not todo else f'途中（残り {len(todo)} 枝以上）', ' '.join(sys.argv[2:8]), f'同期は{f2}から', cnt, f'{time.time() - t0:.0f}s', flush=True)
 
 
 if __name__ == '__main__':
