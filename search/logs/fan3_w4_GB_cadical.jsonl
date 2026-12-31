@@ -1,0 +1,33 @@
+{"cube": {"#GQ": "Q", "GQQ": "B", "#QB": "Q"}, "結果": "UNSAT", "秒": 0.2}
+{"cube": {"#GQ": "Q", "GQQ": "B", "#QB": "A"}, "結果": "UNSAT", "秒": 0.2}
+{"cube": {"#GQ": "Q", "GQQ": "B", "#QB": "B"}, "結果": "UNSAT", "秒": 0.2}
+{"cube": {"#GQ": "Q", "GQQ": "B", "#QB": "G"}, "結果": "UNSAT", "秒": 0.2}
+{"cube": {"#GQ": "Q", "GQQ": "A", "#QA": "B"}, "結果": "UNSAT", "秒": 0.1}
+{"cube": {"#GQ": "Q", "GQQ": "A", "#QA": "G"}, "結果": "UNSAT", "秒": 0.1}
+{"cube": {"#GQ": "Q", "GQQ": "A", "#QA": "A"}, "結果": "UNSAT", "秒": 0.1}
+{"cube": {"#GQ": "Q", "GQQ": "A", "#QA": "Q"}, "結果": "UNSAT", "秒": 0.1}
+{"cube": {"#GQ": "Q", "GQQ": "G", "#QG": "A"}, "結果": "UNSAT", "秒": 0.2}
+{"cube": {"#GQ": "Q", "GQQ": "G", "#QG": "G"}, "結果": "UNSAT", "秒": 0.2}
+{"cube": {"#GQ": "Q", "GQQ": "Q", "#QQ": "B"}, "結果": "UNSAT", "秒": 0.1}
+{"cube": {"#GQ": "Q", "GQQ": "Q", "#QQ": "A"}, "結果": "UNSAT", "秒": 0.1}
+{"cube": {"#GQ": "Q", "GQQ": "Q", "#QQ": "G"}, "結果": "UNSAT", "秒": 0.1}
+{"cube": {"#GQ": "Q", "GQQ": "Q", "#QQ": "Q"}, "結果": "UNSAT", "秒": 0.1}
+{"cube": {"#GQ": "B", "GQQ": "B"}, "結果": "UNSAT", "秒": 0.1}
+{"cube": {"#GQ": "B", "GQQ": "A"}, "結果": "UNSAT", "秒": 0.1}
+{"cube": {"#GQ": "B", "GQQ": "Q"}, "結果": "UNSAT", "秒": 0.1}
+{"cube": {"#GQ": "A", "GQQ": "B"}, "結果": "UNSAT", "秒": 0.1}
+{"cube": {"#GQ": "A", "GQQ": "A"}, "結果": "UNSAT", "秒": 0.1}
+{"cube": {"#GQ": "A", "GQQ": "G"}, "結果": "UNSAT", "秒": 0.1}
+{"cube": {"#GQ": "A", "GQQ": "Q"}, "結果": "UNSAT", "秒": 0.1}
+{"cube": {"#GQ": "G", "GQQ": "B"}, "結果": "UNSAT", "秒": 0.1}
+{"cube": {"#GQ": "G", "GQQ": "A"}, "結果": "UNSAT", "秒": 0.1}
+{"cube": {"#GQ": "Q", "GQQ": "G", "#QG": "Q"}, "結果": "UNSAT", "秒": 355.2}
+{"cube": {"#GQ": "G", "GQQ": "Q"}, "結果": "UNSAT", "秒": 0.1}
+{"cube": {"#GQ": "B", "GQQ": "G"}, "結果": "UNSAT", "秒": 409.1}
+{"cube": {"#GQ": "Q", "GQQ": "G", "#QG": "B"}, "結果": "UNSAT", "秒": 585.1}
+{"cube": {"#GQ": "G", "GQQ": "G"}, "結果": "TIMEOUT", "秒": 600.0}
+{"cube": {"#GQ": "G", "GQQ": "G", "#GG": "G"}, "結果": "UNSAT", "秒": 38.0}
+{"cube": {"#GQ": "G", "GQQ": "G", "#GG": "A"}, "結果": "UNSAT", "秒": 436.8}
+{"cube": {"#GQ": "G", "GQQ": "G", "#GG": "Q"}, "結果": "UNSAT", "秒": 546.2}
+{"cube": {"#GQ": "G", "GQQ": "G", "#GG": "B"}, "結果": "TIMEOUT", "秒": 600.0}
+{"cube": {"#GQ": "G", "GQQ": "G", "#GG": "B", "GGQ": "G"}, "結果": "UNSAT", "秒": 0.3}
