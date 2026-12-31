@@ -1,0 +1,41 @@
+{"cube": {"#GQ": "Q", "GQQ": "B", "#QB": "Q"}, "結果": "UNSAT", "秒": 0.5}
+{"cube": {"#GQ": "Q", "GQQ": "B", "#QB": "A"}, "結果": "UNSAT", "秒": 0.5}
+{"cube": {"#GQ": "Q", "GQQ": "B", "#QB": "G"}, "結果": "UNSAT", "秒": 0.5}
+{"cube": {"#GQ": "Q", "GQQ": "B", "#QB": "B"}, "結果": "UNSAT", "秒": 0.6}
+{"cube": {"#GQ": "Q", "GQQ": "A", "#QA": "A"}, "結果": "UNSAT", "秒": 0.4}
+{"cube": {"#GQ": "Q", "GQQ": "A", "#QA": "G"}, "結果": "UNSAT", "秒": 0.4}
+{"cube": {"#GQ": "Q", "GQQ": "A", "#QA": "B"}, "結果": "UNSAT", "秒": 0.5}
+{"cube": {"#GQ": "Q", "GQQ": "A", "#QA": "Q"}, "結果": "UNSAT", "秒": 0.5}
+{"cube": {"#GQ": "Q", "GQQ": "G", "#QG": "G"}, "結果": "UNSAT", "秒": 0.6}
+{"cube": {"#GQ": "Q", "GQQ": "G", "#QG": "A"}, "結果": "UNSAT", "秒": 0.7}
+{"cube": {"#GQ": "Q", "GQQ": "Q", "#QQ": "B"}, "結果": "UNSAT", "秒": 0.4}
+{"cube": {"#GQ": "Q", "GQQ": "Q", "#QQ": "A"}, "結果": "UNSAT", "秒": 0.4}
+{"cube": {"#GQ": "Q", "GQQ": "Q", "#QQ": "G"}, "結果": "UNSAT", "秒": 0.4}
+{"cube": {"#GQ": "Q", "GQQ": "Q", "#QQ": "Q"}, "結果": "UNSAT", "秒": 0.4}
+{"cube": {"#GQ": "B", "GQQ": "B"}, "結果": "UNSAT", "秒": 0.4}
+{"cube": {"#GQ": "B", "GQQ": "A"}, "結果": "UNSAT", "秒": 0.4}
+{"cube": {"#GQ": "B", "GQQ": "Q"}, "結果": "UNSAT", "秒": 0.4}
+{"cube": {"#GQ": "A", "GQQ": "B"}, "結果": "UNSAT", "秒": 0.4}
+{"cube": {"#GQ": "A", "GQQ": "A"}, "結果": "UNSAT", "秒": 0.4}
+{"cube": {"#GQ": "A", "GQQ": "G"}, "結果": "UNSAT", "秒": 0.8}
+{"cube": {"#GQ": "A", "GQQ": "Q"}, "結果": "UNSAT", "秒": 0.5}
+{"cube": {"#GQ": "G", "GQQ": "B"}, "結果": "UNSAT", "秒": 0.4}
+{"cube": {"#GQ": "G", "GQQ": "A"}, "結果": "UNSAT", "秒": 0.5}
+{"cube": {"#GQ": "B", "GQQ": "G"}, "結果": "UNSAT", "秒": 112.6}
+{"cube": {"#GQ": "G", "GQQ": "Q"}, "結果": "UNSAT", "秒": 0.3}
+{"cube": {"#GQ": "G", "GQQ": "G"}, "結果": "UNSAT", "秒": 134.0}
+{"cube": {"#GQ": "Q", "GQQ": "G", "#QG": "B"}, "結果": "UNSAT", "秒": 155.4}
+{"cube": {"#GQ": "Q", "GQQ": "G", "#QG": "Q"}, "結果": "TIMEOUT", "秒": 300.0}
+{"cube": {"#GQ": "Q", "GQQ": "G", "#QG": "Q", "QGQ": "Q"}, "結果": "UNSAT", "秒": 0.5}
+{"cube": {"#GQ": "Q", "GQQ": "G", "#QG": "Q", "QGQ": "B"}, "結果": "UNSAT", "秒": 0.6}
+{"cube": {"#GQ": "Q", "GQQ": "G", "#QG": "Q", "QGQ": "G"}, "結果": "UNSAT", "秒": 0.7}
+{"cube": {"#GQ": "Q", "GQQ": "G", "#QG": "Q", "QGQ": "A"}, "結果": "TIMEOUT", "秒": 300.0}
+{"cube": {"#GQ": "Q", "GQQ": "G", "#QG": "Q", "QGQ": "A", "#QA": "Q"}, "結果": "UNSAT", "秒": 0.4}
+{"cube": {"#GQ": "Q", "GQQ": "G", "#QG": "Q", "QGQ": "A", "#QA": "A"}, "結果": "TIMEOUT", "秒": 300.0}
+{"cube": {"#GQ": "Q", "GQQ": "G", "#QG": "Q", "QGQ": "A", "#QA": "G"}, "結果": "TIMEOUT", "秒": 300.1}
+{"cube": {"#GQ": "Q", "GQQ": "G", "#QG": "Q", "QGQ": "A", "#QA": "B"}, "結果": "TIMEOUT", "秒": 300.1}
+{"cube": {"#GQ": "Q", "GQQ": "G", "#QG": "Q", "QGQ": "A", "#QA": "A", "QAG": "A"}, "結果": "UNSAT", "秒": 0.6}
+{"cube": {"#GQ": "Q", "GQQ": "G", "#QG": "Q", "QGQ": "A", "#QA": "A", "QAG": "B"}, "結果": "TIMEOUT", "秒": 300.0}
+{"cube": {"#GQ": "Q", "GQQ": "G", "#QG": "Q", "QGQ": "A", "#QA": "G", "QAG": "B"}, "結果": "TIMEOUT", "秒": 300.0}
+{"cube": {"#GQ": "Q", "GQQ": "G", "#QG": "Q", "QGQ": "A", "#QA": "B", "QAG": "B"}, "結果": "TIMEOUT", "秒": 300.0}
+{"cube": {"#GQ": "Q", "GQQ": "G", "#QG": "Q", "QGQ": "A", "#QA": "B", "QAG": "A"}, "結果": "TIMEOUT", "秒": 300.0}
