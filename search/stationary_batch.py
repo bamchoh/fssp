@@ -15,8 +15,10 @@ from stationary_germ import members, selectors
 S = {}
 
 
-def init(N, I, QS, NMAX, budget):
-    e = Enc(4, None, 0, 0, N, N, sym=False, copy=False)
+def init(N, I, QS, NMAX, budget, M0=0, fan=None):
+    e = Enc(4, None, 0, 0, N, max(N, M0), sym=False, copy=False)
+    if fan:
+        e.fan(*fan)
     U = lambda s, i: WALL if i == 0 else 'F' if s == i else ('u', s, i)
     sel = {}
 
@@ -44,7 +46,7 @@ def init(N, I, QS, NMAX, budget):
     for i in range(2, I + 1):
         for a in range(4):
             guarded((3, i, a), lambda: e.differ(U(1, i), ('c', a)))
-    S.update(s=Solver('cadical195' if not budget else 'glucose42', bootstrap_with=e.cl), T=e.T, sel=sel, I=I, QS=sorted(QS, reverse=True), NMAX=NMAX, budget=budget)
+    S.update(N=N, s=Solver('cadical195' if not budget else 'glucose42', bootstrap_with=e.cl), T=e.T, sel=sel, I=I, QS=sorted(QS, reverse=True), NMAX=NMAX, budget=budget)
     S['lib'] = ctypes.CDLL(os.path.abspath('libhstrip.so'))
 
 

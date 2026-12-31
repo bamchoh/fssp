@@ -1,0 +1,15 @@
+none 0 0 10 24 --fan 634 3 G SAT 15s
+half 3 12 14 26 --fan 634 3 G TIMEOUT 50s
+half 3 12 16 30 --fan 634 3 G TIMEOUT 50s
+half 3 12 20 38 --fan 634 3 G TIMEOUT 50s
+half 3 12 16 30 --fan 634 6 G TIMEOUT 50s
+half 3 12 16 30 --fan 3 5 G TIMEOUT 50s
+half 3 12 20 38 --fan 634 6 G TIMEOUT 50s
+half 3 12 16 30 --fan 464 5 G TIMEOUT 50s
+none 0 0 11 40 --fan 634 3 G SAT 8s
+none 0 0 10 24 --fan 464 5 G TIMEOUT 50s
+none 0 0 10 30 --fan 3 5 G TIMEOUT 50s
+half 3 20 24 46 --fan 634 3 G TIMEOUT 50s
+none 0 0 10 40 --fan 3 3 G TIMEOUT 550s
+none 0 0 10 40 --fan 464 4 G TIMEOUT 550s
+none 0 0 11 40 --fan 3 5 G TIMEOUT 550s

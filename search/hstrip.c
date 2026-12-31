@@ -15,6 +15,20 @@ int strip(const unsigned char*T,int D,int W,unsigned char*O){
     for(int i=1;i<=W&&t+i<=D;i++)O[(size_t)(t+i)*(W+1)+i]=i<=t+1?y[i]:0;
     unsigned char*z=x;x=y;y=z;}
   free(fx);free(fy);(void)D0;return D;}
+// 反斜線 D までに使う遷移に印を付ける。扇の位置 M（反斜線 d のセル i が M[d*(D+1)+i]、2 は条件なし）と食い違うか、
+// 未定義・F が出たら、その反斜線までで止める。最初の未定義の近傍+1 を used[100] に入れる（なければ 0）。戻り値は最後まで進めた反斜線。反斜線の順に調べる（メモリ O(D)）。
+int walk(const unsigned char*T,const unsigned char*mark,int D,const unsigned char*M,int MD,unsigned char*used){
+  unsigned char*a=calloc(D+8,1),*b=calloc(D+8,1),*c=calloc(D+8,1),*fa=a,*fb=b,*fc=c;   // d-2, d-1, d
+  b[1]=1;int d;                                    // 反斜線 1: (0,1)=G
+  for(d=2;d<=D;d++){int bad=0,top=(d+1)/2;          // i <= t+1
+    memset(c+top+1,0,d-top+2>0?(d-top+2<D+7-top?d-top+2:D+7-top):0);
+    for(int i=top;i>=1;i--){int t=d-i;if(t==0){c[i]=i==1;continue;}
+      int k=((i==1?4:a[i-1])*16+b[i]*4+c[i+1])&127;used[k]=1;unsigned char v=T[k];
+      if(v>3){used[k]=v!=99;used[100]=v==99?k+1:0;bad=1;break;}
+      c[i]=v;if(M&&d<=MD&&M[d*(MD+1)+i]<2&&mark[v]!=M[d*(MD+1)+i]){bad=1;break;}}
+    if(bad)break;
+    unsigned char*z=a;a=b;b=c;c=z;}
+  free(fa);free(fb);free(fc);return d-1;}
 static int code(char x){return strchr("QGAB#",x)-"QGAB#";}
 int main(int n,char**v){
   if(n<5)return 1;

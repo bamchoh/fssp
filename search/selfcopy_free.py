@@ -8,7 +8,7 @@
   (4) 反射の鎖（Giam Lemma 2.4）: 反斜線 t+i = 2n-1 で C_n と半直線は異なる（--nochain で外す）
   (6) PUMP（Giam Lemma 3.3）: n < n' <= M の右端が、発火までに同じ入力を受け取ることはない（--nopump で外す）
   (5) A/B の入れ替え対称性（--nosym で外す）
-使い方: python selfcopy_free.py OUT.cnf half|twothirds G N0 L M [--k 非発火状態数] [--fix rule.json] [--germ IDX] [--nochain] [--nosym] [--nopump] [--first n]
+使い方: python selfcopy_free.py OUT.cnf half|twothirds G N0 L M [--k 非発火状態数] [--fix rule.json] [--germ IDX] [--fan 634|3|464 セル 状態] [--nochain] [--nosym] [--nopump] [--first n]
 """
 import argparse, itertools, json, os
 
@@ -169,6 +169,21 @@ class Enc:
             if tuple(map(c, k)) in self.T:
                 self.cl.append([self.T[tuple(map(c, k))][c(v)]])
 
+    def fan(self, name, w, marks):
+        """半直線のセル w 以降で、既知の扇（logs/fan_masks.json）の G の位置にちょうど marks の状態が来る（反斜線 2M まで）。"""
+        here = os.path.dirname(os.path.abspath(__file__))
+        with open(os.path.join(here, 'logs', 'fan_masks.json'), encoding='utf-8') as f:
+            G = json.load(f)[name]['G']
+        S = {ST[c] for c in marks}
+        for d in range(2, 2 * self.M + 1):
+            for i in range(w, d):
+                t = d - i
+                if i > t + 1:
+                    continue
+                for v, x in self.lits(self.half(t, i)):
+                    if (v in S) != (G[t][i - 1] == '1'):
+                        self.cl.append([-x] if x else [])
+
     def write(self, path):
         with open(path, 'w') as f:
             f.write(f'p cnf {self.nv} {len(self.cl)}\n')
@@ -193,6 +208,7 @@ def build(argv=None):
         ap.add_argument(x, type=int)
     ap.add_argument('--k', type=int, default=4)
     ap.add_argument('--first', type=int, default=2)
+    ap.add_argument('--fan', nargs=3, metavar=('扇', 'セル', '状態'), help='例: --fan 634 3 G');
     ap.add_argument('--fix'); ap.add_argument('--cube', help='遷移の列 "#GQQ GQQG ..." を固定（対称性の節は残す）'); ap.add_argument('--germ', type=int)
     ap.add_argument('--nochain', action='store_true'); ap.add_argument('--nosym', action='store_true')
     ap.add_argument('--nopump', action='store_true')
@@ -201,6 +217,8 @@ def build(argv=None):
     if a.fix:
         with open(a.fix, encoding='utf-8') as f:
             e.fix(json.load(f)['rules'])
+    if a.fan:
+        e.fan(a.fan[0], int(a.fan[1]), a.fan[2])
     if a.cube:
         e.fix({x[:3]: x[3] for x in a.cube.split()})
     if a.germ is not None:
