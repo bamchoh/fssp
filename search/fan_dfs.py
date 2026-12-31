@@ -1,13 +1,15 @@
 """既知の扇の印の配置を持つ半直線を全部数え上げ、自己コピー構造（1/2 型・2/3 型）が矛盾するかを確かめる。
 
-半直線を反斜線の順に計算し、未定義の遷移に出会うたびに Q・G・A・B で分岐する。枝を切る条件:
+半直線を反斜線の順に計算し、入力がすべてわかっている未定義の遷移（必ず使われる）のうち、残る値が一番少ないもので分岐する。
+印の状態は1つだけ（扇の印のセルは、入力がわからなくてもその状態と決まる）。枝を切る条件:
   - セル w 以降で、印の状態の配置が既知の扇（logs/fan_masks.json）と食い違う
   - 長さ 2..N の同期（と半直線の反斜線 2*M0 までの扇の配置、反射の鎖、PUMP）が、そこまでの遷移と矛盾する（SAT。矛盾3000回までに決まらなければ切らない）
   - 半直線が反斜線 8q まで決まったら、stationary_batch.py の検査（セル I まで）で矛盾する。この枝で否定されるのは、
     長さ q 以下から始まる幅 q-I 以下の写しだけ（使った q ごとに数える）。反斜線 2*NMAX まで決まれば末端とする
 印の状態に A・B の片方だけを使わない限り、A が B より先に現れるものだけを調べる。
 使い方: python fan_dfs.py 扇 w 印の状態 N I q[,q...] NMAX M0 workers 制限秒 [OUT [STATE]]   （扇は 634|3|464。libhstrip.so をカレントディレクトリに置く）
-STATE があれば、残りの枝を保存し、次回はそこから続ける（OUT には追記する）。OUT には、最後まで矛盾しなかった半直線の遷移を書く。
+STATE があれば、残りの枝を保存し、次回はそこから続ける（OUT には追記する）。印の状態を「G-B」と書くと、セル w 以降に B が現れないものに限る。
+OUT には、最後まで矛盾しなかった半直線の遷移を書く。
 """
 import ctypes, json, multiprocessing as mp, os, sys, time
 import numpy as np
@@ -40,11 +42,13 @@ def big_mask(name, D):
     return M
 
 
-def init(name, w, marks, N, I, q, NMAX, M0):
+def init(name, w, marks, N, I, q, NMAX, M0, start=0):
     M = big_mask(name, MD); M[:, :w] = 2
-    sb.init(N, I, q, NMAX, 1, M0, (name, w, marks))
-    W.update(M=M, mark=np.array([c in marks for c in 'QGAB'], np.uint8), sym=len({'A', 'B'} & set(marks)) != 1,
-             lib=sb.S['lib'], s=sb.S['s'], T=sb.S['T'], sel=sb.S['sel'], I=I, Q=sorted(q, reverse=True), NMAX=NMAX)
+    sb.init(N, I, q, NMAX, 1, M0, (name, w, marks), start)
+    mk, _, no = marks.partition('-')
+    W.update(M=M, mark=np.array([2 if c in no else c in mk for c in 'QGAB'], np.uint8), sym=len({'A', 'B'} & set(marks)) != 1,
+             lib=sb.S['lib'], s=sb.S['s'], T=sb.S['T'], sel=sb.S['sel'], I=I, Q=sorted(q, reverse=True), NMAX=NMAX,
+             g='QGAB'.index(mk), look=12, probe=100, budget=3000)
 
 
 def solve(A, budget):
@@ -53,32 +57,52 @@ def solve(A, budget):
     return W['s'].solve_limited(assumptions=A)
 
 
+def ptr(x):
+    return x.ctypes.data_as(P)
+
+
 def expand(g):
     """g: 遷移の組 ((近傍の番号, 値), ...)。戻り値: ('dead', 理由) / ('left', g) / ('kids', [...])"""
     T = np.full(128, 99, np.uint8); T[0] = 0
     for k, v in g:
         T[k] = v
-    used = np.zeros(128, np.uint8)
-    D = 2 * W['NMAX']
-    d = W['lib'].walk(T.ctypes.data_as(P), W['mark'].ctypes.data_as(P), D, W['M'].ctypes.data_as(P), MD, used.ctypes.data_as(P))
-    if d < D and not used[100]:
+    given = T.copy()
+    keys, full = np.zeros(64, np.int32), np.zeros(1, np.int32)
+    n = W['lib'].frontier(ptr(T), ptr(W['mark']), W['g'], MD, ptr(W['M']), MD, ptr(keys), 64, ptr(full))
+    if n < 0:
         return 'dead', '扇の配置'
+    g += tuple((int(k), int(T[k])) for k in np.flatnonzero(T != given))      # 扇の配置から決まった遷移
     A = [W['T'][KEY[k]][v] for k, v in g]
-    # 決まっている範囲で使える最大の q で、写しの条件を課す（長さ 4q まで使えるもの）
-    q = next((q for q in W['Q'] if 8 * q <= d), 0)
-    C = []
-    if q:
+    D, d, C, q = 2 * W['NMAX'], 0, [], 0
+    if n == 0:                                                              # 反斜線 MD まで決まった
+        used = np.zeros(128, np.uint8)
+        d = W['lib'].walk(ptr(T), ptr(W['mark']), D, ptr(W['M']), MD, ptr(used))
+        if d < D and not used[100]:
+            return 'dead', '扇の配置'
+        keys[0], n = int(used[100]) - 1, d < D
+        q = next((q for q in W['Q'] if 8 * q <= d), 0)
         H = np.empty((d + 1, W['I'] + 1), np.uint8)
-        W['lib'].strip(T.ctypes.data_as(P), d, W['I'], H.ctypes.data_as(P))
+        W['lib'].strip(ptr(T), d, W['I'], ptr(H))
         C = [W['sel'][k] for k in set.intersection(*(selectors(H, np.array(members(PFUN[y], q, d // 2)), W['I']) for y in ('half', 'twothirds')))]
-    r = solve(A + C, 100000 if d == D else 3000)
+    r = solve(A + C, 100000 if d == D else W['budget'])
     if r is False:
-        return 'dead', f'写し q={q}' if q and solve(A, 3000) is not False else '同期'
+        return 'dead', f'写し q={q}' if C and solve(A, W['budget']) is not False else '同期'
     if d == D:
         return 'left', g
     vals = {v for _, v in g}
-    ok = [0, 1, 2, 3] if not W['sym'] or 2 in vals else [0, 1, 2]
-    return 'kids', [g + ((int(used[100]) - 1, v),) for v in ok]
+    base = [0, 1, 2, 3] if not W['sym'] or vals & {2, 3} else [0, 1, 2]
+    best = None
+    for k in keys[:min(int(n), W['look'])]:                       # 残る値が一番少ない遷移で分岐する
+        ok = [v for v in base if W['s'].propagate(A + [W['T'][KEY[int(k)]][v]])[0]]
+        if len(ok) > 1 and n > 1:
+            ok = [v for v in ok if solve(A + [W['T'][KEY[int(k)]][v]], W['probe']) is not False]
+        if best is None or len(ok) < len(best[1]):
+            best = int(k), ok
+        if len(ok) <= 1:
+            break
+    if not best[1]:
+        return 'dead', '同期（先読み）'
+    return 'kids', [g + ((best[0], v),) for v in best[1]]
 
 
 def work(a):

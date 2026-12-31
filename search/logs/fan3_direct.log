@@ -1,0 +1,10 @@
+none 0 0 10 40 --fan 3 3 G-B UNSAT 2s
+none 0 0 10 40 --fan 3 4 G-B SAT 74s
+none 0 0 10 40 --fan 464 6 G-B UNSAT 4s
+half 3 12 12 23 --fan 3 4 G-B TIMEOUT 270s
+half 3 12 12 23 --fan 3 3 G TIMEOUT 270s
+none 0 0 2 40 --fan 464 4 G-B UNSAT 1s
+none 0 0 2 40 --fan 464 6 G-B UNSAT 2s
+half 3 12 14 27 --fan 3 5 G-B TIMEOUT 270s
+none 0 0 4 40 --fan 3 3 G-B SAT 1s
+none 0 0 11 24 --fan 3 4 G-B TIMEOUT 270s

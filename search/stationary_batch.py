@@ -15,8 +15,9 @@ from stationary_germ import members, selectors
 S = {}
 
 
-def init(N, I, QS, NMAX, budget, M0=0, fan=None):
-    e = Enc(4, None, 0, 0, N, max(N, M0), sym=False, copy=False)
+def init(N, I, QS, NMAX, budget, M0=0, fan=None, start=0):
+    # start > 0 なら、長さ start 以上がすべて 1/2 型（幅3）の写しであることも課す
+    e = Enc(4, PFUN['half'], 3, start, N, max(N, M0), sym=False, copy=start > 0)
     if fan:
         e.fan(*fan)
     U = lambda s, i: WALL if i == 0 else 'F' if s == i else ('u', s, i)

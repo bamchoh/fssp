@@ -29,6 +29,24 @@ int walk(const unsigned char*T,const unsigned char*mark,int D,const unsigned cha
     if(bad)break;
     unsigned char*z=a;a=b;b=c;c=z;}
   free(fa);free(fb);free(fc);return d-1;}
+// 値のわからないセル（5）を残したまま反斜線 D まで計算し、入力がすべてわかっている未定義の近傍を集める。
+// 扇の印が1状態 g だけのとき、印のセルは入力がわからなくても g と決まる。そこから決まる遷移は T に書き込む。
+// 戻り値: -1 = 矛盾、それ以外 = out に入れた近傍の数（反斜線の順、重複なし、最大 cap）。*full は、わからないセルがなければ 1。
+int frontier(unsigned char*T,const unsigned char*mark,int g,int D,const unsigned char*M,int MD,int*out,int cap,int*full){
+  unsigned char seen[128];int ch=1,n=0;
+  while(ch){ch=0;n=0;*full=1;memset(seen,0,128);
+    static __thread unsigned char B[3][4096];unsigned char*a=B[0],*b=B[1],*c=B[2];memset(B,0,sizeof B);b[1]=1;
+    for(int d=2;d<=D;d++){int top=(d+1)/2;for(int i=top+1;i<=D/2+3;i++)c[i]=0;
+      for(int i=top;i>=1;i--){int l=i==1?4:a[i-1],m=b[i],r=c[i+1],w=d<=MD?M[d*(MD+1)+i]:2,v=5;
+        if(l<5&&m<5&&r<5){int k=l*16+m*4+r;v=T[k];
+          if(v==98)return -1;
+          if(v==99){v=5;if(w==1){v=T[k]=g;ch=1;}else if(!seen[k]){seen[k]=1;if(n<cap)out[n++]=k;}}
+          else if(w<2&&mark[v]!=w)return -1;}
+        else if(w==1)v=g;
+        if(v==5)*full=0;
+        c[i]=v;}
+      unsigned char*z=a;a=b;b=c;c=z;}}
+  return n;}
 static int code(char x){return strchr("QGAB#",x)-"QGAB#";}
 int main(int n,char**v){
   if(n<5)return 1;

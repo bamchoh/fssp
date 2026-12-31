@@ -170,7 +170,10 @@ class Enc:
                 self.cl.append([self.T[tuple(map(c, k))][c(v)]])
 
     def fan(self, name, w, marks):
-        """半直線のセル w 以降で、既知の扇（logs/fan_masks.json）の G の位置にちょうど marks の状態が来る（反斜線 2M まで）。"""
+        """半直線のセル w 以降で、既知の扇（logs/fan_masks.json）の G の位置にちょうど marks の状態が来る（反斜線 2M まで）。
+        marks が「G-B」の形なら、さらにセル w 以降に B は現れない。"""
+        marks, _, no = marks.partition('-')
+        no = {ST[c] for c in no}
         here = os.path.dirname(os.path.abspath(__file__))
         with open(os.path.join(here, 'logs', 'fan_masks.json'), encoding='utf-8') as f:
             G = json.load(f)[name]['G']
@@ -181,7 +184,7 @@ class Enc:
                 if i > t + 1:
                     continue
                 for v, x in self.lits(self.half(t, i)):
-                    if (v in S) != (G[t][i - 1] == '1'):
+                    if v in no or (v in S) != (G[t][i - 1] == '1'):
                         self.cl.append([-x] if x else [])
 
     def write(self, path):
