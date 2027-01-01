@@ -1,0 +1,119 @@
+{"cube": {"QQQ": "Q", "BAQ": "B", "BGQ": "A", "AGQ": "B", "GQQ": "A", "AAQ": "A", "AQQ": "B", "BQQ": "G", "BBQ": "B", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.5, "上限": 30}
+{"cube": {"QQQ": "Q", "BAQ": "B", "QAQ": "Q", "BGQ": "Q", "GQQ": "A", "QGQ": "A", "AGQ": "B", "QBQ": "Q", "AAQ": "A", "AQQ": "B", "BQQ": "G", "BBQ": "B", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.5, "上限": 30}
+{"cube": {"QQQ": "Q", "BAQ": "B", "QAQ": "Q", "BBQ": "Q", "BGQ": "A", "QBQ": "B", "GQQ": "A", "AGQ": "B", "QGQ": "Q", "AAQ": "A", "AQQ": "B", "BQQ": "G", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.5, "上限": 30}
+{"cube": {"QQQ": "Q", "BAQ": "B", "BBQ": "Q", "GQQ": "A", "QGQ": "A", "AGQ": "B", "AAQ": "A", "AQQ": "B", "BQQ": "G", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.3, "上限": 30}
+{"cube": {"QQQ": "Q", "BGQ": "A", "GQQ": "A", "QAQ": "B", "AGQ": "B", "BAQ": "Q", "QGQ": "Q", "AAQ": "A", "QBQ": "Q", "AQQ": "B", "BQQ": "G", "BBQ": "B", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.3, "上限": 30}
+{"cube": {"QQQ": "Q", "BGQ": "Q", "BBQ": "Q", "QBQ": "B", "GQQ": "A", "QGQ": "A", "AGQ": "B", "BAQ": "Q", "QAQ": "B", "AAQ": "A", "AQQ": "B", "BQQ": "G", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "BAQ": "B", "QAQ": "Q", "QGQ": "B", "BGQ": "A", "GQQ": "A", "QBQ": "Q", "AAQ": "A", "AGQ": "Q", "AQQ": "B", "BQQ": "G", "BBQ": "B", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "BAQ": "B", "BGQ": "B", "QAQ": "Q", "BBQ": "Q", "QBQ": "B", "GQQ": "A", "QGQ": "A", "AAQ": "A", "AGQ": "Q", "AQQ": "B", "BQQ": "G", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "BGQ": "B", "GQQ": "A", "QGQ": "A", "QAQ": "B", "BAQ": "Q", "QBQ": "Q", "AAQ": "A", "AGQ": "Q", "AQQ": "B", "BQQ": "G", "BBQ": "B", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "QGQ": "B", "BBQ": "Q", "BGQ": "A", "QBQ": "B", "GQQ": "A", "BAQ": "Q", "QAQ": "B", "AAQ": "A", "AGQ": "Q", "AQQ": "B", "BQQ": "G", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "BGQ": "A", "GQQ": "A", "QAQ": "B", "AAQ": "A", "AGQ": "Q", "AQQ": "B", "BQQ": "G", "BBQ": "B", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "BBQ": "Q", "GQQ": "A", "QGQ": "A", "QAQ": "B", "AAQ": "A", "AGQ": "Q", "AQQ": "B", "BQQ": "G", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "GQQ": "A", "AAQ": "A", "AGQ": "A", "AQQ": "B", "BQQ": "G", "ABQ": "A"}, "結果": "TIMEOUT", "秒": 30.1, "上限": 30}
+{"cube": {"QQQ": "Q", "BGQ": "A", "QBQ": "B", "AGQ": "B", "GQQ": "A", "BAQ": "Q", "AAQ": "A", "AQQ": "B", "BQQ": "G", "ABQ": "A"}, "結果": "TIMEOUT", "秒": 30.0, "上限": 30}
+{"cube": {"QQQ": "Q", "GQQ": "A", "QGQ": "A", "AGQ": "B", "BAQ": "Q", "QBQ": "Q", "AAQ": "A", "AQQ": "B", "BQQ": "G", "ABQ": "A"}, "結果": "TIMEOUT", "秒": 30.0, "上限": 30}
+{"cube": {"QQQ": "Q", "BAQ": "B", "QAQ": "Q", "QGQ": "B", "BGQ": "Q", "BBQ": "A", "GQQ": "A", "QBQ": "Q", "ABQ": "B", "AAQ": "A", "AGQ": "A", "AQQ": "B", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.3, "上限": 30}
+{"cube": {"QQQ": "Q", "BAQ": "B", "BGQ": "B", "BBQ": "A", "GQQ": "A", "ABQ": "B", "AAQ": "A", "AGQ": "A", "AQQ": "B", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.3, "上限": 30}
+{"cube": {"QQQ": "Q", "BAQ": "B", "BGQ": "B", "QAQ": "Q", "BBQ": "Q", "GQQ": "A", "ABQ": "B", "QGQ": "Q", "QBQ": "A", "AAQ": "A", "AGQ": "A", "AQQ": "B", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.3, "上限": 30}
+{"cube": {"QQQ": "Q", "BGQ": "B", "BBQ": "A", "GQQ": "A", "QAQ": "B", "BAQ": "Q", "ABQ": "B", "QGQ": "Q", "AAQ": "A", "QBQ": "Q", "AGQ": "A", "AQQ": "B", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.3, "上限": 30}
+{"cube": {"QQQ": "Q", "QGQ": "B", "BGQ": "Q", "BBQ": "Q", "GQQ": "A", "BAQ": "Q", "QAQ": "B", "ABQ": "B", "QBQ": "A", "AAQ": "A", "AGQ": "A", "AQQ": "B", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.3, "上限": 30}
+{"cube": {"QQQ": "Q", "BGQ": "Q", "BBQ": "A", "GQQ": "A", "QAQ": "B", "ABQ": "B", "AAQ": "A", "AGQ": "A", "AQQ": "B", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "QAQ": "Q", "BGQ": "A", "QBQ": "B", "GQQ": "A", "AAQ": "A", "AGQ": "Q", "AQQ": "B", "BQQ": "G", "ABQ": "A"}, "結果": "TIMEOUT", "秒": 30.0, "上限": 30}
+{"cube": {"QQQ": "Q", "BAQ": "B", "QAQ": "Q", "BGQ": "Q", "BBQ": "Q", "GQQ": "A", "QGQ": "A", "AGQ": "B", "ABQ": "B", "AAQ": "A", "QBQ": "A", "AQQ": "B", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "BGQ": "Q", "BBQ": "A", "GQQ": "A", "QGQ": "A", "QAQ": "B", "ABQ": "B", "AGQ": "B", "AAQ": "A", "BAQ": "Q", "QBQ": "Q", "AQQ": "B", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "BAQ": "B", "BGQ": "B", "QAQ": "Q", "BBQ": "A", "GQQ": "A", "QGQ": "A", "QBQ": "Q", "ABQ": "B", "AAQ": "A", "AGQ": "Q", "AQQ": "B", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "BGQ": "B", "BBQ": "Q", "GQQ": "A", "QGQ": "A", "BAQ": "Q", "ABQ": "B", "QAQ": "B", "AAQ": "A", "QBQ": "A", "AGQ": "Q", "AQQ": "B", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "BAQ": "B", "BGQ": "B", "BBQ": "Q", "GQQ": "A", "QGQ": "A", "ABQ": "B", "AAQ": "A", "AQQ": "B", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "QAQ": "Q", "GQQ": "A", "QGQ": "A", "QBQ": "Q", "AAQ": "A", "AGQ": "Q", "AQQ": "B", "BQQ": "G", "ABQ": "A"}, "結果": "UNSAT", "秒": 12.2, "上限": 30}
+{"cube": {"QQQ": "Q", "BGQ": "Q", "BBQ": "Q", "GQQ": "A", "QGQ": "A", "QAQ": "B", "ABQ": "B", "AAQ": "A", "AQQ": "B", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.3, "上限": 30}
+{"cube": {"QQQ": "Q", "QAQ": "Q", "BGQ": "Q", "GQQ": "A", "ABQ": "B", "AAQ": "A", "QBQ": "A", "AGQ": "A", "AQQ": "B", "BQQ": "G"}, "結果": "UNSAT", "秒": 24.5, "上限": 30}
+{"cube": {"QQQ": "Q", "BGQ": "B", "GQQ": "A", "BAQ": "Q", "ABQ": "B", "AAQ": "A", "QBQ": "A", "AGQ": "A", "AQQ": "B", "BQQ": "G"}, "結果": "UNSAT", "秒": 29.7, "上限": 30}
+{"cube": {"QQQ": "Q", "BAQ": "B", "BGQ": "B", "QAQ": "Q", "QBQ": "B", "BBQ": "A", "GQQ": "A", "QGQ": "Q", "AAQ": "A", "AGQ": "A", "AQQ": "B", "ABQ": "Q", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "BAQ": "B", "QGQ": "B", "BBQ": "A", "GQQ": "A", "AAQ": "A", "AGQ": "A", "AQQ": "B", "ABQ": "Q", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.5, "上限": 30}
+{"cube": {"QQQ": "Q", "BAQ": "B", "QAQ": "Q", "QGQ": "B", "BGQ": "Q", "GQQ": "A", "QBQ": "A", "AAQ": "A", "AGQ": "A", "AQQ": "B", "ABQ": "Q", "BQQ": "G", "BBQ": "B"}, "結果": "UNSAT", "秒": 0.5, "上限": 30}
+{"cube": {"QQQ": "Q", "QGQ": "B", "BGQ": "Q", "QBQ": "B", "BBQ": "A", "GQQ": "A", "BAQ": "Q", "QAQ": "B", "AAQ": "A", "AGQ": "A", "AQQ": "B", "ABQ": "Q", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.5, "上限": 30}
+{"cube": {"QQQ": "Q", "BGQ": "B", "GQQ": "A", "QAQ": "B", "BAQ": "Q", "QGQ": "Q", "QBQ": "A", "AAQ": "A", "AGQ": "A", "AQQ": "B", "ABQ": "Q", "BQQ": "G", "BBQ": "B"}, "結果": "UNSAT", "秒": 0.5, "上限": 30}
+{"cube": {"QQQ": "Q", "BGQ": "B", "GQQ": "A", "QGQ": "A", "BAQ": "Q", "ABQ": "B", "QBQ": "Q", "AAQ": "A", "AQQ": "B", "BQQ": "G"}, "結果": "TIMEOUT", "秒": 30.0, "上限": 30}
+{"cube": {"QQQ": "Q", "BBQ": "A", "GQQ": "A", "QAQ": "B", "QGQ": "Q", "AAQ": "A", "AGQ": "A", "AQQ": "B", "ABQ": "Q", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.3, "上限": 30}
+{"cube": {"QQQ": "Q", "BGQ": "A", "GQQ": "A", "ABQ": "B", "AAQ": "A", "AQQ": "B", "BQQ": "G"}, "結果": "TIMEOUT", "秒": 30.0, "上限": 30}
+{"cube": {"QQQ": "Q", "BAQ": "B", "QAQ": "Q", "BGQ": "A", "GQQ": "A", "AGQ": "B", "QGQ": "Q", "QBQ": "A", "AAQ": "A", "AQQ": "B", "ABQ": "Q", "BQQ": "G", "BBQ": "B"}, "結果": "UNSAT", "秒": 0.6, "上限": 30}
+{"cube": {"QQQ": "Q", "BGQ": "A", "BBQ": "A", "QBQ": "B", "GQQ": "A", "QAQ": "B", "AGQ": "B", "BAQ": "Q", "QGQ": "Q", "AAQ": "A", "AQQ": "B", "ABQ": "Q", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.6, "上限": 30}
+{"cube": {"QQQ": "Q", "BAQ": "B", "QAQ": "Q", "QGQ": "B", "BGQ": "A", "BBQ": "A", "QBQ": "B", "GQQ": "A", "AAQ": "A", "AGQ": "Q", "AQQ": "B", "ABQ": "Q", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.6, "上限": 30}
+{"cube": {"QQQ": "Q", "QGQ": "B", "BGQ": "A", "GQQ": "A", "BAQ": "Q", "QAQ": "B", "QBQ": "A", "AAQ": "A", "AGQ": "Q", "AQQ": "B", "ABQ": "Q", "BQQ": "G", "BBQ": "B"}, "結果": "UNSAT", "秒": 0.5, "上限": 30}
+{"cube": {"QQQ": "Q", "BAQ": "B", "QGQ": "B", "BGQ": "A", "GQQ": "A", "AAQ": "A", "AQQ": "B", "ABQ": "Q", "BQQ": "G", "BBQ": "B"}, "結果": "UNSAT", "秒": 0.5, "上限": 30}
+{"cube": {"QQQ": "Q", "QAQ": "Q", "GQQ": "A", "QGQ": "Q", "QBQ": "A", "AAQ": "A", "AGQ": "A", "AQQ": "B", "ABQ": "Q", "BQQ": "G"}, "結果": "UNSAT", "秒": 14.0, "上限": 30}
+{"cube": {"QQQ": "Q", "BGQ": "A", "GQQ": "A", "QAQ": "B", "QGQ": "Q", "AAQ": "A", "AQQ": "B", "ABQ": "Q", "BQQ": "G", "BBQ": "B"}, "結果": "UNSAT", "秒": 0.3, "上限": 30}
+{"cube": {"QQQ": "Q", "QAQ": "Q", "BGQ": "Q", "GQQ": "A", "QGQ": "A", "QBQ": "Q", "ABQ": "B", "AAQ": "A", "AQQ": "B", "BQQ": "G"}, "結果": "TIMEOUT", "秒": 30.0, "上限": 30}
+{"cube": {"QQQ": "Q", "QGQ": "B", "GQQ": "A", "BAQ": "Q", "QBQ": "A", "AAQ": "A", "AGQ": "A", "AQQ": "B", "ABQ": "Q", "BQQ": "G"}, "結果": "TIMEOUT", "秒": 30.0, "上限": 30}
+{"cube": {"QQQ": "Q", "BGQ": "B", "AAQ": "B", "GQQ": "A", "BAQ": "A", "AGQ": "A", "AQQ": "B", "BQQ": "G", "BBQ": "B", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "AAQ": "B", "QAQ": "Q", "QGQ": "B", "BGQ": "Q", "GQQ": "A", "QBQ": "Q", "BAQ": "A", "AGQ": "A", "AQQ": "B", "BQQ": "G", "BBQ": "B", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "BGQ": "B", "AAQ": "B", "QAQ": "Q", "BBQ": "Q", "QBQ": "B", "GQQ": "A", "BAQ": "A", "QGQ": "Q", "AGQ": "A", "AQQ": "B", "BQQ": "G", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "AAQ": "B", "QGQ": "B", "BBQ": "Q", "GQQ": "A", "BAQ": "A", "AGQ": "A", "AQQ": "B", "BQQ": "G", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "QAQ": "A", "BGQ": "B", "AAQ": "B", "GQQ": "A", "BAQ": "Q", "QBQ": "Q", "QGQ": "Q", "AGQ": "A", "AQQ": "B", "BQQ": "G", "BBQ": "B", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "QAQ": "A", "AAQ": "B", "QGQ": "B", "BGQ": "Q", "BBQ": "Q", "QBQ": "B", "GQQ": "A", "BAQ": "Q", "AGQ": "A", "AQQ": "B", "BQQ": "G", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "QAQ": "A", "AAQ": "B", "BGQ": "Q", "GQQ": "A", "AGQ": "A", "AQQ": "B", "BQQ": "G", "BBQ": "B", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "QAQ": "A", "AAQ": "B", "BBQ": "Q", "GQQ": "A", "QGQ": "Q", "AGQ": "A", "AQQ": "B", "BQQ": "G", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "QAQ": "A", "AAQ": "B", "BGQ": "Q", "GQQ": "A", "QGQ": "A", "AGQ": "B", "BAQ": "Q", "QBQ": "Q", "AQQ": "B", "BQQ": "G", "BBQ": "B", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "QAQ": "A", "AAQ": "B", "BBQ": "Q", "BGQ": "A", "QBQ": "B", "GQQ": "A", "AGQ": "B", "BAQ": "Q", "QGQ": "Q", "AQQ": "B", "BQQ": "G", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.3, "上限": 30}
+{"cube": {"QQQ": "Q", "BGQ": "B", "AAQ": "B", "QAQ": "Q", "GQQ": "A", "QGQ": "A", "QBQ": "Q", "BAQ": "A", "AGQ": "Q", "AQQ": "B", "BQQ": "G", "BBQ": "B", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.3, "上限": 30}
+{"cube": {"QQQ": "Q", "AAQ": "B", "QAQ": "Q", "QGQ": "B", "BBQ": "Q", "BGQ": "A", "QBQ": "B", "GQQ": "A", "BAQ": "A", "AGQ": "Q", "AQQ": "B", "BQQ": "G", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "AAQ": "B", "QAQ": "Q", "QGQ": "B", "BGQ": "Q", "BBQ": "Q", "GQQ": "A", "BAQ": "A", "ABQ": "B", "QBQ": "A", "AGQ": "A", "AQQ": "B", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "QAQ": "A", "BGQ": "B", "AAQ": "B", "BBQ": "Q", "GQQ": "A", "BAQ": "Q", "ABQ": "B", "QGQ": "Q", "QBQ": "A", "AGQ": "A", "AQQ": "B", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "AAQ": "B", "BGQ": "A", "BBQ": "A", "AGQ": "B", "GQQ": "A", "BAQ": "A", "ABQ": "B", "AQQ": "B", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "AAQ": "B", "QAQ": "Q", "BGQ": "Q", "BBQ": "A", "GQQ": "A", "QGQ": "A", "AGQ": "B", "BAQ": "A", "ABQ": "B", "QBQ": "Q", "AQQ": "B", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "AAQ": "B", "QAQ": "Q", "BBQ": "Q", "BGQ": "A", "GQQ": "A", "AGQ": "B", "BAQ": "A", "QGQ": "Q", "QBQ": "A", "ABQ": "B", "AQQ": "B", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "QAQ": "A", "AAQ": "B", "BGQ": "A", "BBQ": "A", "GQQ": "A", "AGQ": "B", "BAQ": "Q", "ABQ": "B", "QGQ": "Q", "QBQ": "Q", "AQQ": "B", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "AAQ": "B", "QAQ": "Q", "QGQ": "B", "BGQ": "A", "BBQ": "A", "GQQ": "A", "QBQ": "Q", "BAQ": "A", "ABQ": "B", "AGQ": "Q", "AQQ": "B", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "QAQ": "A", "BGQ": "B", "AAQ": "B", "BBQ": "A", "GQQ": "A", "QGQ": "A", "BAQ": "Q", "ABQ": "B", "QBQ": "Q", "AGQ": "Q", "AQQ": "B", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "QAQ": "A", "AAQ": "B", "QGQ": "B", "BBQ": "Q", "BGQ": "A", "GQQ": "A", "BAQ": "Q", "ABQ": "B", "QBQ": "A", "AGQ": "Q", "AQQ": "B", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "QAQ": "A", "AAQ": "B", "BGQ": "A", "BBQ": "A", "GQQ": "A", "ABQ": "B", "AGQ": "Q", "AQQ": "B", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.3, "上限": 30}
+{"cube": {"QQQ": "Q", "AAQ": "B", "QGQ": "B", "BBQ": "Q", "BGQ": "A", "GQQ": "A", "BAQ": "A", "ABQ": "B", "AQQ": "B", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.3, "上限": 30}
+{"cube": {"QQQ": "Q", "QAQ": "A", "AAQ": "B", "BBQ": "Q", "BGQ": "A", "GQQ": "A", "ABQ": "B", "QGQ": "Q", "AQQ": "B", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.3, "上限": 30}
+{"cube": {"QQQ": "Q", "BGQ": "B", "AAQ": "B", "QAQ": "Q", "GQQ": "A", "BAQ": "A", "QGQ": "Q", "QBQ": "A", "AGQ": "A", "AQQ": "B", "ABQ": "Q", "BQQ": "G", "BBQ": "B"}, "結果": "UNSAT", "秒": 0.2, "上限": 30}
+{"cube": {"QQQ": "Q", "QAQ": "A", "AAQ": "B", "QGQ": "B", "BGQ": "Q", "GQQ": "A", "BAQ": "Q", "QBQ": "A", "AGQ": "A", "AQQ": "B", "ABQ": "Q", "BQQ": "G", "BBQ": "B"}, "結果": "UNSAT", "秒": 0.3, "上限": 30}
+{"cube": {"QQQ": "Q", "AAQ": "B", "QAQ": "Q", "BGQ": "A", "QBQ": "B", "BBQ": "A", "GQQ": "A", "AGQ": "B", "BAQ": "A", "QGQ": "Q", "AQQ": "B", "ABQ": "Q", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.3, "上限": 30}
+{"cube": {"QQQ": "Q", "AAQ": "B", "BBQ": "A", "GQQ": "A", "QGQ": "A", "AGQ": "B", "BAQ": "A", "AQQ": "B", "ABQ": "Q", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.3, "上限": 30}
+{"cube": {"QQQ": "Q", "AAQ": "B", "QAQ": "Q", "BGQ": "Q", "GQQ": "A", "QGQ": "A", "AGQ": "B", "BAQ": "A", "QBQ": "A", "AQQ": "B", "ABQ": "Q", "BQQ": "G", "BBQ": "B"}, "結果": "UNSAT", "秒": 0.3, "上限": 30}
+{"cube": {"QQQ": "Q", "QAQ": "A", "AAQ": "B", "BGQ": "Q", "BBQ": "A", "QBQ": "B", "GQQ": "A", "QGQ": "A", "AGQ": "B", "BAQ": "Q", "AQQ": "B", "ABQ": "Q", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.2, "上限": 30}
+{"cube": {"QQQ": "Q", "BGQ": "B", "AAQ": "B", "QAQ": "Q", "BBQ": "A", "QBQ": "B", "GQQ": "A", "QGQ": "A", "BAQ": "A", "AGQ": "Q", "AQQ": "B", "ABQ": "Q", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.3, "上限": 30}
+{"cube": {"QQQ": "Q", "QGQ": "B", "BGQ": "A", "QBQ": "B", "GQQ": "A", "BAQ": "Q", "AAQ": "A", "AQQ": "B", "ABQ": "Q", "BQQ": "G"}, "結果": "TIMEOUT", "秒": 30.0, "上限": 30}
+{"cube": {"QQQ": "Q", "QAQ": "A", "AAQ": "B", "QGQ": "B", "BGQ": "A", "QBQ": "B", "BBQ": "A", "GQQ": "A", "BAQ": "Q", "AGQ": "Q", "AQQ": "B", "ABQ": "Q", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.3, "上限": 30}
+{"cube": {"QQQ": "Q", "QAQ": "A", "AAQ": "B", "BBQ": "A", "GQQ": "A", "QGQ": "A", "AGQ": "Q", "AQQ": "B", "ABQ": "Q", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.3, "上限": 30}
+{"cube": {"QQQ": "Q", "QAQ": "A", "BGQ": "B", "AAQ": "B", "GQQ": "A", "QGQ": "A", "BAQ": "Q", "QBQ": "A", "AGQ": "Q", "AQQ": "B", "ABQ": "Q", "BQQ": "G", "BBQ": "B"}, "結果": "UNSAT", "秒": 0.5, "上限": 30}
+{"cube": {"QQQ": "Q", "BGQ": "B", "AAQ": "B", "GQQ": "A", "QGQ": "A", "BAQ": "A", "AQQ": "B", "ABQ": "Q", "BQQ": "G", "BBQ": "B"}, "結果": "UNSAT", "秒": 0.3, "上限": 30}
+{"cube": {"QQQ": "Q", "QAQ": "A", "AAQ": "B", "BGQ": "Q", "GQQ": "A", "QGQ": "A", "AQQ": "B", "ABQ": "Q", "BQQ": "G", "BBQ": "B"}, "結果": "UNSAT", "秒": 0.5, "上限": 30}
+{"cube": {"QQQ": "Q", "QAQ": "Q", "BGQ": "A", "QBQ": "B", "GQQ": "A", "QGQ": "Q", "AAQ": "A", "AQQ": "B", "ABQ": "Q", "BQQ": "G"}, "結果": "TIMEOUT", "秒": 30.0, "上限": 30}
+{"cube": {"QQQ": "Q", "GQQ": "A", "QGQ": "A", "AAQ": "A", "AQQ": "B", "ABQ": "Q", "BQQ": "G"}, "結果": "TIMEOUT", "秒": 30.0, "上限": 30}
+{"cube": {"QQQ": "Q", "BGQ": "B", "AAQ": "B", "GQQ": "A", "BAQ": "Q", "QBQ": "A", "AGQ": "A", "AQQ": "B", "BQQ": "G", "BBQ": "B"}, "結果": "TIMEOUT", "秒": 30.0, "上限": 30}
+{"cube": {"QQQ": "Q", "AAQ": "B", "QGQ": "B", "BBQ": "Q", "GQQ": "A", "BAQ": "Q", "QBQ": "A", "AGQ": "A", "AQQ": "B", "BQQ": "G"}, "結果": "TIMEOUT", "秒": 30.0, "上限": 30}
+{"cube": {"QQQ": "Q", "AAQ": "B", "BBQ": "A", "GQQ": "A", "AGQ": "A", "AQQ": "B", "BQQ": "G"}, "結果": "TIMEOUT", "秒": 30.0, "上限": 30}
+{"cube": {"QQQ": "Q", "AAQ": "B", "QAQ": "Q", "BGQ": "Q", "GQQ": "A", "QBQ": "A", "AGQ": "A", "AQQ": "B", "BQQ": "G", "BBQ": "B"}, "結果": "UNSAT", "秒": 26.2, "上限": 30}
+{"cube": {"QQQ": "Q", "AAQ": "B", "QAQ": "Q", "BBQ": "Q", "GQQ": "A", "QGQ": "Q", "QBQ": "A", "AGQ": "A", "AQQ": "B", "BQQ": "G"}, "結果": "TIMEOUT", "秒": 30.0, "上限": 30}
+{"cube": {"QQQ": "Q", "AAQ": "B", "BGQ": "A", "QBQ": "B", "BBQ": "A", "AGQ": "B", "GQQ": "A", "BAQ": "Q", "AQQ": "B", "BQQ": "G"}, "結果": "TIMEOUT", "秒": 30.0, "上限": 30}
+{"cube": {"QQQ": "Q", "AAQ": "B", "BBQ": "A", "GQQ": "A", "QGQ": "A", "AGQ": "B", "BAQ": "Q", "QBQ": "Q", "AQQ": "B", "BQQ": "G"}, "結果": "TIMEOUT", "秒": 30.0, "上限": 30}
+{"cube": {"QQQ": "Q", "AAQ": "B", "QAQ": "Q", "BGQ": "A", "QBQ": "B", "BBQ": "A", "GQQ": "A", "AGQ": "Q", "AQQ": "B", "BQQ": "G"}, "結果": "TIMEOUT", "秒": 30.1, "上限": 30}
+{"cube": {"QQQ": "Q", "AAQ": "B", "QAQ": "Q", "BBQ": "A", "GQQ": "A", "QGQ": "A", "QBQ": "Q", "AGQ": "Q", "AQQ": "B", "BQQ": "G"}, "結果": "UNSAT", "秒": 26.8, "上限": 30}
+{"cube": {"QQQ": "Q", "BGQ": "B", "AAQ": "B", "GQQ": "A", "QGQ": "A", "BAQ": "Q", "QBQ": "Q", "AQQ": "B", "BQQ": "G", "BBQ": "B"}, "結果": "TIMEOUT", "秒": 30.1, "上限": 30}
+{"cube": {"QQQ": "Q", "AAQ": "B", "QGQ": "B", "BBQ": "Q", "BGQ": "A", "QBQ": "B", "GQQ": "A", "BAQ": "Q", "AQQ": "B", "BQQ": "G"}, "結果": "TIMEOUT", "秒": 30.1, "上限": 30}
+{"cube": {"QQQ": "Q", "AAQ": "B", "BGQ": "A", "GQQ": "A", "AQQ": "B", "BQQ": "G", "BBQ": "B"}, "結果": "TIMEOUT", "秒": 30.1, "上限": 30}
+{"cube": {"QQQ": "Q", "BGQ": "B", "GQQ": "A", "QAQ": "B", "AAQ": "Q", "BAQ": "A", "QGQ": "Q", "QBQ": "Q", "AGQ": "A", "AQQ": "B", "BQQ": "G", "BBQ": "B", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.5, "上限": 30}
+{"cube": {"QQQ": "Q", "QGQ": "B", "BGQ": "Q", "BBQ": "Q", "QBQ": "B", "GQQ": "A", "QAQ": "B", "AAQ": "Q", "BAQ": "A", "AGQ": "A", "AQQ": "B", "BQQ": "G", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.4, "上限": 30}
+{"cube": {"QQQ": "Q", "AAQ": "B", "QAQ": "Q", "BGQ": "Q", "GQQ": "A", "QGQ": "A", "QBQ": "Q", "AQQ": "B", "BQQ": "G", "BBQ": "B"}, "結果": "UNSAT", "秒": 27.8, "上限": 30}
+{"cube": {"QQQ": "Q", "AAQ": "B", "QAQ": "Q", "BBQ": "Q", "BGQ": "A", "QBQ": "B", "GQQ": "A", "QGQ": "Q", "AQQ": "B", "BQQ": "G"}, "結果": "TIMEOUT", "秒": 30.0, "上限": 30}
+{"cube": {"QQQ": "Q", "QAQ": "A", "BAQ": "B", "QGQ": "B", "BGQ": "Q", "GQQ": "A", "AAQ": "Q", "QBQ": "Q", "AGQ": "A", "AQQ": "B", "BQQ": "G", "BBQ": "B", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.3, "上限": 30}
+{"cube": {"QQQ": "Q", "QAQ": "A", "BAQ": "B", "BGQ": "B", "BBQ": "Q", "QBQ": "B", "GQQ": "A", "AAQ": "Q", "QGQ": "Q", "AGQ": "A", "AQQ": "B", "BQQ": "G", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.3, "上限": 30}
+{"cube": {"QQQ": "Q", "AAQ": "B", "BBQ": "Q", "GQQ": "A", "QGQ": "A", "AQQ": "B", "BQQ": "G"}, "結果": "TIMEOUT", "秒": 30.0, "上限": 30}
+{"cube": {"QQQ": "Q", "BGQ": "B", "QBQ": "B", "GQQ": "A", "AAQ": "Q", "BAQ": "A", "AGQ": "A", "AQQ": "B", "BQQ": "G", "ABQ": "A"}, "結果": "UNSAT", "秒": 28.7, "上限": 30}
+{"cube": {"QQQ": "Q", "QAQ": "A", "BAQ": "B", "BGQ": "A", "GQQ": "A", "AGQ": "B", "AAQ": "Q", "QBQ": "Q", "QGQ": "Q", "AQQ": "B", "BQQ": "G", "BBQ": "B", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.3, "上限": 30}
+{"cube": {"QQQ": "Q", "QAQ": "A", "BAQ": "B", "BGQ": "Q", "BBQ": "Q", "QBQ": "B", "GQQ": "A", "QGQ": "A", "AAQ": "Q", "AGQ": "B", "AQQ": "B", "BQQ": "G", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.3, "上限": 30}
+{"cube": {"QQQ": "Q", "QGQ": "B", "BGQ": "A", "GQQ": "A", "QAQ": "B", "AAQ": "Q", "BAQ": "A", "QBQ": "Q", "AGQ": "Q", "AQQ": "B", "BQQ": "G", "BBQ": "B", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.3, "上限": 30}
+{"cube": {"QQQ": "Q", "BGQ": "B", "BBQ": "Q", "QBQ": "B", "GQQ": "A", "QGQ": "A", "AAQ": "Q", "BAQ": "A", "QAQ": "B", "AGQ": "Q", "AQQ": "B", "BQQ": "G", "ABQ": "A"}, "結果": "UNSAT", "秒": 0.2, "上限": 30}
+{"cube": {"QQQ": "Q", "QGQ": "B", "BGQ": "Q", "BBQ": "A", "GQQ": "A", "QAQ": "B", "AAQ": "Q", "BAQ": "A", "ABQ": "B", "QBQ": "Q", "AGQ": "A", "AQQ": "B", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.2, "上限": 30}
+{"cube": {"QQQ": "Q", "QAQ": "A", "BAQ": "B", "BGQ": "B", "BBQ": "A", "GQQ": "A", "AAQ": "Q", "ABQ": "B", "QGQ": "Q", "QBQ": "Q", "AGQ": "A", "AQQ": "B", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.2, "上限": 30}
+{"cube": {"QQQ": "Q", "BGQ": "A", "BBQ": "A", "GQQ": "A", "QAQ": "B", "AGQ": "B", "BAQ": "A", "QGQ": "Q", "ABQ": "B", "AAQ": "Q", "QBQ": "Q", "AQQ": "B", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.3, "上限": 30}
+{"cube": {"QQQ": "Q", "BGQ": "Q", "BBQ": "Q", "GQQ": "A", "QGQ": "A", "AAQ": "Q", "AGQ": "B", "BAQ": "A", "QBQ": "A", "ABQ": "B", "QAQ": "B", "AQQ": "B", "BQQ": "G"}, "結果": "UNSAT", "秒": 0.2, "上限": 30}
+{"cube": {"QQQ": "Q", "QAQ": "A", "GQQ": "A", "AAQ": "Q", "QBQ": "Q", "QGQ": "Q", "AGQ": "A", "AQQ": "B", "BQQ": "G", "ABQ": "A"}, "結果": "UNSAT", "秒": 16.4, "上限": 30}
+{"cube": {"QQQ": "Q", "QGQ": "B", "GQQ": "A", "AAQ": "Q", "BAQ": "A", "QBQ": "Q", "AGQ": "A", "AQQ": "B", "BQQ": "G", "ABQ": "A"}, "結果": "TIMEOUT", "秒": 30.0, "上限": 30}
+{"cube": {"QQQ": "Q", "QAQ": "A", "BGQ": "Q", "QBQ": "B", "GQQ": "A", "AAQ": "Q", "AGQ": "A", "AQQ": "B", "BQQ": "G", "ABQ": "A"}, "結果": "UNSAT", "秒": 29.7, "上限": 30}
+{"cube": {"QQQ": "Q", "BGQ": "A", "AGQ": "B", "GQQ": "A", "AAQ": "Q", "BAQ": "A", "ABQ": "B", "QBQ": "A", "AQQ": "B", "BQQ": "G"}, "結果": "TIMEOUT", "秒": 30.0, "上限": 30}
