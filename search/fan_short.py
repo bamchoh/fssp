@@ -51,6 +51,7 @@ def main():
         def go(u):
             if time.time()-t0>TOT: return
             r,t,rule=J({k:v for k,v in u if k!='QQQ' and v!='F'},TL)
+            if r.startswith('ERROR'): print('ソルバーの異常終了',r,flush=True); os._exit(1)
             with lock: done[u]=(r,TL); f.write(json.dumps({'段階':s,'cube':u,'結果':r,'秒':round(t,1),'上限':TL,**({'rule':rule} if rule else {})},ensure_ascii=False)+'\n'); f.flush()
         with ThreadPoolExecutor(W) as ex: list(ex.map(go,todo))
         print('  結果',dict(collections.Counter(done.get(u,('未',))[0] for u in cs)),round(time.time()-t0),'秒',flush=True)
